@@ -1216,7 +1216,7 @@ body.modo-ingreso .cab,body.modo-ingreso .riel,body.modo-ingreso .menu,body.modo
 .tb-mapa text{font-family:var(--sans);pointer-events:none;paint-order:stroke;stroke:var(--lbl-halo);stroke-width:2.6px;stroke-linejoin:round;fill:var(--lbl)}
 .tb-mapa text.nm{font-size:calc(12px * var(--k,1));font-weight:700}
 .tb-mapa text.vl{font-size:calc(12px * var(--k,1));font-weight:600}
-@media (max-width:640px){.tb-mapa text.vl{display:none}.tb-mapa text.nm{font-size:12px}}
+@container (max-width:600px){.tb-mapa text.vl{display:none}.tb-mapa text.nm{font-size:12px}}
 .tb-rot{margin:6px 0 0;min-height:22px;font-size:14px;color:var(--fg)}
 .tb-ley{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;margin-top:8px;font-size:13px;color:var(--mut)}
 .tb-ley i{display:inline-block;width:22px;height:10px;border-radius:2px;margin-right:5px;vertical-align:middle}
@@ -1294,22 +1294,26 @@ details.tb-in-calc p{font-size:13px;color:var(--mut);margin:4px 0 0}
 .tb-mapa .m{cursor:pointer}
 .tb-barras li[data-mi]{cursor:pointer}
 .tb-fuente{margin:0;font-size:13px;line-height:1.55;color:var(--mut);padding:0 6px}
-@media (max-width:1280px){.tb-kpis{grid-template-columns:repeat(3,minmax(0,1fr))}.tb-mets{grid-template-columns:repeat(2,minmax(0,1fr))}.tb-ins{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@container (max-width:1150px){.tb-kpis{grid-template-columns:repeat(3,minmax(0,1fr))}.tb-mets{grid-template-columns:repeat(2,minmax(0,1fr))}.tb-ins{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:900px){.tb-hoja{width:100vw}}
-@media (max-width:1000px){.tb-hero{grid-template-columns:1fr}.tb-hero>div:first-child{display:none}.tb-hero-d{align-items:center}.tb-acc{justify-content:center}
+/* B16 (2026-12-02): el Resumen se acomoda al ancho que de verdad tiene (con el menú abierto es menos que la ventana): consultas de contenedor sobre .tb */
+@container (max-width:880px){.tb-hero{grid-template-columns:1fr}.tb-hero-d{align-items:center}.tb-acc{justify-content:center}
   .tb-mapa-c,.tb-eq,.tb-dos{grid-template-columns:1fr}.tb-mapa-der{border-left:0;padding-left:0;border-top:1px solid var(--line);padding-top:14px}}
-@media (max-width:640px){.tb{margin:8px 0 12px;padding:10px;border-radius:0}.tb-kpis{grid-template-columns:1fr 1fr}.tb-kpis>:first-child{grid-column:1/-1}
+@media (max-width:640px){.tb{margin:8px 0 12px;padding:10px;border-radius:0}}
+@container (max-width:600px){.tb-kpis{grid-template-columns:1fr 1fr}.tb-kpis>:first-child{grid-column:1/-1}
   .tb-mets,.tb-mets.tres,.tb-ins,.tb-segs.tres{grid-template-columns:1fr}.tb-segs{grid-template-columns:1fr 1fr}.tb-hero{padding:18px 14px}.tb-valor{grid-template-columns:1fr}
   .tb-segs .tb-seg{padding:10px 10px 10px 13px}.tb-seg-ic{display:none}.tb-seg{grid-template-areas:"n n" "p p" "l l" "b b"}}
 @media (prefers-reduced-motion:reduce){.tb *{transition:none!important}}
 @media print{.tb{--bg:#fff;--panel:#fff;--panel2:#fff;--fg:#142033;--mut:#53606f;--line:#d5dde6;--map-line:#fff;--lbl:#142033;--lbl-halo:#fff}}
 .tb{flex-direction:column}
 /* B5: ver otro corte y compararlo */
-.tb-selc{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;padding:10px 14px;background:var(--panel);border:1px solid var(--line);border-radius:12px}
+.tb-selc{display:grid;grid-template-columns:auto minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:8px 10px;padding:10px 14px;background:var(--panel);border:1px solid var(--line);border-radius:12px}
 .tb-selc[hidden]{display:none}
 .tb-selc label{font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--mut)}
 .tb-selc select{min-height:44px;max-width:100%;padding:0 10px;border-radius:9px;border:1px solid var(--line2);background:var(--panel2);color:var(--fg);font:inherit;font-weight:600}
-.tb-selc select+label{margin-left:10px}
+.tb-selc select+label{margin-left:10px}.tb-selc select{width:100%}
+@container (max-width:720px){.tb-selc{grid-template-columns:auto minmax(0,1fr)}.tb-selc select+label{margin-left:0}}
+@container (max-width:420px){.tb-selc{grid-template-columns:minmax(0,1fr)}}
 .tb-comp-g{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr));gap:12px 22px;margin-top:6px;align-items:start}
 .tb-comp-c{overflow-x:auto;min-width:0}
 .tb-comp-m{max-height:460px;overflow-y:auto}
@@ -1319,7 +1323,7 @@ details.tb-in-calc p{font-size:13px;color:var(--mut);margin:4px 0 0}
 .tb-comp-tab thead th{white-space:normal;vertical-align:bottom;position:sticky;top:0;background:var(--panel);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--mut);font-weight:700}
 .tb-comp-tab thead th:first-child{text-align:left}
 .tb-comp-tab .sube{color:var(--verde);font-weight:700}.tb-comp-tab .baja{color:var(--rojo);font-weight:700}
-@media (max-width:480px){.tb-selc select+label{margin-left:0}.tb-comp-tab{font-size:13px}.tb-comp-tab th,.tb-comp-tab td{padding:7px 5px}.tb-comp-tab thead th{font-size:12px;letter-spacing:.03em}}
+@container (max-width:460px){.tb-selc select+label{margin-left:0}.tb-comp-tab{font-size:13px}.tb-comp-tab th,.tb-comp-tab td{padding:7px 5px}.tb-comp-tab thead th{font-size:12px;letter-spacing:.03em}}
 @media print{.tb-selc{display:none}.tb-comp-m{max-height:none;overflow:visible}}
 .fc-sel{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;margin:0 0 12px}
 .fc-sel label{font-weight:600;color:var(--tenue)}
@@ -1457,7 +1461,8 @@ button.copi:focus-visible{outline:3px solid var(--foco);outline-offset:3px}
 .tb-hero-copi .copi-guia{flex-direction:column;align-items:flex-start;gap:6px}
 .tb-hero-copi .burbuja{font-size:14px;max-width:210px;border-radius:14px 14px 14px 4px;color:#1F2A25}
 .tb-hero-copi{align-self:end}
-@media (max-width:1000px){.tb-hero-copi{display:none}}
+/* B16: Copi ya no se esconde cuando el espacio es angosto (menú abierto, zoom, celular): pasa arriba, en fila con su globo */
+@container (max-width:880px){.tb-hero-copi{display:block;justify-self:center;align-self:center;max-width:100%}.tb-hero-copi .copi-guia{flex-direction:row;align-items:center;justify-content:center}.tb-hero-copi .burbuja{max-width:min(440px,100%);border-radius:14px 14px 14px 4px}}
 @media print{.copi{display:none!important}}
 .m3-guia{position:absolute;right:16px;bottom:16px;z-index:5;max-width:380px}
 .m3-guia .burbuja{box-shadow:0 8px 26px rgba(31,42,37,.2)}
@@ -1654,7 +1659,7 @@ small{font-size:max(12px,.85em)}
   .titulo .ruta a{display:inline-flex;align-items:center;min-height:44px;padding:0 4px;margin:0 -4px}
 }
 /* B8: a 420 px o menos, las cuatro pestañas del Inicio en dos filas (antes la última quedaba fuera de la pantalla) */
-@media (max-width:420px){.tb-vtabs{display:grid;grid-template-columns:1fr 1fr;overflow:visible}.tb-vtabs button{padding:0 8px}}
+@container (max-width:400px){.tb-vtabs{display:grid;grid-template-columns:1fr 1fr;overflow:visible}.tb-vtabs button{padding:0 8px}}
 /* ═════ B9: gráficas (skill dataviz). Cifra clave arriba, rótulos directos, leyenda visible; relieve en pantalla y plano al imprimir (D-1) ═════ */
 .g-cifra{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin:0 0 10px}
 .g-cifra b{font-family:var(--serif-t);font-weight:400;font-size:28px;line-height:1.1;font-variant-numeric:tabular-nums;color:var(--tinta)}
@@ -1722,7 +1727,7 @@ small{font-size:max(12px,.85em)}
 /* El encabezado del Inicio se acomoda al ancho del tablero, no al de la ventana: con el menú abierto y unos 1.024 px
    la columna central quedaba en 66 px y el título se partía palabra por palabra */
 .tb{container-type:inline-size}
-@container (max-width:880px){.tb-hero{grid-template-columns:1fr}.tb-hero>div:first-child{display:none}.tb-hero-d{align-items:center}.tb-acc{justify-content:center}}
+@container (max-width:880px){.tb-hero{grid-template-columns:1fr}.tb-hero-d{align-items:center}.tb-acc{justify-content:center}}
 /* ═════ B10: guía por pantalla (la presentación de cinco escenas y sus estilos pz-* se retiraron el 2026-12-02: ya no la usaba nadie; ahora es la guía de presentacion.js) ═════ */
 /* guía por pantalla */
 .rc{position:fixed;inset:0;z-index:120}
@@ -1826,8 +1831,8 @@ a.vd,button.vd{text-decoration:none;font:inherit;text-align:left;cursor:pointer}
 .tb-vidrio .tb-kpi::before{background:var(--c)}
 .tb-vidrio .tb-kpi.alerta{border-color:rgba(242,201,76,.55)}.tb-vidrio .tb-kpi.alerta .tb-kpi-n{color:#f2c94c}
 @media (prefers-reduced-motion:reduce){.tb-vidrio .tb-kpi{transition:none}.tb-vidrio .tb-kpi:hover{transform:none}}
-@media (max-width:1100px){.tb-cab{grid-template-columns:1fr 1fr}.tb-cab>:nth-child(2){grid-column:1/-1;order:-1}}
-@media (max-width:640px){.tb-cab{grid-template-columns:1fr}.tb-vidrio{padding:20px 10px 12px;border-radius:12px}}
+@container (max-width:970px){.tb-cab{grid-template-columns:1fr 1fr}.tb-cab>:nth-child(2){grid-column:1/-1;order:-1}}
+@container (max-width:600px){.tb-cab{grid-template-columns:1fr}.tb-vidrio{padding:20px 10px 12px;border-radius:12px}}
 
 /* ══ B13: el mapa con gráficas (paneles de cristal alrededor de Caldas inclinado) ══ */
 .m3-vista{display:flex;gap:4px;pointer-events:auto}
@@ -1953,7 +1958,7 @@ body.m3-sala .m3-vista [aria-pressed=true]{background:linear-gradient(180deg,rgb
 @supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.inf-hal .hallazgo{background:rgba(27,65,112,.92)}}
 @media print{.inf-hal h2,.inf-hal .hallazgo,.inf-hal .hallazgo .hn,.inf-hal .hallazgo p,.inf-hal .hallazgo .et,.inf-hal .hallazgo .calc,.inf-hal .hallazgo .calc b{color:#000!important}
   .inf-hal .hallazgo{background:none!important;border-color:#bbb;border-top-color:#999;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none}}
-@media (min-width:1101px){.tb-mapa-c{grid-template-columns:minmax(0,2fr) minmax(0,1fr)}}
+@container (min-width:971px){.tb-mapa-c{grid-template-columns:minmax(0,2fr) minmax(0,1fr)}}
 
 /* rector.css — B15 (2026-12-02): vista del rector y sede, volver, comparativas */
 
@@ -2299,6 +2304,10 @@ body.m3-sala .m3-vista [aria-pressed=true]{background:linear-gradient(180deg,rgb
 #copi-ing .burbuja .copi-volver{display:block}
 @media (max-width:640px){.gr-mandos .gr-g{display:none}.gr-mandos .btn{padding:0 14px}}
 
+/* B16: mientras carga la primera pantalla tras ingresar, nada responde: enseguida sale la presentación de Copi */
+body.guia-pendiente .cab,body.guia-pendiente .riel,body.guia-pendiente .menu,body.guia-pendiente .panel,body.guia-pendiente .nav-inf{pointer-events:none}
+body.guia-pendiente{cursor:progress}
+
 /* armonia.css — B15 (2026-12-02). Último CSS del armado: lleva toda la app a la familia del Resumen y del mapa.
    Regla (decisión del usuario): el ENTORNO (fondo, cabecera, riel, menú, franjas, filtros, chips, botones, cifras) va en azul noche y cristal;
    las tablas largas y los formularios van en una HOJA clara y sólida dentro del marco oscuro, para leer y diligenciar bien.
@@ -2344,6 +2353,15 @@ body{background:radial-gradient(ellipse 90% 70% at 50% 18%,var(--n2) 0%,var(--n1
 .riel a.it:hover .pas{background:rgba(255,255,255,.14)}
 .riel .it.sel{color:var(--oro)}.riel .it.sel .pas{background:rgba(242,201,76,.2);box-shadow:inset 0 0 0 1px rgba(242,201,76,.55)}
 .riel .it.apagado{color:#8fa2bd}
+/* B16 (2026-12-02): los íconos del SIGE traen un relleno pastel pensado para fondo blanco; sobre el azul noche se veían lavados.
+   Inactivos: trazo claro y relleno translúcido. Activo: el dorado de siempre (el del riel), también en el menú lateral. */
+.riel .it .pas .ic{color:#e6edf7}
+.riel .it .ic>[fill]:not([fill="none"]),.menu .vista .ic>[fill]:not([fill="none"]){fill:rgba(255,255,255,.13)}
+.riel .it:hover .ic{color:#fff}
+.riel .it.sel .pas .ic{color:var(--oro)}.riel .it.sel .ic>[fill]:not([fill="none"]){fill:rgba(242,201,76,.32)}
+.menu .vista .ic{color:#dfe7f3}
+.nav-inf .ic>[fill]:not([fill="none"]){fill:rgba(255,255,255,.13)}.nav-inf .sel .ic>[fill]:not([fill="none"]),.nav-inf [aria-current] .ic>[fill]:not([fill="none"]){fill:rgba(242,201,76,.3)}
+.menu .vista.sel .ic{color:var(--oro)}.menu .vista.sel .ic>[fill]:not([fill="none"]){fill:rgba(242,201,76,.3)}
 .menu .grupo{color:var(--luz2)}
 .vista{color:var(--luz)}
 .vista:hover{background:rgba(255,255,255,.1)}
@@ -2389,9 +2407,9 @@ select option{color:#0d2340;background:#fff}
 .btn.suave:hover{background:rgba(242,201,76,.28)}
 .btn.prin{background:linear-gradient(180deg,#f6d466,#e3b92f);color:#0d2340;box-shadow:0 2px 10px rgba(3,12,26,.35)}
 .btn.prin:hover{background:linear-gradient(180deg,#ffe07c,#f2c94c);box-shadow:0 4px 14px rgba(3,12,26,.45)}
-.tarjeta .btn.sec,.tabla-c .btn.sec,.informe .btn.sec,.bt-panel .btn.sec,.hoja-c .btn.sec{background:#fff;color:#0d2340;border:1px solid #8aa0bb}
-.tarjeta .btn.sec:hover,.tabla-c .btn.sec:hover{background:#eef2f9}
-.tarjeta .btn.suave,.tabla-c .btn.suave,.informe .btn.suave{background:var(--suave);color:var(--accion-osc);border:0}
+.tarjeta .btn.sec,.tabla-c .btn.sec,.informe .btn.sec,.bt-panel .btn.sec,.hoja-c .btn.sec,.gr-panel .btn.sec,.rc-burbuja .btn.sec,.dlg .btn.sec{background:#fff;color:#0d2340;border:1px solid #8aa0bb}
+.tarjeta .btn.sec:hover,.tabla-c .btn.sec:hover,.gr-panel .btn.sec:hover,.rc-burbuja .btn.sec:hover,.dlg .btn.sec:hover{background:#eef2f9}
+.tarjeta .btn.suave,.tabla-c .btn.suave,.informe .btn.suave,.gr-panel .btn.suave,.rc-burbuja .btn.suave,.dlg .btn.suave{background:var(--suave);color:var(--accion-osc);border:0}
 .tarjeta .btn.prin,.tabla-c .btn.prin,.informe .btn.prin,.ing-tarjeta .btn.prin.claro{background:#16375e;color:#fff;box-shadow:none}
 .tarjeta .btn.prin:hover,.tabla-c .btn.prin:hover{background:#0d2340}
 .btn:focus-visible,.btn-r:focus-visible{outline:3px solid var(--oro);outline-offset:2px}
@@ -2435,7 +2453,8 @@ select option{color:#0d2340;background:#fff}
 .campo input,.campo select,.campo textarea,.fc-sel select,.cont button,.opciones-r label,.btn.sec,.tarjeta .btn.sec,.tabla-c .btn.sec{border-color:#76837e}
 .cont input{border-color:#76837e}
 .ing-tarjeta .btn.sec,.btn.sec{border-color:var(--cris-b2)}
-.tarjeta .btn.sec,.tabla-c .btn.sec,.informe .btn.sec{border-color:#76837e}
+.tarjeta .btn.sec,.tabla-c .btn.sec,.informe .btn.sec,.gr-panel .btn.sec,.rc-burbuja .btn.sec,.dlg .btn.sec{border-color:#76837e}
+.gr-panel .btn.sec:disabled{opacity:.45}
 #v-sede .ficha.editor>aside .campo input,#v-sede .ficha.editor>aside .campo textarea,#v-sede .ficha.editor>aside .campo select{border-color:#76837e}
 .ing-tarjeta input{border-color:var(--cris-b2)}
 
@@ -2575,6 +2594,14 @@ body.sin-copi #copi-rector{display:none}
   .nav-inf{background:var(--cris-f);border-top:1px solid var(--cris-b);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
   .nav-inf a,.nav-inf button{color:var(--luz2)}
   .nav-inf .sel,.nav-inf [aria-current]{color:var(--oro)}
+  .nav-inf .sel .pas{background:rgba(242,201,76,.16);box-shadow:inset 0 0 0 1px rgba(242,201,76,.4)}
+  /* B16: celular — rótulos legibles, la cifra del corte con su rótulo, y en la institución (sin buscador) el nombre del sistema arriba */
+  table.hoja td.secundario::before{color:#56636f}
+  #t-sedes-rector td.num{grid-column:1/-1;text-align:left;font-size:13px}
+  #t-sedes-rector td.num:not(.secundario)::before{content:attr(data-et) ": ";color:#56636f}
+  .cab .vivo+.quien.quien{margin-left:auto}
+  body:not(.cajon) .menu.menu{box-shadow:none!important}  /* el menú cerrado dejaba una sombra en el borde izquierdo */
+  .cab:has(#buscador[hidden]) .marca{display:flex}.cab:has(#buscador[hidden]) .marca img{display:none}
 }
 
 /* ─────────── 10. Impresión: negro sobre blanco ─────────── */
@@ -2585,6 +2612,34 @@ body.sin-copi #copi-rector{display:none}
     -webkit-backdrop-filter:none!important;backdrop-filter:none!important}
   .cifra b,.cifra small,.cifra span,.tarjeta h2,.seccion h2,.seccion .c,.tenue,.banda *{color:#000!important}
   .hoja th{background:#eee!important;color:#000!important}
+}
+
+/* B16 (2026-12-02): ventana para editar un usuario (hoja clara sobre velo oscuro, como las tablas y formularios) */
+.dlg{border:0;padding:0;border-radius:16px;width:min(520px,calc(100vw - 24px));max-height:calc(100vh - 24px);background:#fff;color:var(--tinta);box-shadow:0 24px 60px rgba(3,10,22,.55)}
+.dlg::backdrop{background:rgba(5,12,24,.62);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px)}
+.dlg form{display:grid;gap:14px;padding:18px 22px 20px}
+.dlg-cab{display:flex;align-items:center;gap:10px}.dlg-cab h2{margin:0;flex:1;display:flex;align-items:center;gap:8px;font-size:20px;color:var(--tinta)}
+.dlg-cab h2 .ic{width:22px;height:22px;color:var(--accion)}
+.dlg-x{min-width:44px;min-height:44px;font-size:18px;color:var(--tenue)}
+.dlg-correo{margin:0;display:grid;gap:2px;font-size:14px;overflow-wrap:anywhere}.dlg-correo b{font-size:15px}
+.dlg .chk{display:flex;align-items:center;gap:8px;min-height:44px;font-size:15px}
+.dlg .chk input{width:20px;height:20px;accent-color:var(--accion)}
+.dlg .chk:has(input:disabled){opacity:.6}
+.dlg-nota{margin:0;font-size:13px}
+.dlg-mandos{display:flex;justify-content:flex-end;gap:10px;flex-wrap:wrap;margin-top:4px}.dlg-mandos .btn{min-height:44px}
+.usu-acc{display:inline-flex;gap:8px;align-items:center;justify-content:flex-end;flex-wrap:wrap;width:100%}
+.usu-acc .btn .ic{width:16px;height:16px}
+@media (prefers-reduced-motion:no-preference){.dlg[open]{animation:dlg-entra .18s ease-out}@keyframes dlg-entra{from{opacity:0;transform:translateY(8px) scale(.98)}to{opacity:1;transform:none}}}
+.dlg .tenue,.dlg-correo .tenue{color:#55606e}
+/* B16: en el estilo claro, el porcentaje de los segmentadores iba en el color de la serie (ámbar 2,8:1); el texto va en tinta */
+.tb[data-tema="claro"] .tb-seg-p{color:#3d4a5c}
+/* B16 (2026-12-02): con el menú lateral abierto, el contenido tiene ~300 px menos que la ventana. Entre 861 y 1200 px el encabezado
+   de cada vista (título + recuadro de cifras) se apila, como ya lo hacía bajo 900 px; antes el título quedaba en una columna angosta. */
+@media (min-width:861px) and (max-width:1200px){
+  body:not(.menu-plegado) .vista-m:not(.tb)>.titulo{grid-template-columns:1fr}
+  body:not(.menu-plegado) .vista-m:not(.tb)>.titulo>.vh{grid-column:1;grid-row:auto;margin-top:12px;max-width:none;min-width:0}
+  body:not(.menu-plegado) .titulo.compacta .vh{grid-template-columns:minmax(0,1fr);grid-template-areas:"l" "n" "b" "ley";row-gap:2px}
+  body:not(.menu-plegado) .titulo.compacta .vh-b{margin-top:6px}
 }
 
 </style>
@@ -2599,7 +2654,7 @@ body.sin-copi #copi-rector{display:none}
   <button class="btn-r" type="button" data-cajon aria-label="Plegar o desplegar el menú" aria-expanded="true"><i data-ic="menu"></i></button>
   <a class="marca" href="#" id="marca" aria-label="Inventario TIC, ir al inicio">
     <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAckAAABtCAMAAAD9G2oPAAADAFBMVEVMaXFue3xue3xue3xue3xue3xue3xue3xue3xue3xue3xue3xue3xue3xue3xue3xue3xue3xue3xue3xue3xue3xue3xue3xue3xue3xue3xue3zJvDJue3xue3zGuzIIbjvMvjICbDnu9O/WuSfRtifZqyLYqiLYtCS1z7dann7c6uItglPo7+fz9/HLuizYryMGZY0QckHP388dekt8rozm6trYsSSz0L5ppIEceEe+1cLUvCjRvzDSpCmSu6BopofI28no05zUoSHVrUPOuShqqItIkGSCtJhbmm8VdURzrpJ2pn3esEbcrjrkwGTu1Zviyozav26/uTLQqiPVqiRue3wAazn///8AY5PZqyTVuSfZsyXWuSjALS3YriLPwDLYrSLXryTPwTLaqyPYsCTZsCTYtiTSvS7RvSzRvi/RvzDbtSTPvSnXuCfYqiLSvSjUvCjXqiLXuijUuyjVuijZtCPYpyHZpiDZpR/YoB8Aazi/LCzZoSAbbYTBOS3IUy/OazXBPywGbDcUaogNZ4t3jVa0ozcrdHxPhTD8/fv69ebKiCnMZTXJVzLFXivIqipdimQEZJCqqj5EfW9SgWnUsCY7fjPLYTTMjynBNC3TuSjDRC0kcYDMuyx9ilHDRysreDRJgW7Hhi3TpiSvpCgziWHari3LoyS2nCTBoCUPbzbTqyXRcziGk047eHSRnCo4fHbO49rv3afkxGdJfTDiwV17iirLXjLBTizVoyI0dXeQjkRqkV7OrSaDnFHFtjCfpULUhzC/rTFZiDBykC15ky0veHu5tjsGbj19s5vC3NBop4obek3t2ZzbrzKekyceczUAaFCLk0vNsC9whleapkiClyyWnUbTfTaknz+4rTbKeClDkW2GuKFLlnOOvae108bo8u6XsH7v9vPx4rZrhCypvY9Um3retDnmyHTdsjWSjSivlSSNn0sCaFm9qyapmCcDaF2hkjp4l1XTfzV8lS3Kly5si1xvkC6laSvAdCmztT+0Ly3LvzOuqDJ40vI8AAAAVnRSTlMAdyBg8BAwwIBA0OCg7pARcLC7UETMmWbdiCIz/VWq/vb9+Qb89vzt8kqWHM8UCvrw/uwv3IIh/ESQ4z/8/OloIzdk9cv4hrh2qDl+lMXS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" alt="Gobierno de Caldas · Secretaría de Educación" width="180" height="40">
-    <span class="sige"><b>INVENTARIO TIC</b><small>Secretaría de Educación de Caldas</small></span>
+    <span class="sige"><b>INVENTARIO TIC</b></span>
   </a>
   <form class="buscador" role="search" id="buscador">
     <i data-ic="lupa"></i>
@@ -3062,6 +3117,20 @@ body.sin-copi #copi-rector{display:none}
     <table class="hoja"><thead><tr><th scope="col">Correo</th><th scope="col">Nombre</th><th scope="col">Cargo</th><th scope="col">Rol</th><th scope="col">Estado</th><th scope="col"><span class="oculto">Acción</span></th></tr></thead>
     <tbody id="tb-usuarios"></tbody></table>
   </div>
+  <!-- B16 (2026-12-02): editar un usuario en una ventana encima de la lista (pedido del usuario) -->
+  <dialog class="dlg" id="dlg-usuario" aria-labelledby="dlg-usu-t">
+    <form id="f-editar-usuario" method="dialog" novalidate>
+      <div class="dlg-cab"><h2 id="dlg-usu-t"><i data-ic="identificacion"></i>Editar usuario</h2>
+        <button class="btn-r dlg-x" type="button" value="cancelar" data-cierra-dlg aria-label="Cerrar sin guardar"><span aria-hidden="true">✕</span></button></div>
+      <p class="dlg-correo"><span class="tenue">Correo</span><b id="eu-correo"></b></p>
+      <div class="campo" id="c-eu-nombre"><label for="eu-nombre">Nombre</label><input id="eu-nombre" maxlength="120" autocomplete="off" required></div>
+      <div class="campo"><label for="eu-cargo">Cargo</label><input id="eu-cargo" maxlength="80" autocomplete="off"></div>
+      <div class="campo"><label for="eu-rol">Rol</label><select id="eu-rol"><option value="CONSULTA">Consulta (solo ve)</option><option value="ADMIN">Administrador</option></select></div>
+      <label class="chk"><input type="checkbox" id="eu-activo"> Activo (puede entrar con su correo)</label>
+      <p class="tenue dlg-nota" id="eu-nota"></p>
+      <div class="dlg-mandos"><button class="btn sec" type="button" data-cierra-dlg>Cancelar</button><button class="btn prin" type="submit" id="eu-guardar">Guardar cambios</button></div>
+    </form>
+  </dialog>
 </section>
 
 <!-- ═════ SECRETARÍA: INFORME DEL CORTE ═════ -->
@@ -3553,7 +3622,8 @@ $("#ing-codigo").addEventListener("submit",async e=>{e.preventDefault();const c=
   limpiar($("#c-codigo"));ocupado(b,true,"Entrando…");const r=await API.llamar("validarCodigo",{correo:correoIng,codigo:c});ocupado(b,false);
   if(!r.ok){marcar($("#c-codigo"),r.error,$("#f-codigo"));return}
   guardarSesion(r);entrar()});
-function entrar(){S.cargadas=false;const h=esRector()?"#rector":"#inicio";if(location.hash===h)ir();else location.hash=h}
+/* B16: al ingresar (no al recargar) Copi presenta el sistema antes de que se pueda hacer nada (presentacion.js) */
+function entrar(){S.cargadas=false;S.presentar=true;document.body.classList.add("guia-pendiente");clearTimeout(entrar.t);entrar.t=setTimeout(()=>document.body.classList.remove("guia-pendiente"),15000);const h=esRector()?"#rector":"#inicio";if(location.hash===h)ir();else location.hash=h}
 
 /* ══ Errores en los campos ══ */
 function marcar(campo,msg,ctl){if(!campo)return;campo.classList.add("con-error");let e=$(":scope > .error",campo);
@@ -4117,9 +4187,32 @@ async function pintarUsuarios(){
   $("#tb-usuarios").innerHTML=r.usuarios.map(u=>`<tr><td class="principal">${esc(u.correo)}</td><td class="secundario" data-et="Nombre">${esc(u.nombre)}</td><td class="secundario" data-et="Cargo">${esc(u.cargo)}</td>
     <td class="secundario" data-et="Rol">${({ADMIN:"Administrador",CONSULTA:"Consulta"})[String(u.rol).toUpperCase()]||esc(u.rol)}</td>
     <td class="estado">${u.activo?'<span class="chip ok">Activo</span>':`<span class="chip gris">Inactivo</span>`}</td>
-    <td class="opc" style="text-align:right">${u.correo===yo?'<span class="tenue">Usted</span>':`<button class="btn sec" type="button" style="height:36px" data-u="${esc(u.correo)}" data-a="${u.activo?"0":"1"}">${u.activo?"Desactivar":"Activar"}</button>`}</td></tr>`).join("");
+    <td class="opc"><span class="usu-acc"><button class="btn sec" type="button" style="height:36px" data-editar="${esc(u.correo)}">${ic("editar")}Editar</button>${u.correo===yo?'<span class="tenue">Usted</span>':`<button class="btn sec" type="button" style="height:36px" data-u="${esc(u.correo)}" data-a="${u.activo?"0":"1"}">${u.activo?"Desactivar":"Activar"}</button>`}</span></td></tr>`).join("");
+  USU=r.usuarios;
 }
-$("#tb-usuarios").addEventListener("click",async e=>{const b=e.target.closest("[data-u]");if(!b)return;
+/* B16 (2026-12-02): editar en una ventana superpuesta. Usa actualizarUsuario, que ya acepta nombre, cargo, rol y activo
+   (backend/Usuarios.gs); el servidor no deja que un administrador se quite a sí mismo el acceso: aquí esos campos van bloqueados. */
+let USU=[],usuVuelta=null;
+function editarUsuario(correo,origen){const u=USU.find(x=>x.correo===correo);if(!u)return;const d=$("#dlg-usuario"),yo=u.correo===(S.quien||{}).correo;
+  usuVuelta=origen||document.activeElement;limpiar($("#c-eu-nombre"));
+  $("#eu-correo").textContent=u.correo;$("#eu-nombre").value=u.nombre||"";$("#eu-cargo").value=u.cargo||"";
+  $("#eu-rol").value=String(u.rol).toUpperCase()==="ADMIN"?"ADMIN":"CONSULTA";$("#eu-activo").checked=!!u.activo;
+  $("#eu-rol").disabled=yo;$("#eu-activo").disabled=yo;
+  $("#eu-nota").textContent=yo?"Es su propio usuario: puede cambiar su nombre y su cargo, pero no quitarse el rol de administrador ni desactivarse.":"El correo no se cambia: es la llave del usuario. Si cambió de correo, agregue uno nuevo y desactive este.";
+  d.showModal();$("#eu-nombre").focus()}
+function cerrarDlgUsuario(){const d=$("#dlg-usuario");if(d.open)d.close()}
+$("#dlg-usuario").addEventListener("close",()=>{const v=usuVuelta;usuVuelta=null;if(v&&document.contains(v))v.focus()});
+$("#dlg-usuario").addEventListener("click",e=>{if(e.target.closest("[data-cierra-dlg]")||e.target===e.currentTarget){e.preventDefault();cerrarDlgUsuario()}});
+$("#f-editar-usuario").addEventListener("submit",async e=>{e.preventDefault();const nombre=$("#eu-nombre").value.trim();
+  if(!nombre){marcar($("#c-eu-nombre"),"Escriba el nombre.",$("#eu-nombre"));$("#eu-nombre").focus();return}
+  const b=$("#eu-guardar"),correo=$("#eu-correo").textContent,yo=correo===(S.quien||{}).correo,datos={correo,nombre,cargo:$("#eu-cargo").value.trim()};
+  if(!yo){datos.rol=$("#eu-rol").value;datos.activo=$("#eu-activo").checked}
+  ocupado(b,true,"Guardando…");const x=await API.llamar("actualizarUsuario",datos);ocupado(b,false);
+  if(!x.ok){aviso(x.error,true);return}
+  if(yo&&S.quien){S.quien.nombre=nombre;S.quien.cargo=datos.cargo;escribirSesion({token:S.token,rol:S.rol,quien:S.quien});if(typeof pintarQuien==="function")pintarQuien()}
+  cerrarDlgUsuario();aviso("Usuario actualizado.");pintarUsuarios()});
+$("#tb-usuarios").addEventListener("click",async e=>{const ed=e.target.closest("[data-editar]");if(ed){editarUsuario(ed.dataset.editar,ed);return}
+  const b=e.target.closest("[data-u]");if(!b)return;
   const x=await API.llamar("actualizarUsuario",{correo:b.dataset.u,activo:b.dataset.a==="1"});if(!x.ok){aviso(x.error,true);return}aviso("Usuario actualizado.");pintarUsuarios()});
 $("#f-usuario").addEventListener("submit",async e=>{e.preventDefault();const b=$("button",e.target);ocupado(b,true);
   const x=await API.llamar("crearUsuario",{correo:$("#u-correo").value.trim(),nombre:$("#u-nombre").value.trim(),cargo:$("#u-cargo").value.trim(),rol:$("#u-rol").value});ocupado(b,false);
@@ -4382,7 +4475,7 @@ async function pintarInicio(ya){
   const v=$("#v-inicio");v.setAttribute("aria-busy","true");
   if(!ya&&S.hidratada&&S.resumen0&&!TBC.ver)ya=S.resumen0;   // B15: lo último guardado, mientras se revisa por detrás
   if(!await datosCorte(true,ya&&ya.ok?ya:null,TBC.ver)){v.removeAttribute("aria-busy");return}
-  v.removeAttribute("aria-busy");try{performance.mark("inv-inicio-pintado")}catch(_){}
+  v.removeAttribute("aria-busy");try{performance.mark("inv-inicio-pintado")}catch(_){}if(typeof presentarSiPrimeraVez==="function"&&(S.presentar||document.body.classList.contains("guia-pendiente")))presentarSiPrimeraVez();
   if(D.vacio){$("#tb-sub").textContent="No hay cortes cargados.";$("#tb-kpis").innerHTML="";return}
   const {r,c,U,van,bor,sin,RT,ies}=D,q=S.quien||{},hist=!!D.idc,fin=c.estado==="CERRADO";
   tbCortesSel();
@@ -5830,6 +5923,8 @@ const grSec=(id,alt)=>()=>{const h=$(id);return h?h.closest(".tarjeta"):alt?$(al
 const GR_PASOS=[
   {v:"rector",c:[["#v-rector > .titulo"]],cara:"alegria",antena:"explica",anim:"saluda",
    t:"¡Hola! Soy <b>Copi</b>. Le muestro, en un par de minutos, cómo se pone al día el <b>inventario de los equipos</b> de las sedes de su institución. Puede omitir la guía; la vuelve a ver en el menú del usuario, en «Presentación de Copi»."},
+  {v:"rector",c:[["#copi-rector .copi"],["#copi-rector"]],cara:"alegria",antena:"explica",
+   t:"Yo me quedo aquí abajo mientras trabaja. Si le surge una duda, <b>tóqueme</b>: le respondo las preguntas más comunes."},
   {v:"rector",c:[["#v-rector > .titulo .vh"],["#v-rector > .titulo"]],cara:"alegria",antena:"explica",
    t:"Arriba ve cuántas sedes de su institución ya enviaron y, si el corte está abierto, hasta cuándo hay plazo."},
   {v:"rector",c:[["#v-rector .tabla-c"]],cara:"alegria",antena:"explica",
@@ -5858,12 +5953,61 @@ const GR_PASOS=[
    t:"En <b>Ayuda</b> están «Cómo contar los equipos» y «Cómo tomar la ubicación», con los pasos y las dudas más comunes."},
   {v:"rector",c:[["#quien-i"]],cara:"alegria",antena:"celebra",anim:"celebra",
    t:"Y este es el <b>menú del usuario</b>: «Guía de esta pantalla» y «Presentación de Copi» para volver a ver estas guías, «Mostrar a Copi» para apagarme, y «Salir». En «Ayuda», del menú lateral, están los pasos para contar y para tomar la ubicación. ¡Gracias!"}];
+/* B16 (2026-12-02): presentación de la Secretaría, pedida por el usuario: sale sola al ingresar y recorre lo nuevo
+   (Resumen, comparar cortes, segmentadores, módulos, Sedes, Instituciones, Informe, Cortes y, para ADMIN, Usuarios y Bitácora). */
+const GS_PASOS=[
+  {v:"inicio",c:[["#v-inicio .tb-hero"]],cara:"alegria",antena:"explica",anim:"saluda",
+   t:"¡Hola! Soy <b>Copi</b>. En un par de minutos le muestro el <b>Inventario TIC</b>: cómo va el corte, cómo encontrar una sede o una institución y dónde están los informes. Puede omitir la guía; la vuelve a ver en el menú del usuario, en «Presentación de Copi»."},
+  {v:"inicio",c:[["#tb-valor"]],cara:"alegria",antena:"explica",
+   t:"Este es el <b>avance del corte</b>: cuántas sedes ya enviaron de todo el universo y cuánto falta para el plazo. Tóquelo para ir a la lista de sedes."},
+  {v:"inicio",c:[["#v-inicio .tb-acc"]],cara:"alegria",antena:"explica",
+   t:"Atajos: <b>Para llamar hoy</b> (instituciones con sedes sin empezar; el número rojo dice cuántas), el <b>informe</b>, el <b>mapa</b>, el <b>formato del MEN</b> en Excel y el estilo claro u oscuro."},
+  {v:"inicio",c:[["#tb-selc"]],cara:"pensando",antena:"piensa",
+   t:"<b>Ver el corte</b>: elija un corte anterior para verlo. <b>Comparar con</b>: póngalo frente a otro y vea qué cambió."},
+  {v:"inicio",c:[["#tb-kpis"],["#v-inicio .tb-vidrio"]],cara:"alegria",antena:"explica",
+   t:"Las <b>cifras del corte</b>. Cada tarjeta lleva a la lista de esas sedes."},
+  {v:"inicio",c:[["#tb-segs"]],cara:"alegria",antena:"explica",
+   t:"<b>Segmentadores</b>: filtre por estado, tipo de conectividad o estrategia. El mapa y los municipios se ajustan a lo que elija."},
+  {v:"inicio",c:[["#tb-vtabs"]],cara:"alegria",antena:"explica",
+   t:"Cuatro pestañas: <b>Panorama</b> (el mapa por municipio), <b>Avance</b> día a día, <b>Hallazgos</b> y <b>Equipos</b>."},
+  {v:"inicio",c:[[".riel"],["#nav-sec"]],cara:"alegria",antena:"explica",
+   t:()=>`Los <b>módulos</b>: <b>Corte</b> (Resumen, Sedes e Instituciones), <b>Reportes</b> (Informe del corte y Mapa de sedes) y <b>Gestión</b> (Cortes${esAdmin()?", Usuarios y Bitácora":""}). El módulo en que está se ve en dorado. Con ☰, arriba a la izquierda, se pliega o despliega el menú.`},
+  {v:"sedes",c:[["#filtros-sedes"]],cara:"alegria",antena:"explica",
+   t:"<b>Sedes</b>: filtre por estado (enviadas, en borrador, sin empezar o con bajas) o por municipio, y descargue la lista."},
+  {v:"sedes",c:[["#v-sedes .tabla-c"],["#tb-sedes"]],cara:"alegria",antena:"explica",
+   t:"Toque una sede para ver su <b>ficha al lado</b>, sin perder la lista: lo que reportó, su historial y sus versiones."},
+  {v:"instituciones",c:[["#filtros-inst"]],cara:"alegria",antena:"explica",
+   t:"<b>Instituciones</b>: las que tienen sedes sin enviar, las completas o las que no tienen correo de contacto. Toque una para ver su avance y sus sedes."},
+  {v:"instituciones",c:[["#inst-recordar"]],cara:"neutral",antena:"aviso",
+   t:"Con este botón sale un <b>recordatorio por correo</b> a las instituciones que faltan y tienen correo."},
+  {v:"informe",c:[["#v-informe .barra"]],cara:"alegria",antena:"explica",
+   t:"<b>Informe del corte</b>, para el Secretario: se arma solo con lo que hay en el sistema. Imprímalo o guárdelo en PDF, o descargue el <b>formato del MEN</b> y la <b>tabla para Power BI</b>."},
+  {v:"informe",c:[["#informe > :first-child"],["#informe"]],cara:"pensando",antena:"piensa",
+   t:"Debajo están las cifras, los municipios con más cambio, el origen y el tipo de los equipos y <b>qué nos dicen los datos</b>. El detalle va en pestañas."},
+  {v:"cortes",c:[["#v-cortes .tabla-c"],["#tb-cortes"]],cara:"alegria",antena:"explica",
+   t:"<b>Cortes</b>: cada corte con su estado, las sedes que enviaron, sus equipos y su descarga."},
+  {v:"cortes",admin:true,c:[["#cortes-acciones .tarjeta"]],cara:"neutral",antena:"aviso",
+   t:"Solo para administradores: aquí se <b>abre</b> un corte con su fecha y su plazo, se <b>amplía el plazo</b> y se pasa a revisión o se <b>cierra</b>."},
+  {v:"usuarios",admin:true,c:[["#f-usuario"]],cara:"alegria",antena:"explica",
+   t:"<b>Usuarios</b> de la Secretaría: agregue a un funcionario con su correo, su nombre, su cargo y su rol. Entra con un código que le llega al correo."},
+  {v:"usuarios",admin:true,c:[["#v-usuarios .tabla-c"]],cara:"alegria",antena:"explica",
+   t:"Con <b>Editar</b> cambia el nombre, el cargo, el rol o el estado en una ventana encima de la lista. Nada se borra: un usuario se desactiva."},
+  {v:"bitacora",admin:true,c:[["#v-bitacora .tabla-c"],["#v-bitacora > .titulo"]],cara:"pensando",antena:"piensa",
+   t:"<b>Bitácora</b>: quién hizo qué y cuándo (ingresos, envíos, cortes, usuarios, correos y exportaciones)."},
+  {v:"inicio",c:[["#buscador"]],cara:"alegria",antena:"explica",
+   t:"El <b>buscador</b> encuentra una sede, una institución o un municipio por nombre o por código DANE. También se abre con <b>Ctrl + K</b>."},
+  {v:"inicio",c:[["#copi-inicio .copi"],["#copi-inicio"]],cara:"alegria",antena:"explica",
+   t:"Yo me quedo aquí. Si tiene una duda, <b>tóqueme</b>: le respondo las preguntas más comunes."},
+  {v:"inicio",c:[["#quien-i"]],cara:"alegria",antena:"celebra",anim:"celebra",
+   t:"Y este es el <b>menú del usuario</b>: «Guía de esta pantalla», «Presentación de Copi» para volver a ver esto, «Mostrar a Copi» para apagarme, y «Salir». ¡Gracias!"}];
 const GR={i:0,abierta:false,vuelta:null,c:null,inertes:[],raf:0,dane:null,saltados:new Set(),ocupado:false};
 const grEnPantalla=el=>{if(!rcVisible(el))return false;const r=el.getBoundingClientRect();return r.right>4&&r.left<innerWidth-4};
-function grEl(p){for(const [s,t] of p.c){const el=typeof s==="function"?s():$(s);if(el&&grEnPantalla(el))return {el,t:t||p.t}}return null}
+function grEl(p){for(const [s,t] of p.c){const el=typeof s==="function"?s():$(s);if(el&&grEnPantalla(el)){const x=t||p.t;return {el,t:typeof x==="function"?x():x}}}return null}
 const grEspera=(f,ms=6000)=>new Promise(res=>{const t0=Date.now(),v=()=>{let ok=false;try{ok=f()}catch(e){}if(ok||Date.now()-t0>ms)res(!!ok);else setTimeout(v,80)};v()});
 /* Lleva la página a la vista del paso: «rector» (Mi institución) o «sede» (la primera sin enviar, o la primera) */
 async function grVista(v){
+  if(v!=="rector"&&v!=="sede"){const sec=$("#v-"+v);if(vistaActual!==v)location.hash="#"+v;
+    return grEspera(()=>vistaActual===v&&sec&&sec.classList.contains("on")&&!sec.hasAttribute("aria-busy")&&!$("#v-cargando.on"))}
   if(v==="rector"){if(vistaActual!=="rector")location.hash="#rector";return grEspera(()=>vistaActual==="rector"&&$("#v-rector").classList.contains("on")&&$("#t-sedes-rector tr"))}
   if(!GR.dane){const s=S.sedes.find(x=>estDe(x)!=="env")||S.sedes[0];if(!s)return false;GR.dane=String(s.codigo_dane_sede)}
   const d=GR.dane;if(vistaActual!=="sede"||parametro!==d)location.hash="#sede/"+d;
@@ -5889,7 +6033,7 @@ function grInerte(on){if(on){GR.inertes=[...document.body.children].filter(e=>e.
   else{GR.inertes.forEach(e=>e.inert=false);GR.inertes=[]}}
 /* el foco sobre el elemento real (se sigue durante el desplazamiento) */
 function grUbicar(){if(!GR.abierta)return;const p=GR.pasos[GR.i],r=p&&grEl(p),f=$("#gr-foco");if(!r){f.hidden=true;return}f.hidden=false;
-  const b=r.el.getBoundingClientRect(),m=7,x1=Math.max(4,b.left-m),y1=Math.max(4,b.top-m),x2=Math.min(innerWidth-4,b.right+m),y2=Math.min(innerHeight-4,b.bottom+m);
+  const b=r.el.getBoundingClientRect(),m=7,P=$("#gr-panel").getBoundingClientRect(),tapa=b.right>P.left&&b.left<P.right&&b.top<P.top-40,x1=Math.max(4,b.left-m),y1=Math.max(4,b.top-m),x2=Math.min(innerWidth-4,b.right+m),y2=Math.min(innerHeight-4,b.bottom+m,tapa?P.top-8:Infinity);  // B16: el foco no se mete debajo del panel cuando el elemento es más alto que la pantalla
   Object.assign(f.style,{left:x1+"px",top:y1+"px",width:Math.max(0,x2-x1)+"px",height:Math.max(0,y2-y1)+"px"})}
 function grSegui(ms=800){const t0=performance.now();cancelAnimationFrame(GR.raf);const f=()=>{grUbicar();if(performance.now()-t0<ms)GR.raf=requestAnimationFrame(f)};f()}
 /* relleno al final de la página, para poder subir hasta arriba lo que queda cerca del final (el panel de la guía tapa la parte de abajo) */
@@ -5914,19 +6058,25 @@ function grPinta(p,r){const n=GR.pasos.length-GR.saltados.size,k=GR.pasos.slice(
 function grSigue(d){if(!GR.abierta)return;const ult=$("#gr-sig").textContent==="Terminar";if(d>0&&ult){grCierra(true);return}grPaso(GR.i+d,d)}
 function grCierra(){if(!GR.abierta)return;GR.abierta=false;cancelAnimationFrame(GR.raf);if(GR.c)GR.c.senalar(null);
   const g=$("#gr");g.hidden=true;grRelleno(false);$("#gr-copi").innerHTML="";GR.c=null;grInerte(false);document.body.classList.remove("con-guia-r");
-  const v=GR.vuelta;GR.vuelta=null;GR.dane=null;if(vistaActual!=="rector"&&esRector())location.hash="#rector";
+  const v=GR.vuelta;GR.vuelta=null;GR.dane=null;if(vistaActual!=="rector"&&esRector())location.hash="#rector";else if(!esRector()&&vistaActual!=="inicio"&&S.token)location.hash="#inicio";
   setTimeout(()=>{if(v&&v.focus&&document.contains(v))v.focus()},60)}
 async function abrirPresentacion(){
-  if(!esRector()){abrirRecorrido();return}
-  if(GR.abierta)return;
-  GR.abierta=true;GR.vuelta=document.activeElement;GR.pasos=GR_PASOS;GR.saltados=new Set();GR.i=0;GR.dane=null;guardarLocal(GR_KEY,"vista");
+  if(GR.abierta)return;document.body.classList.remove("guia-pendiente");
+  GR.abierta=true;GR.vuelta=document.activeElement;GR.pasos=esRector()?GR_PASOS:GS_PASOS.filter(p=>!p.admin||esAdmin());GR.saltados=new Set();GR.i=0;GR.dane=null;guardarLocal(GR_KEY,"vista");
   const g=grCrear();$(".menu-usuario")&&$(".menu-usuario").classList.remove("abierto");document.body.classList.remove("cajon");
   $("#gr-copi").innerHTML=copiGuia("",{tam:112});const cg=$("#gr-copi .copi-guia");activarCopi(cg);GR.c=cg._c;
   g.hidden=false;grInerte(true);$("#gr-panel").focus({preventScroll:true});
   $("#gr-n").textContent="Un momento…";$("#gr-texto").textContent="";
   await grPaso(0,1)}
 /* La primera vez que una institución entra en este equipo (la llama pintarRector) */
-function presentarSiPrimeraVez(){if(esRector()&&leerLocal(GR_KEY)!=="vista"&&!GR.abierta&&!$("dialog[open]"))setTimeout(()=>{if(esRector()&&!GR.abierta&&leerLocal(GR_KEY)!=="vista"&&vistaActual==="rector")abrirPresentacion()},700)}
+/* B16 (2026-12-02, pedido del usuario): la presentación sale sola apenas se ingresa (rector y Secretaría), antes de poder hacer nada:
+   entrar() marca S.presentar y pone body.guia-pendiente (bloquea los clics mientras carga la primera pantalla). Al recargar con la
+   sesión guardada no sale (salvo el rector que nunca la ha visto en este equipo). */
+function presentarSiPrimeraVez(){
+  const casa=esRector()?"rector":"inicio",toca=S.presentar||(esRector()&&leerLocal(GR_KEY)!=="vista");
+  if(!toca||GR.abierta){document.body.classList.remove("guia-pendiente");return}
+  S.presentar=false;
+  setTimeout(()=>{if(!GR.abierta&&S.token&&vistaActual===casa)abrirPresentacion();else document.body.classList.remove("guia-pendiente")},350)}
 document.addEventListener("click",e=>{const b=e.target.closest("[data-presenta]");if(b){e.preventDefault();document.body.classList.remove("cajon");abrirPresentacion()}
   const g=e.target.closest("[data-recorrido]");if(g){e.preventDefault();$(".menu-usuario")&&$(".menu-usuario").classList.remove("abierto");abrirRecorrido()}});
 
