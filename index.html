@@ -3623,7 +3623,7 @@ $("#ing-codigo").addEventListener("submit",async e=>{e.preventDefault();const c=
   if(!r.ok){marcar($("#c-codigo"),r.error,$("#f-codigo"));return}
   guardarSesion(r);entrar()});
 /* B16: al ingresar (no al recargar) Copi presenta el sistema antes de que se pueda hacer nada (presentacion.js) */
-function entrar(){S.cargadas=false;S.presentar=true;document.body.classList.add("guia-pendiente");clearTimeout(entrar.t);entrar.t=setTimeout(()=>document.body.classList.remove("guia-pendiente"),15000);const h=esRector()?"#rector":"#inicio";if(location.hash===h)ir();else location.hash=h}
+function entrar(){S.cargadas=false;if(!grVista1())document.body.classList.add("guia-pendiente");clearTimeout(entrar.t);entrar.t=setTimeout(()=>document.body.classList.remove("guia-pendiente"),15000);const h=esRector()?"#rector":"#inicio";if(location.hash===h)ir();else location.hash=h}
 
 /* ══ Errores en los campos ══ */
 function marcar(campo,msg,ctl){if(!campo)return;campo.classList.add("con-error");let e=$(":scope > .error",campo);
@@ -4475,7 +4475,7 @@ async function pintarInicio(ya){
   const v=$("#v-inicio");v.setAttribute("aria-busy","true");
   if(!ya&&S.hidratada&&S.resumen0&&!TBC.ver)ya=S.resumen0;   // B15: lo último guardado, mientras se revisa por detrás
   if(!await datosCorte(true,ya&&ya.ok?ya:null,TBC.ver)){v.removeAttribute("aria-busy");return}
-  v.removeAttribute("aria-busy");try{performance.mark("inv-inicio-pintado")}catch(_){}if(typeof presentarSiPrimeraVez==="function"&&(S.presentar||document.body.classList.contains("guia-pendiente")))presentarSiPrimeraVez();
+  v.removeAttribute("aria-busy");try{performance.mark("inv-inicio-pintado")}catch(_){}if(!grVista1()||document.body.classList.contains("guia-pendiente"))presentarSiPrimeraVez();
   if(D.vacio){$("#tb-sub").textContent="No hay cortes cargados.";$("#tb-kpis").innerHTML="";return}
   const {r,c,U,van,bor,sin,RT,ies}=D,q=S.quien||{},hist=!!D.idc,fin=c.estado==="CERRADO";
   tbCortesSel();
@@ -5918,7 +5918,9 @@ function c3Montar(c){
    Los pasos apuntan a ids y secciones estables; los que no estén a la vista (p. ej. «Los equipos no cambiaron» en una sede sin corte
    anterior) se saltan. Para la Secretaría, «Presentación de Copi» abre la guía de la pantalla en que está.
    Y, al final, la guía del ingreso (¿qué entrada es la mía?) y la guía por pantalla (Copi señala las partes de la pantalla). ══ */
-const GR_KEY="inventario-tic-guia-rector-v1";
+/* Una marca por equipo para cada presentación (institución y Secretaría). GR_YA la recuerda en esta página si el navegador no deja guardar. */
+const GR_YA={},grClave=()=>esRector()?"inventario-tic-guia-rector-v1":"inventario-tic-guia-secretaria-v1";
+const grVista1=()=>!!GR_YA[grClave()]||leerLocal(grClave())==="vista",grMarca=()=>{GR_YA[grClave()]=true;guardarLocal(grClave(),"vista")};
 const grSec=(id,alt)=>()=>{const h=$(id);return h?h.closest(".tarjeta"):alt?$(alt):null};
 const GR_PASOS=[
   {v:"rector",c:[["#v-rector > .titulo"]],cara:"alegria",antena:"explica",anim:"saluda",
@@ -6062,20 +6064,18 @@ function grCierra(){if(!GR.abierta)return;GR.abierta=false;cancelAnimationFrame(
   setTimeout(()=>{if(v&&v.focus&&document.contains(v))v.focus()},60)}
 async function abrirPresentacion(){
   if(GR.abierta)return;document.body.classList.remove("guia-pendiente");
-  GR.abierta=true;GR.vuelta=document.activeElement;GR.pasos=esRector()?GR_PASOS:GS_PASOS.filter(p=>!p.admin||esAdmin());GR.saltados=new Set();GR.i=0;GR.dane=null;guardarLocal(GR_KEY,"vista");
+  GR.abierta=true;GR.vuelta=document.activeElement;GR.pasos=esRector()?GR_PASOS:GS_PASOS.filter(p=>!p.admin||esAdmin());GR.saltados=new Set();GR.i=0;GR.dane=null;grMarca();
   const g=grCrear();$(".menu-usuario")&&$(".menu-usuario").classList.remove("abierto");document.body.classList.remove("cajon");
   $("#gr-copi").innerHTML=copiGuia("",{tam:112});const cg=$("#gr-copi .copi-guia");activarCopi(cg);GR.c=cg._c;
   g.hidden=false;grInerte(true);$("#gr-panel").focus({preventScroll:true});
   $("#gr-n").textContent="Un momento…";$("#gr-texto").textContent="";
   await grPaso(0,1)}
 /* La primera vez que una institución entra en este equipo (la llama pintarRector) */
-/* B16 (2026-12-02, pedido del usuario): la presentación sale sola apenas se ingresa (rector y Secretaría), antes de poder hacer nada:
-   entrar() marca S.presentar y pone body.guia-pendiente (bloquea los clics mientras carga la primera pantalla). Al recargar con la
-   sesión guardada no sale (salvo el rector que nunca la ha visto en este equipo). */
+/* Pedido del usuario (2026-12-02): la presentación sale sola al ingresar (institución y Secretaría), antes de poder hacer nada, y solo la
+   primera vez en cada equipo. entrar() pone body.guia-pendiente, que bloquea los clics mientras carga la primera pantalla. */
 function presentarSiPrimeraVez(){
-  const casa=esRector()?"rector":"inicio",toca=S.presentar||(esRector()&&leerLocal(GR_KEY)!=="vista");
+  const casa=esRector()?"rector":"inicio",toca=!grVista1();
   if(!toca||GR.abierta){document.body.classList.remove("guia-pendiente");return}
-  S.presentar=false;
   setTimeout(()=>{if(!GR.abierta&&S.token&&vistaActual===casa)abrirPresentacion();else document.body.classList.remove("guia-pendiente")},350)}
 document.addEventListener("click",e=>{const b=e.target.closest("[data-presenta]");if(b){e.preventDefault();document.body.classList.remove("cajon");abrirPresentacion()}
   const g=e.target.closest("[data-recorrido]");if(g){e.preventDefault();$(".menu-usuario")&&$(".menu-usuario").classList.remove("abierto");abrirRecorrido()}});
