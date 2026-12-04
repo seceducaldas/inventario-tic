@@ -1039,7 +1039,7 @@ ul.faltan li.pend{color:var(--tenue)}
 .alerta-c .ic{flex:none;width:20px;height:20px}
 .alerta-c.info{background:var(--suave2);color:var(--accion-osc)}
 /* ayudas y constancia */
-.pasos{margin:0;padding-left:22px;display:grid;gap:12px;font-size:15px;line-height:1.5}
+.pasos-ayuda{margin:0;padding-left:22px;display:grid;gap:12px;font-size:15px;line-height:1.5}
 .aviso-crit{margin:16px 0 0;padding:10px 12px;border-left:3px solid var(--accion);background:var(--suave2);border-radius:0 8px 8px 0;font-size:14px}
 .cons dl{display:grid;grid-template-columns:220px minmax(0,1fr);gap:0;margin:0;font-size:15px}
 .cons dt,.cons dd{margin:0;padding:9px 0;border-bottom:1px solid var(--linea)}
@@ -2339,7 +2339,7 @@ body{background:radial-gradient(ellipse 90% 70% at 50% 18%,var(--n2) 0%,var(--n1
 .quien .txt b{color:#fff}.quien .txt small{color:var(--luz2)}
 .av{background:var(--oro);color:#0d2340}
 /* menú del usuario (clic en la inicial): cristal oscuro como el resto; antes quedaba blanco con los botones .btn.sec en blanco sobre blanco */
-.menu-usuario .caja{background:var(--cris-f);border:1px solid var(--cris-b2);color:var(--luz);box-shadow:var(--sombra-h);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px)}
+.menu-usuario .caja{background:#0f2747;border:1px solid var(--cris-b2);color:var(--luz);box-shadow:var(--sombra-h)}  /* B19: sólido; el cristal dentro de la cabecera no desenfoca y se leía el texto de atrás */
 .menu-usuario .caja p,.menu-usuario .caja p[style]{color:var(--luz2)!important}
 .menu-usuario .caja b{color:#fff}
 .menu-usuario .caja .chk{color:var(--luz)}.menu-usuario .caja .chk input{accent-color:var(--oro)}
@@ -2499,11 +2499,13 @@ select option{color:#0d2340;background:#fff}
 body.sin-copi #copi-rector{display:none}
 
 /* tabla de sedes del rector: la columna «Sede» deja de partirse en seis líneas (mínimo 200 px, nombre completo en 2 o 3 renglones) */
+@media (min-width:861px){
 #v-rector .hoja th,#v-rector .hoja td{padding-left:10px;padding-right:10px}
 #v-rector .hoja th:nth-child(2),#v-rector .hoja td:nth-child(2){min-width:200px;width:36%}
 #v-rector .hoja td:nth-child(2){white-space:normal;overflow-wrap:normal;word-break:normal;line-height:1.3;padding-top:8px;padding-bottom:8px}
 #v-rector .hoja td:nth-child(1){white-space:nowrap}
 #v-rector .hoja th.num{white-space:normal;max-width:120px;line-height:1.25}
+}
 
 /* Sedes (Secretaría): la institución no se parte en seis renglones */
 @media (min-width:861px){#v-sedes .hoja th:nth-child(7),#v-sedes .hoja td:nth-child(7){min-width:190px}#v-sedes .hoja td:nth-child(1){min-width:200px}}
@@ -2642,6 +2644,227 @@ body.sin-copi #copi-rector{display:none}
   body:not(.menu-plegado) .titulo.compacta .vh-b{margin-top:6px}
 }
 
+/* ═════ B18: tablero público. Reutiliza el tablero (.tb); sin riel, sin menú y sin buscador ═════ */
+body.modo-visita .riel,body.modo-visita .menu,body.modo-visita .nav-inf,body.modo-visita .fondo-cajon,body.modo-visita .cab [data-cajon],
+body.modo-visita [data-recorrido],body.modo-visita [data-presenta]{display:none!important}
+body.modo-visita .panel{margin-left:16px}
+body.modo-visita .cab .quien{margin-left:auto}
+/* B19 (2026-12-04): portada con el total, el mapa en relieve y las gráficas */
+#v-publico{container-type:inline-size;padding:0;background:none;border:0;box-shadow:none;display:flex;flex-direction:column;gap:16px}
+#v-publico.vista-m:not(.on){display:none}
+.pb-hero{display:grid;grid-template-columns:minmax(300px,4fr) minmax(0,7fr);gap:8px 28px;align-items:center;padding:clamp(18px,2.6vw,40px);border-radius:18px;color:#e8eef7;
+  background:radial-gradient(90% 110% at 68% 45%,#1f5590 0%,#143963 42%,#0b1d36 100%);box-shadow:inset 0 -3px 0 #c8a45d,0 18px 50px rgba(3,12,26,.4)}
+.pb-ceja{margin:0 0 8px;font-size:13px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#f2c94c}
+.pb-tit{margin:0;font-family:var(--serif);font-weight:400;font-size:clamp(22px,2.1vw,30px);line-height:1.2;color:#fff}
+.pb-total{margin:18px 0 0}.pb-total[hidden]{display:none}
+.pb-total b{display:block;font-family:var(--serif);font-weight:600;font-size:clamp(68px,8.4cqw,124px);line-height:.95;letter-spacing:-.035em;color:#fff;font-variant-numeric:tabular-nums;text-shadow:0 6px 34px rgba(90,170,255,.45)}
+.pb-total span{display:block;margin-top:8px;font-size:clamp(17px,1.5cqw,21px);line-height:1.3;color:#fff}
+.pb-sub{margin:10px 0 0;font-size:14px;line-height:1.5;color:#c3d2e6}.pb-sub b{color:#fff}
+.pb-kpis{list-style:none;display:flex;flex-wrap:wrap;gap:12px 26px;margin:20px 0 18px;padding:16px 0 0;border-top:1px solid rgba(160,200,250,.28)}.pb-kpis[hidden]{display:none}
+.pb-kpis li{max-width:170px}.pb-kpis b{display:block;font-family:var(--serif);font-weight:600;font-size:30px;line-height:1.1;color:#fff;font-variant-numeric:tabular-nums}
+.pb-kpis span{font-size:14px;line-height:1.3;color:#c3d2e6;display:block}
+.pb-escena{min-width:0;scroll-margin-top:76px}.pb-escena[hidden]{display:none}
+.pb-mandos{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;align-items:center}
+#pb-tabs button{min-height:44px}
+#pb-tabs button[aria-pressed=true]{background:linear-gradient(180deg,rgba(242,201,76,.38),rgba(242,201,76,.1));color:#fff;box-shadow:inset 0 0 0 1px #f2c94c}
+.pb-sel{display:flex;align-items:center;gap:10px;font-size:14px;font-weight:600;color:#fff}
+.pb-sel select{min-height:44px;border-radius:10px;border:1px solid rgba(160,200,250,.5);background:#0f2747;color:#fff;font:inherit;padding:0 12px;min-width:0}
+#pbm{display:block;width:100%;height:auto;max-height:62vh}
+#pbm text{font-family:var(--sans);pointer-events:none}#pb-rot{pointer-events:none}
+#pbm .sala-c:focus{outline:none}#pbm .sala-c:focus-visible rect{stroke:#f2c94c;stroke-width:3}
+.pb-ficha{min-height:64px;padding:10px 16px;border-radius:12px;background:rgba(6,17,31,.5);border:1px solid rgba(160,200,250,.25);display:flex;align-items:center}
+.pb-ficha p{margin:0;font-size:15px}
+.pb-ficha ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px 30px}
+.pb-ficha li{display:flex;align-items:baseline;gap:8px;font-size:14px;color:#d3def0}.pb-ficha b{font-family:var(--serif);font-size:26px;color:#f2c94c;font-variant-numeric:tabular-nums}
+.pb-n{margin:8px 0 0;font-size:13px;line-height:1.45;color:#b9c8dc}.pb-n b{color:#fff;font-weight:600}
+#pb-cuerpo{display:flex;flex-direction:column;gap:16px;min-width:0}#pb-cuerpo[hidden]{display:none}
+.pb-tres{display:grid;grid-template-columns:1fr 1fr 1.15fr;gap:16px}
+.pb-c{min-width:0;padding:22px 24px;border-radius:16px;background:#0f2747;border:1px solid rgba(140,185,240,.22);color:#e8eef7}
+.pb-c h2{margin:0 0 14px;font-family:var(--serif);font-weight:600;font-size:21px;color:#fff}
+.pb-cien{display:grid;grid-template-columns:repeat(20,1fr);gap:3px}
+.pb-cien i{aspect-ratio:1;border-radius:3px;animation:pbCuadro .4s calc(var(--i)*9ms) both}
+@keyframes pbCuadro{from{opacity:0;transform:scale(.4)}}
+.pb-ley{list-style:none;margin:16px 0 0;padding:0;display:grid;gap:8px}
+.pb-ley li{display:grid;grid-template-columns:12px 1fr auto 46px;gap:10px;align-items:center;font-size:15px}
+.pb-ley li::before{content:"";width:12px;height:12px;border-radius:3px;background:var(--c)}
+.pb-ley b,.pb-barras .v,.pb-rank .v{font-weight:700;color:#fff;font-variant-numeric:tabular-nums}.pb-ley small,.pb-barras small{font-size:14px;font-weight:400;color:#b9c8dc;text-align:right}
+.pb-barras{list-style:none;margin:0;padding:0;display:grid;gap:18px}
+.pb-barras li{display:grid;grid-template-columns:1fr auto;gap:6px 10px;font-size:15px}.pb-barras small{display:inline-block;min-width:46px}
+.pb-pista{grid-column:1/-1;display:block;height:12px;border-radius:4px;background:rgba(255,255,255,.08);overflow:hidden}
+.pb-pista i{display:block;height:100%;border-radius:0 4px 4px 0;background:#3b8fe6;transform-origin:left;animation:pbBarra .9s cubic-bezier(.2,.8,.2,1) both}
+@keyframes pbBarra{from{transform:scaleX(0)}}
+#pb-hist p{margin:10px 0 0;font-size:13px;line-height:1.45;color:#b9c8dc}#pb-hist svg{width:100%;height:auto}#pb-hist p:not(.pb-n){display:none}
+.pb-h{margin:-8px 0 16px;font-size:15px;color:#c3d2e6}
+.pb-rank{list-style:none;margin:0 0 14px;padding:0;columns:2;column-gap:36px}
+.pb-rank li{break-inside:avoid}
+.pb-rank button{width:100%;min-height:46px;display:grid;grid-template-columns:26px 1fr auto;gap:4px 8px;align-items:center;text-align:left;padding:6px 8px;border:0;border-radius:8px;background:none;color:#e8eef7;font:inherit;font-size:15px;cursor:pointer}
+.pb-rank button:hover{background:rgba(255,255,255,.06)}.pb-rank button[aria-pressed=true]{background:rgba(242,201,76,.14);box-shadow:inset 0 0 0 1px #f2c94c}.pb-rank button[aria-pressed=true] .pb-pista i{background:#f2c94c}
+.pb-rank .p{color:#b9c8dc;font-size:13px;text-align:right}.pb-rank .pb-pista{grid-column:2/-1;height:6px}
+#pb-mas{min-height:44px}
+@container (max-width:900px){.pb-hero{grid-template-columns:minmax(0,1fr)}}
+@container (max-width:1050px){.pb-tres{grid-template-columns:1fr 1fr}.pb-tres>:last-child{grid-column:1/-1}}
+@container (max-width:640px){
+  .pb-hero{border-radius:0 0 18px 18px;padding:20px 16px}.pb-total{margin-top:12px}.pb-total b{font-size:clamp(72px,25cqw,110px)}
+  .pb-kpis{display:grid;grid-template-columns:auto auto auto;gap:12px;justify-content:space-between;margin:16px 0 14px}.pb-kpis li:nth-child(4){grid-column:1/-1;max-width:none}.pb-kpis b{font-size:26px}.pb-kpis span{font-size:13px}
+  .pb-mandos{margin-top:6px}#pb-tabs,.pb-sel{width:100%;box-sizing:border-box}#pb-tabs button{flex:1 1 auto}.pb-sel select{flex:1}
+  #pbm{width:calc(100% + 24px);margin:4px -12px 0}
+  .pb-ficha ul{display:grid;gap:4px}
+  .pb-tres{grid-template-columns:minmax(0,1fr)}.pb-tres>:last-child{grid-column:auto}.pb-c{padding:20px 16px}.pb-rank{columns:1}
+  #pb-cuerpo{padding:0 8px 24px}
+}
+@media (prefers-reduced-motion:reduce){.pb-cien i,.pb-pista i{animation:none}}
+@media (max-width:860px){body.modo-visita .panel{margin:var(--alto-cab) 0 0}}
+/* tres pestañas en el ingreso: en el celular el icono va encima del texto para que quepan a 320 px */
+@media (max-width:480px){.ing-seg{display:grid!important;grid-template-columns:1.15fr 1.1fr .8fr}.ing-seg button{flex-direction:column;gap:4px;padding:8px 4px!important;min-width:0;font-size:12.5px!important;line-height:1.2;justify-content:flex-start}}
+
+/* ═════ B19 (2026-12-04): revisión del celular. Va de último en la lista CSS de tools/armar_web.py ═════
+   Aquí queda lo que solo aplica a pantallas angostas; sige.css (hoja del SIGE) no se toca. */
+
+/* Guía del mapa: la burbuja es clara y heredaba el texto claro de la sala */
+.m3-guia .burbuja{color:#1b2530}
+.m3-guia .burbuja b{color:#0d2340}
+.m3-guia .burbuja .tenue{color:#4a5763}
+.m3-guia .burbuja .btn.sec{background:#fff;color:#0d2340;border-color:#8fa2b8}
+
+/* Resumen › Equipos: la lista lleva la clase «tb» para sus colores y heredaba el fondo del tablero; el rojo y el verde no se leían sobre el azul */
+.g-pesas.tb{background:none;margin:8px 0 0;padding:0;border:0;box-shadow:none}
+.tb:not([data-tema="claro"]) .g-pesas .baja{color:#ffb4a8}.tb:not([data-tema="claro"]) .g-pesas .sube{color:#7fe3b5}
+.g-dona-s{font-size:14px}
+.leyenda+.g-ot,.leyenda+p{margin-top:12px}
+
+@media (max-width:860px){
+  /* ── 1. Un solo margen lateral de 8 px: título, barra, listas y tarjetas ── */
+  .vista-m:not(.tb)>.titulo,.vista-m:not(.tb)>.titulo.compacta{margin:8px 8px 0}
+  .barra{margin:8px 8px 0}
+  .ficha,.dos-col,.rejilla-inicio,.rejilla-inicio.cinco{padding-left:8px;padding-right:8px}
+  .banda,.copi-rector{margin-left:8px;margin-right:8px}
+  .seccion{padding-left:12px;padding-right:12px}
+  .tabla-c,.compacta~.tabla-c{margin:8px 8px 12px;border-radius:12px;border:1px solid var(--linea);overflow:hidden}
+  .tarjeta .tabla-c,dialog .tabla-c{margin:0;border:0}
+  .paginas{margin-left:8px;margin-right:8px}
+  .informe{padding-left:8px;padding-right:8px}
+
+  /* ── 2. Listas: rótulo a la izquierda, dato en su columna y botones a todo el ancho ── */
+  table.hoja:not(.conteo):not(.fc-tab) tr{padding:12px 14px;gap:4px 10px}
+  table.hoja:not(.conteo):not(.fc-tab) td.secundario,#t-sedes-rector td.num{position:relative;grid-column:1/-1;min-height:20px;padding-left:var(--et,112px);text-align:left;font-size:14px;line-height:1.4;color:var(--tinta);overflow-wrap:anywhere}
+  table.hoja:not(.conteo):not(.fc-tab) td.secundario::before,#t-sedes-rector td.num.num::before{content:attr(data-et);position:absolute;left:0;top:0;width:calc(var(--et,112px) - 10px);font-size:13px;line-height:1.5;color:#56636f;font-weight:400}
+  #t-sedes-rector{--et:200px}
+  table.hoja td.opc:has(.btn){display:flex;flex-wrap:wrap;gap:8px;grid-column:1/-1;padding-top:8px;white-space:normal!important}
+  table.hoja td.opc:has(.btn)>span:not(.oculto){display:flex;flex-wrap:wrap;gap:8px;flex:1 1 100%}
+  table.hoja td.opc .btn{flex:1 1 90px;justify-content:center;height:44px!important;min-height:44px}
+  table.hoja td.opc .tenue{align-self:center}
+  table.hoja td .enlace-ie{min-height:0;padding:0;text-align:left;font-size:14px}
+  table.hoja td .inst-correo{display:flex;gap:8px;width:100%}
+  table.hoja td .inst-correo input{flex:1;min-width:0}
+  table.hoja:not(.conteo):not(.fc-tab) td.secundario:has(.inst-correo){padding-left:0;padding-top:22px}
+  table.hoja td .avb{justify-items:start}
+  table.hoja td .n{font-size:13px}
+
+  /* Tablas cortas que sí se leen como tabla (comparación de la ficha) */
+  table.hoja.fc-tab{display:table;table-layout:fixed}
+  table.hoja.fc-tab thead{display:table-header-group}
+  table.hoja.fc-tab tbody{display:table-row-group}
+  table.hoja.fc-tab tr{display:table-row;padding:0}
+  table.hoja.fc-tab td,table.hoja.fc-tab th{display:table-cell;width:auto;padding:8px 6px;font-size:13px;line-height:1.3;text-align:left;white-space:normal;height:auto;border-bottom:1px solid var(--linea);overflow-wrap:break-word}
+  table.hoja.fc-tab td::before{content:none!important}
+  table.hoja.fc-tab th{font-size:12px;padding:8px 4px}
+  table.hoja.fc-tab th:first-child,table.hoja.fc-tab td:first-child{width:29%}
+  .fc-sel{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 12px;align-items:center}
+  .fc-sel select{width:100%;max-width:none}
+
+  /* ── 3. Barras de filtros: lo que se escribe o se elige va a todo el ancho ── */
+  .barra{position:static;height:auto;flex-wrap:wrap}  /* fija, tapaba media pantalla */
+  .barra .esp{display:none}
+  .barra .filtros{flex:1 1 100%;min-width:0}
+  .barra select.sel-muni{flex:1 1 0;min-width:0;max-width:none;width:auto}
+  .barra input.sel-muni{flex:1 1 100%;max-width:none;width:100%;box-sizing:border-box}
+  .barra>.btn{flex:1 1 auto;justify-content:center}
+  .barra>.tenue{flex:1 1 100%;padding:6px 8px}
+
+  /* ── 4. Buscador de la cabecera: las sugerencias usan toda la pantalla ── */
+  .buscador{position:static}
+  .sugerencias{position:fixed;left:8px;right:8px;top:calc(var(--alto-cab) + 4px);width:auto;max-height:calc(100dvh - var(--alto-cab) - 96px);overflow:auto}
+  .sugerencias *{white-space:normal}
+  .buscador input{text-overflow:ellipsis}
+
+  /* ── 5. Copi del rector: botón redondo abajo a la derecha, que se lee como botón y no tapa el texto de la lista ── */
+  #copi-rector{left:auto;right:10px;bottom:12px;width:64px}
+  #copi-rector button.copi{width:64px!important;height:64px;padding:4px 6px 0;overflow:hidden;background:#12335f;border:2px solid var(--oro);box-shadow:0 8px 20px rgba(3,12,26,.45);filter:none}
+  #copi-rector button.copi::after{display:none}
+  #copi-rector .burbuja{left:auto;right:0;border-radius:14px 14px 4px 14px}
+  #v-rector{padding-bottom:84px}
+
+  /* ── 6. Comparación de cortes: la píldora en una línea (la flecha ya dice si subió o bajó) ── */
+  .cmp-f .vd-dif{font-size:12px;padding-left:8px;padding-right:8px;white-space:nowrap}
+  .cmp-v{display:none}
+}
+@media (max-width:860px){
+  /* ── 7. Mapa: un solo título, sin cortarse con la barra, y el mapa del alto que necesita ── */
+  .m3-barra .m3-tit{display:none}
+  .sala-tit{margin-top:72px;border-top:1px solid rgba(120,170,230,.35);border-radius:14px}
+  .sala:not(.en-muni) .sala-mapa{height:clamp(230px,64vw,460px)!important}
+  #miga-caldas,.sala-miga .miga-sep,.sala-miga .miga-act{display:none}
+  .sala-bots{display:grid;grid-template-columns:auto auto 1.5fr auto;gap:6px;padding:8px;background:#07152a;overflow:visible}
+  .sala-bots button{padding:4px 6px;font-size:13px;line-height:1.15;min-width:0;background:#16365f}
+  .mf-ley,#mf-q,.mf-fila{min-height:44px}
+  .sala-miga .miga-sel{flex:1 1 100%;justify-content:space-between}
+  .sala-miga .miga-sel select{flex:1;min-width:0}
+  /* ── 8. Ruta de una sede: no repite el nombre que ya está en el título ── */
+  .vista-m:not(.tb)>.titulo:not(.compacta) .ruta{margin:0 0 4px;row-gap:0}
+  #v-ficha .titulo .ruta>:last-child:not(:first-child),#v-sede .titulo .ruta>:last-child:not(:first-child),
+  #v-ficha .titulo .ruta .sep:nth-last-child(2),#v-sede .titulo .ruta .sep:nth-last-child(2){display:none}
+}
+@media (max-width:860px){
+  #tbm-tabs{display:grid;grid-template-columns:auto 1.4fr 1.2fr}
+  #tbm-tabs button{padding:4px 8px;line-height:1.2;height:auto}
+  details.tb-in-calc summary{min-height:44px}
+}
+@media (max-width:760px){.cmp-banda{padding:22px 12px 12px}.cmp-f{min-width:0}}
+@media (max-width:400px){
+  .cmp-f .vd-dif{padding-left:5px;padding-right:5px;letter-spacing:-.02em;margin-left:-8px}.cmp-f .vd-dif b{font-size:12px}
+  .sala-bots{grid-template-columns:auto auto auto auto;gap:4px;padding:8px 4px}.sala-bots button{padding:4px;font-size:12px}
+}
+/* Celular acostado: el mapa cabe entero, sin el título encima */
+@media (max-height:480px) and (max-width:1100px){
+  .sala-tit{display:none}
+  .sala-miga{margin-top:64px!important}
+  .sala .sala-mapa,.sala:not(.en-muni) .sala-mapa{height:calc(100dvh - 180px)!important;min-height:190px}
+  .sala-bots{grid-template-columns:repeat(4,1fr)}
+}
+@media (max-width:860px){#v-constancia .titulo .ruta #cons-ruta-s,#v-constancia .titulo .ruta #cons-ruta-s+.sep{display:none}}
+
+/* ═════ B21 (2026-12-04): las seis mejoras del celular ═════ */
+.cel{display:none!important}
+@media screen and (max-width:860px){
+  /* Barra de abajo con cinco destinos */
+  .nav-inf a{flex:1 1 0;min-width:0}
+  .nav-inf .pas{width:min(60px,100%)}
+  /* «Volver» sobra donde la barra o el menú ya llevan a la pantalla */
+  #v-sedes .volver-g,#v-informe .volver-g,#v-cortes .volver-g,#v-instituciones .volver-g,#v-usuarios .volver-g,#v-bitacora .volver-g{display:none}
+  /* Resumen: de una vez a la cifra y a las gráficas (el criterio del universo sigue al pie, en «Fuente») */
+  .tb-eyebrow,#tb-sub,.tb-corte{display:none}
+  .tb-hero{gap:12px}
+  #v-inicio{gap:10px}#tb-banda:empty{display:none}#v-inicio .tb-vidrio{margin-top:0}
+  .tb-hero .tb-titulo{margin-bottom:12px}
+  .tb-selc:not([hidden]){grid-template:auto auto/minmax(0,1fr) minmax(0,1fr);grid-auto-flow:column;gap:4px 10px;padding:10px 12px}
+  .tb-selc select{padding:0 6px;font-size:14px;text-overflow:ellipsis}
+  .tb-selc label{letter-spacing:.04em}
+  /* Filtros: una fila que se desliza con el dedo */
+  .barra .filtros{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;margin-right:-8px;padding:3px 8px 3px 3px}
+  .barra .filtros::-webkit-scrollbar{display:none}
+  .barra .filtros>*{flex:none}
+  /* Sedes plegadas */
+  #tb-sedes tr:not(.abierta) td.secundario{display:none}
+  #tb-sedes .cel{display:block!important;padding:0;border:0;height:auto}
+  #tb-sedes .cel-res{align-self:center;font-size:14px;color:#56636f;white-space:normal}
+  #tb-sedes .cel-res b{color:var(--tinta);font-weight:600}
+  #tb-sedes .cel-mas{display:flex!important;justify-content:flex-end;width:auto;margin:-4px -8px -8px 0}
+  .ver-mas{width:44px;height:44px;display:grid;place-items:center;border:0;border-radius:50%;background:none;color:#12335f;cursor:pointer}
+  .ver-mas .ic{width:22px;height:22px;transform:rotate(-90deg);transition:transform .18s}
+  .ver-mas[aria-expanded="true"] .ic{transform:rotate(90deg)}
+}
+@media (prefers-reduced-motion:reduce){.ver-mas .ic{transition:none}}
+
 </style>
 <!-- Letras del tablero del jefe (decisión 20): Source Serif 4 y Source Sans 3, de Google Fonts. Sin conexión a Google, el tablero
      usa su respaldo (Georgia y Public Sans) y todo sigue funcionando. -->
@@ -2680,7 +2903,7 @@ body.sin-copi #copi-rector{display:none}
   <a class="it" href="#inicio" data-rol="sec" data-m="corte" data-r="inicio sedes ficha sede constancia instituciones"><div class="pas"><i data-ic="sede"></i></div>Corte</a>
   <a class="it" href="#informe" data-rol="sec" data-m="reportes" data-r="mapa informe"><div class="pas"><i data-ic="documentos"></i></div>Reportes</a>
   <a class="it" href="#cortes" data-rol="sec" data-m="gestion" data-r="cortes usuarios bitacora"><div class="pas"><i data-ic="corte"></i></div>Gestión</a>
-  <a class="it" href="#rector" data-rol="rector" data-m="inst" data-r="rector sede constancia ficha"><div class="pas"><i data-ic="institucion"></i></div>Mi institución</a>
+  <a class="it" href="#rector" data-rol="rector" data-m="inst" data-r="rector sede constancia ficha publico"><div class="pas"><i data-ic="institucion"></i></div>Mi institución</a>
   <a class="it" href="#ayuda-contar" data-rol="rector" data-m="ayuda" data-r="ayuda-contar ayuda-ubicacion"><div class="pas"><i data-ic="ayuda"></i></div>Ayuda</a>
 </nav>
 
@@ -2703,6 +2926,7 @@ body.sin-copi #copi-rector{display:none}
   <div class="mod-cab"><span class="logo"><i data-ic="equipo"></i></span><div><b>Inventario TIC</b><small id="menu-r-corte"></small></div></div>
   <div class="grupo" data-m="inst">Mi institución</div>
   <a class="vista" href="#rector" data-m="inst" data-v="rector sede constancia ficha"><i data-ic="sede"></i><span>Sedes</span><span class="c" id="menu-r-n"></span></a>
+  <a class="vista" href="#publico" data-m="inst" data-v="publico"><i data-ic="ubicacion"></i><span>Tablero de Caldas</span></a>
   <div class="grupo" data-m="ayuda">Ayuda</div>
   <a class="vista" href="#ayuda-contar" data-m="ayuda" data-v="ayuda-contar"><i data-ic="documentos"></i><span>Cómo contar los equipos</span></a>
   <a class="vista" href="#ayuda-ubicacion" data-m="ayuda" data-v="ayuda-ubicacion"><i data-ic="ubicacion"></i><span>Cómo tomar la ubicación</span></a>
@@ -2725,6 +2949,7 @@ body.sin-copi #copi-rector{display:none}
     <div class="seg ing-seg" role="tablist" aria-label="Quién ingresa">
       <button type="button" role="tab" id="tab-ie" aria-selected="true" aria-controls="ing-ie"><i data-ic="institucion"></i><span>Institución educativa</span></button>
       <button type="button" role="tab" id="tab-sec" aria-selected="false" aria-controls="ing-sec"><i data-ic="identificacion"></i><span>Secretaría de Educación</span></button>
+      <button type="button" role="tab" id="tab-pub" aria-selected="false" aria-controls="ing-pub"><i data-ic="todas"></i><span>Público</span></button>
     </div>
     <form id="ing-ie" role="tabpanel" aria-labelledby="tab-ie" novalidate style="display:grid;gap:12px">
       <div class="campo" id="c-dane-ie"><label for="f-dane-ie">Código DANE de la institución</label>
@@ -2743,6 +2968,10 @@ body.sin-copi #copi-rector{display:none}
         <button class="btn prin" type="submit">Entrar</button>
         <button class="btn sec" type="button" id="ing-otro">Usar otro correo</button>
       </form>
+    </div>
+    <div id="ing-pub" role="tabpanel" aria-labelledby="tab-pub" hidden style="display:grid;gap:12px">
+      <p style="margin:0">Cualquier persona puede ver las cifras de equipos de las sedes oficiales, por municipio. No necesita correo ni contraseña.</p>
+      <button class="btn prin" type="button" id="ing-visita">Entrar como visitante</button>
     </div>
     <p class="ing-legal">Lo que se registra (las cifras de la sede y el nombre y el cargo de quien la envía) se usa solo para el inventario TIC y se trata según la Ley 1581 de 2012 de protección de datos personales.</p>
     <p class="ing-legal" id="ing-contacto" hidden></p>
@@ -2901,7 +3130,7 @@ body.sin-copi #copi-rector{display:none}
   </div>
   <div class="ficha"><section class="tarjeta" style="grid-column:1/-1">
     <div id="copi-contar" style="margin-bottom:18px"></div>
-    <ol class="pasos">
+    <ol class="pasos-ayuda">
       <li><b>Cuente solo los equipos de uso educativo:</b> escritorios, portátiles y tabletas que usan los estudiantes. Los de oficina no van; así lo pide el formato del MEN.</li>
       <li><b>Sepárelos por quién los entregó:</b> recursos propios (de la institución o el municipio), obras por impuestos, regalías o Computadores para Educar. Si no sabe de dónde vino un equipo, pregúntelo a la Unidad de Planeación antes de enviar.</li>
       <li><b>Parta de lo del corte anterior:</b> cada casilla muestra lo que reportó entonces. Si la sede quedó igual, use «Los equipos no cambiaron».</li>
@@ -2919,7 +3148,7 @@ body.sin-copi #copi-rector{display:none}
   </div>
   <div class="ficha"><section class="tarjeta" style="grid-column:1/-1">
     <div id="copi-ubi" style="margin-bottom:18px"></div>
-    <ol class="pasos">
+    <ol class="pasos-ayuda">
       <li><b>Si está en la sede:</b> abra la sede en el celular, toque «Usar la ubicación de este celular» y permita el acceso. Hágalo al aire libre, en la entrada de la sede.</li>
       <li><b>Si no está en la sede:</b> en Google Maps, mantenga presionado el punto exacto de la sede. Arriba aparecen dos números separados por una coma: el primero es la latitud y el segundo, la longitud.</li>
       <li><b>Escríbalos tal cual,</b> con el signo menos en la longitud. Por ejemplo: 5,38412 y −75,16083.</li>
@@ -2968,7 +3197,7 @@ body.sin-copi #copi-rector{display:none}
   <details class="tb-panel tb-acord" id="tb-segs">
     <summary><span class="tb-acord-t"><span class="tb-hs">Segmentadores</span><span class="tb-acord-s" id="tb-sinf">Sin filtros activos · estado, tipo de conectividad y estrategia</span></span><span class="tb-caret" aria-hidden="true"></span></summary>
     <div class="tb-acord-c">
-      <div class="tb-panel-cab"><p class="tb-nota" style="margin-top:0">Haga clic en una o varias tarjetas para filtrar el mapa y los municipios; otro clic la quita. Cada tarjeta muestra cuántas sedes cumplen y su porcentaje, con los demás filtros aplicados.</p>
+      <div class="tb-panel-cab"><p class="tb-nota" style="margin-top:0">Elija una o varias tarjetas para filtrar el mapa y los municipios; si la elige otra vez, se quita. Cada tarjeta muestra cuántas sedes cumplen y su porcentaje, con los demás filtros aplicados.</p>
         <button type="button" class="tb-chip-b" id="tb-limpiar" hidden>Quitar filtros</button></div>
       <p class="tb-label" style="--c:var(--verde)" id="seg-e-t">Estado en el corte</p><div class="tb-segs tres" id="seg-e"></div>
       <p class="tb-label oro">Tipo de conectividad · sedes enviadas</p><div class="tb-segs" id="seg-t"></div>
@@ -3038,6 +3267,37 @@ body.sin-copi #copi-rector{display:none}
   </aside>
 </section>
 
+<!-- ═════ PÚBLICO: TABLERO DEL VISITANTE (B18) ═════ -->
+<section class="vista-m tb" id="v-publico" aria-labelledby="t-pub" data-tema="oscuro">
+  <header class="pb-hero">
+    <div class="pb-txt">
+      <p class="pb-ceja">Secretaría de Educación de Caldas</p>
+      <h1 id="t-pub" class="pb-tit">Inventario TIC de las sedes educativas</h1>
+      <p class="pb-total" id="pb-total" hidden><b></b><span>computadores y tabletas de uso educativo</span></p>
+      <p class="pb-sub" id="pb-sub" aria-live="polite"></p>
+      <ul class="pb-kpis" id="pb-kpis" hidden></ul>
+      <div id="copi-pub"></div>
+    </div>
+    <div class="pb-escena" id="pb-escena" hidden>
+      <div class="pb-mandos"><div class="tb-tabs" role="group" id="pb-tabs" aria-label="Qué muestra el mapa"></div>
+        <label class="pb-sel"><span>Su municipio</span><select id="pb-muni"></select></label></div>
+      <svg id="pbm" role="group" aria-label="Mapa de Caldas en relieve, con una columna por municipio"></svg>
+      <div class="pb-ficha" id="pbm-rot" aria-live="polite"></div>
+      <p class="pb-n" id="pbm-ley"></p>
+    </div>
+  </header>
+  <div id="pb-cuerpo" hidden>
+    <div class="pb-tres">
+      <section class="pb-c"><h2>Qué equipos son</h2><div id="pb-tipo"></div></section>
+      <section class="pb-c"><h2>De dónde vienen</h2><ul class="pb-barras" id="pb-origen"></ul></section>
+      <section class="pb-c tb-hist"><h2>Cuántos había en cada corte</h2><div id="pb-hist"></div></section>
+    </div>
+    <section class="pb-c" aria-labelledby="pbm-t"><h2>Por municipio</h2><p class="pb-h" id="pbm-t"></p>
+      <ol class="pb-rank" id="pbb"></ol><button type="button" class="tb-chip-b" id="pb-mas" hidden></button></section>
+    <p class="tb-fuente" id="pb-fuente"></p>
+  </div>
+</section>
+
 <!-- ═════ SECRETARÍA: SEDES ═════ -->
 <section class="vista-m" id="v-sedes" aria-labelledby="t-sedes">
   <div class="titulo compacta">
@@ -3087,7 +3347,7 @@ body.sin-copi #copi-rector{display:none}
   <div id="cortes-acciones"></div>
   <div class="ficha" id="cortes-cmp" hidden style="padding-bottom:0"><section class="tarjeta" style="grid-column:1/-1"><h2><i data-ic="equipo"></i>Comparar dos cortes</h2>
     <div class="fc-sel"><label for="cc-a">Corte</label><select id="cc-a"></select><label for="cc-b">frente a</label><select id="cc-b"></select></div>
-    <div id="cc-graf"></div></section></div>
+    <div id="cc-graf"></div><p class="tenue" style="margin:12px 0 0;font-size:13px">Compara las sedes que siguen en el listado oficial. El total oficial de cada corte está en la tabla de abajo y puede ser un poco mayor.</p></section></div>
   <div class="barra"><span class="tenue" style="font-size:14px">El formato del MEN sale con las mismas columnas y en el mismo orden de las planillas; la tabla para Power BI, con una fila por sede, origen y tipo de equipo.</span><span class="esp"></span>
     <button class="btn sec" type="button" id="larga-todos"><i data-ic="descargar"></i>Power BI: todos los cortes</button></div>
   <div class="tabla-c">
@@ -3245,9 +3505,10 @@ body.sin-copi #copi-rector{display:none}
 
 <nav class="nav-inf" aria-label="Secciones" id="nav-sec" hidden>
   <a href="#inicio" data-v="inicio"><div class="pas"><i data-ic="inicio"></i></div>Inicio</a>
-  <a href="#sedes" data-v="sedes ficha sede constancia"><div class="pas"><i data-ic="sede"></i></div>Sedes</a>
+  <a href="#sedes" data-v="sedes ficha sede constancia instituciones"><div class="pas"><i data-ic="sede"></i></div>Sedes</a>
+  <a href="#mapa" data-v="mapa"><div class="pas"><i data-ic="ubicacion"></i></div>Mapa</a>
   <a href="#informe" data-v="informe"><div class="pas"><i data-ic="documentos"></i></div>Informe</a>
-  <a href="#cortes" data-v="cortes instituciones"><div class="pas"><i data-ic="corte"></i></div>Cortes</a>
+  <a href="#cortes" data-v="cortes"><div class="pas"><i data-ic="corte"></i></div>Cortes</a>
 </nav>
 
 <div class="avisos" id="avisos" role="status" aria-live="polite"></div>
@@ -3265,7 +3526,10 @@ const pct=x=>new Intl.NumberFormat("es-CO",{maximumFractionDigits:0}).format(x*1
 const dane=s=>String(s).replace(/(\d{3})(?=\d)/g,"$1 ");
 const esc=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const norm=s=>String(s||"").normalize("NFD").replace(/[̀-ͯ]/g,"").toLowerCase().trim();
-const titulo=s=>String(s||"").toLowerCase().replace(/(^|[\s(.-])(\p{L})/gu,(m,a,b)=>a+b.toUpperCase()).replace(/\b(De|Del|La|Las|Los|El|Y|E|En)\b/g,w=>w.toLowerCase()).replace(/^\p{L}/u,c=>c.toUpperCase());
+// B21: el DUE trae los nombres sin tilde. Solo para mostrar, y solo en palabras comunes: nombres de personas y datos exportados no se tocan
+const TILDES={institucion:"institución",educacion:"educación",tecnica:"técnica",tecnico:"técnico",basica:"básica",basico:"básico",jardin:"jardín",capacitacion:"capacitación",asociacion:"asociación",corporacion:"corporación",concentracion:"concentración",estacion:"estación",indigena:"indígena",agricola:"agrícola",academica:"académica",academico:"académico",pedagogica:"pedagógica",nucleo:"núcleo"};
+const conTildes=s=>s.replace(/\p{L}+/gu,w=>Object.prototype.hasOwnProperty.call(TILDES,w)?TILDES[w]:w);
+const titulo=s=>conTildes(String(s||"").toLowerCase()).replace(/(^|[\s(.-])(\p{L})/gu,(m,a,b)=>a+b.toUpperCase()).replace(/\b(De|Del|La|Las|Los|El|Y|E|En)\b/g,w=>w.toLowerCase()).replace(/^\p{L}/u,c=>c.toUpperCase());
 const guardarLocal=(k,v)=>{try{v==null?localStorage.removeItem(k):localStorage.setItem(k,JSON.stringify(v))}catch(_){}};
 const leerLocal=k=>{try{return JSON.parse(localStorage.getItem(k)||"null")}catch(_){return null}};
 function pintarIconos(r=document){r.querySelectorAll("i[data-ic]").forEach(i=>i.outerHTML=ic(i.dataset.ic))}
@@ -3347,13 +3611,13 @@ const escribirSesion=v=>{try{v==null?sessionStorage.removeItem(CLAVE_SESION):ses
 /* Tiempo real (B3): la versión de los datos que trajo cada acción y cuándo se comprobó por última vez */
 const VIVO={t:0,ver:{},ocupado:false};
 const S={token:null,rol:null,quien:null,corte:null,sedes:[],cargadas:false,resumen:null};
-const esRector=()=>S.rol==="RECTOR", esAdmin=()=>S.rol==="ADMIN";
+const esRector=()=>S.rol==="RECTOR", esAdmin=()=>S.rol==="ADMIN", esVisita=()=>S.rol==="VISITANTE";
 /* ══ Copia de lo último que llegó (B15, 2026-12-02, rapidez). Va en sessionStorage: solo esta pestaña, y se borra al salir, al
    entrar alguien (guardarSesion) y ante cualquier escritura. Cada copia lleva quién es (rol + código DANE de la IE o correo)
    y solo se lee si coincide con quien tiene la sesión: un rector nunca ve datos de otra institución. Si no cabe (~5 MB),
    no se guarda y todo sigue como antes. Al abrir se pinta la copia y se revisa por detrás con la versión de los datos. ══ */
 const CACHE_P="inventario-tic-cache-";
-const LEE=new Set(["sesion","ingresar","solicitarCodigo","validarCodigo","corteActual","listarReportes","resumenCorte","listarCortes","listarUsuarios","listarInstituciones","listarDelegados","historialSede","exportarCorte","descargarSoporte","listarBitacora"]);
+const LEE=new Set(["sesion","ingresar","solicitarCodigo","validarCodigo","corteActual","listarReportes","resumenCorte","listarCortes","listarUsuarios","listarInstituciones","listarDelegados","historialSede","exportarCorte","descargarSoporte","listarBitacora","tableroPublico"]);
 const cacheId=()=>S.rol?S.rol+"|"+String(esRector()?((S.quien||{}).codigo_dane_ie||""):((S.quien||{}).correo||"")):"";
 function cacheBorrar(){try{Object.keys(sessionStorage).filter(k=>k.startsWith(CACHE_P)).forEach(k=>sessionStorage.removeItem(k))}catch(_){}}
 function cachePoner(clave,id,r,t){if(!id)return;try{sessionStorage.setItem(CACHE_P+clave,JSON.stringify({id,t:t||Date.now(),version:r&&r.version||null,r}))}catch(_){try{sessionStorage.removeItem(CACHE_P+clave)}catch(_){}}}
@@ -3409,7 +3673,7 @@ function pintarQuien(){
   $("#quien-c").textContent=r?titulo(q.nombre):(q.cargo||({ADMIN:"Administrador",CONSULTA:"Consulta"})[S.rol]||"");
   $("#quien-i").textContent=(r?"IE":String(n).split(/[\s@.]+/).filter(w=>w.length>2).slice(0,2).map(w=>w[0].toUpperCase()).join(""))||"·";
   $("#quien-caja").textContent=r?titulo(q.nombre):titulo(n);
-  $("#quien-caja-s").textContent=r?`Código DANE ${dane(q.codigo_dane_ie||"")} · ${titulo(q.municipio)}`:`${q.correo||""} · ${({ADMIN:"Administrador",CONSULTA:"Consulta"})[S.rol]||""}`;
+  $("#quien-caja-s").textContent=r?`Código DANE ${dane(q.codigo_dane_ie||"")} · ${titulo(q.municipio)}`:esVisita()?"Consulta pública":`${q.correo||""} · ${({ADMIN:"Administrador",CONSULTA:"Consulta"})[S.rol]||""}`;
 }
 
 /* Carga (o recarga) el corte y la lista de sedes que puede ver quien entró */
@@ -3433,30 +3697,32 @@ function pintarMenus(){
 }
 
 /* ══ Navegación: la URL refleja la pantalla (#sede/<código DANE de la sede>) ══ */
-const VISTAS_RECTOR=["rector","sede","constancia","ficha","ayuda-contar","ayuda-ubicacion"];
+const VISTAS_RECTOR=["rector","publico","sede","constancia","ficha","ayuda-contar","ayuda-ubicacion"];
 const VISTAS_SEC=["inicio","sedes","ficha","sede","constancia","cortes","usuarios","bitacora","mapa","informe","instituciones"];
 let vistaActual="", parametro="";
 const volverA=()=>esRector()?"#rector":(sessionStorage.getItem("inv-volver")||"#sedes");
 async function ir(pedida){
   let [v,p]=(pedida||location.hash.slice(1)||"").split("/");
+  if(!S.token&&v==="publico"){entrarVisita();return}   // B18: el enlace …/#publico abre el tablero sin pasar por el ingreso
   if(!S.token)v="ingreso";
+  else if(esVisita())v="publico";
   else{const permitidas=esRector()?VISTAS_RECTOR:VISTAS_SEC.filter(x=>(x!=="usuarios"&&x!=="bitacora")||esAdmin());if(!permitidas.includes(v))v=esRector()?"rector":"inicio"}
   vistaActual=v;parametro=p||"";
-  document.body.classList.toggle("modo-ingreso",v==="ingreso");document.body.classList.toggle("modo-mapa",v==="mapa");document.body.classList.remove("cajon");
+  document.body.classList.toggle("modo-ingreso",v==="ingreso");document.body.classList.toggle("modo-mapa",v==="mapa");document.body.classList.toggle("modo-visita",v==="publico"&&esVisita());document.body.classList.remove("cajon");
   const r=esRector();
-  $("#menu-sec").hidden=!S.token||r;$("#menu-rector").hidden=!S.token||!r;$("#nav-sec").hidden=!S.token||r;$("#buscador").hidden=!S.token||r;
+  $("#menu-sec").hidden=!S.token||r;$("#menu-rector").hidden=!S.token||!r;$("#nav-sec").hidden=!S.token||r;$("#buscador").hidden=!S.token||r||esVisita();
   let mod="";
   $$(".riel .it").forEach(a=>{a.hidden=a.dataset.rol==="rector"?!r:a.dataset.rol==="admin"?(r||!esAdmin()):r;const on=a.dataset.r.split(" ").includes(v);if(on)mod=a.dataset.m;a.classList.toggle("sel",on);on?a.setAttribute("aria-current","true"):a.removeAttribute("aria-current")});
   /* El riel elige el módulo; el menú muestra solo las vistas de ese módulo (en el celular, sin riel, las muestra todas) */
   $$(".menu [data-m]").forEach(x=>x.classList.toggle("fuera",x.dataset.m!==mod));
   $$(".menu .vista[data-v],.nav-inf a").forEach(a=>{if(a.dataset.rol==="admin")a.hidden=!esAdmin();const on=(a.dataset.v||"").split(" ").includes(v);a.classList.toggle("sel",on);on?a.setAttribute("aria-current","page"):a.removeAttribute("aria-current")});
-  $("#marca").setAttribute("href",r?"#rector":"#inicio");
+  $("#marca").setAttribute("href",r?"#rector":esVisita()?"#publico":"#inicio");
   $$(".volver-l").forEach(a=>{a.setAttribute("href",volverA());if(!a.classList.contains("btn-r"))a.textContent=r?"Mi institución":"Sedes"});
-  if(v!=="ingreso"&&!S.cargadas){cerradosLeer();if(!hidratar(v)){precargar(v);mostrar("cargando");if(!await cargarSedes())return}}
+  if(v!=="ingreso"&&!esVisita()&&!S.cargadas){cerradosLeer();if(!hidratar(v)){precargar(v);mostrar("cargando");if(!await cargarSedes())return}}
   if(v!=="ingreso")pintarQuien();
   mostrar(v);window.scrollTo(0,0);if(v!=="inicio"&&v!=="mapa"&&v!=="informe"&&v!=="instituciones")D=null;
   ({ingreso:()=>{},rector:pintarRector,sede:()=>abrirSede(p),constancia:()=>pintarConstancia(p),ficha:()=>pintarFicha(p),
-    inicio:pintarInicio,sedes:pintarSedes,cortes:pintarCortes,usuarios:pintarUsuarios,bitacora:()=>typeof pintarBitacora==="function"&&pintarBitacora(),mapa:abrirMapa,informe:pintarInforme,instituciones:pintarInstituciones}[v]||(()=>{}))();
+    inicio:pintarInicio,sedes:pintarSedes,cortes:pintarCortes,usuarios:pintarUsuarios,bitacora:()=>typeof pintarBitacora==="function"&&pintarBitacora(),mapa:abrirMapa,informe:pintarInforme,instituciones:pintarInstituciones,publico:pintarPublico}[v]||(()=>{}))();
   pintarVolver(v);copiVista(v);
   try{performance.mark("inv-vista-"+v+(S.hidratada?"-copia":""))}catch(_){}   // medida de «cuándo se vio»: window.performance.getEntriesByType("mark")
   if(S.hidratada)setTimeout(refrescarFondo,0);
@@ -3467,7 +3733,7 @@ addEventListener("hashchange",()=>ir());
 /* ══ «← Volver» (B15, 2026-12-02). En toda vista interna, para rector y Secretaría. Si hay historial dentro de la app
    (history.state.n > 0) usa history.back(); si no (se entró por un enlace o se recargó), va a la vista padre (volverA()).
    Cada entrada del historial lleva su profundidad en history.state.n. ══ */
-const SIN_VOLVER=["ingreso","inicio","rector","mapa","cargando"];
+const SIN_VOLVER=["ingreso","publico","inicio","rector","mapa","cargando"];
 let navN=0,navListo=false;
 function volverAtras(){if(navN>0)history.back();else location.hash=volverA()}
 function pintarVolver(v){
@@ -3599,8 +3865,8 @@ function sugElegir(a){if(!a)return;const t=a.dataset.tipo,v=a.dataset.v,qx=$("#q
     if(((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==="k")||(e.key==="/"&&!enCampo&&!e.ctrlKey&&!e.altKey)){e.preventDefault();inp.focus();inp.select()}})})();
 
 /* ══ Ingreso ══ */
-function pestaña(cual){const ie=cual==="ie";$("#tab-ie").setAttribute("aria-selected",ie);$("#tab-sec").setAttribute("aria-selected",!ie);$("#ing-ie").hidden=!ie;$("#ing-sec").hidden=ie;(ie?$("#f-dane-ie"):$("#f-correo")).focus()}
-$("#tab-ie").onclick=()=>pestaña("ie");$("#tab-sec").onclick=()=>pestaña("sec");
+function pestaña(cual){["ie","sec","pub"].forEach(k=>{$("#tab-"+k).setAttribute("aria-selected",k===cual);$("#ing-"+k).hidden=k!==cual});$({ie:"#f-dane-ie",sec:"#f-correo",pub:"#ing-visita"}[cual]).focus()}
+$("#tab-ie").onclick=()=>pestaña("ie");$("#tab-sec").onclick=()=>pestaña("sec");$("#tab-pub").onclick=()=>pestaña("pub");
 // Guarda el contenido entero (con su ícono) y lo devuelve al terminar; los botones de solo ícono no cambian de texto.
 const ocupadoHTML=new WeakMap();
 function ocupado(btn,si,txt){if(!btn)return;if(si){ocupadoHTML.set(btn,btn.innerHTML);btn.disabled=true;btn.setAttribute("aria-busy","true");if(btn.textContent.trim())btn.textContent=txt||"Un momento…"}
@@ -3990,16 +4256,21 @@ function pintarSedes(){
     return `<tr data-href="#ficha/${s.codigo_dane_sede}"${LAT.d===s.codigo_dane_sede?' class="sel"':""}>
     <td class="principal"><a class="fila" href="#ficha/${s.codigo_dane_sede}">${esc(titulo(s.nombre))}</a></td>
     <td class="estado">${chip(e)}</td>
+    <td class="cel cel-res">${esc(titulo(s.municipio))}${a!=null?` · <b>${fmt(a)} ${a===1?"equipo":"equipos"}</b>`:j!=null?` · tenía ${fmt(j)} ${j===1?"equipo":"equipos"}`:""}</td>
+    <td class="cel cel-mas"><button type="button" class="ver-mas" data-mas aria-expanded="false" aria-label="Más datos de ${esc(titulo(s.nombre))}">${ic("izq")}</button></td>
     <td class="secundario num" data-et="Ahora">${a==null?'<span class="tenue">Sin enviar</span>':`${fmt(a)}${j!=null&&a!==j?` <span class="${a<j?"baja":"sube"}" style="font-size:13px">(${a<j?"−":"+"}${fmt(Math.abs(a-j))})</span>`:""}`}</td>
     <td class="opc num">${j==null?"—":fmt(j)}</td>
     <td class="secundario" data-et="Conectividad">${r&&e==="env"&&r.tipo_conectividad?`${esc(etq("tc",r.tipo_conectividad))}${r.estrategia_conectividad?`<small class="tenue" style="display:block">${esc(etq("estr",r.estrategia_conectividad))}</small>`:""}`:'<span class="tenue">—</span>'}</td>
     <td class="secundario" data-et="Municipio">${esc(titulo(s.municipio))}</td>
     <td class="secundario" data-et="Institución"><button type="button" class="enlace-ie" data-ie="${s.codigo_dane_ie}">${esc(titulo(s.institucion))}</button></td>
-    <td class="secundario" data-et="Código"><span class="n" translate="no">${dane(s.codigo_dane_sede)}</span></td></tr>`}).join("")||`<tr><td colspan="8"><div class="vacio">${ic("sede")}<b>No hay sedes con ese filtro</b></div></td></tr>`;
-  $("#sub-sedes").textContent=`${fmt(l.length)} de ${fmt(S.sedes.length)} sedes del corte${filtroTexto?` que coinciden con «${filtroTexto}»`:""}. Haga clic en una sede para ver su historial y sus versiones.`;
+    <td class="secundario" data-et="Código"><span class="n" translate="no">${dane(s.codigo_dane_sede)}</span></td></tr>`}).join("")||`<tr><td class="principal" colspan="8"><div class="vacio">${ic("sede")}<b>No hay sedes con ese filtro</b></div></td></tr>`;
+  $("#sub-sedes").textContent=`${fmt(l.length)} de ${fmt(S.sedes.length)} sedes del corte${filtroTexto?` que coinciden con «${filtroTexto}»`:""}. Elija una sede para ver su historial y sus versiones.`;
   sessionStorage.setItem("inv-volver","#sedes");altoLista("v-sedes");
 }
-$("#filtros-sedes").addEventListener("click",e=>{const b=e.target.closest("[data-f]");if(b){filtro=b.dataset.f;pintarSedes()}});
+$("#filtros-sedes").addEventListener("click",e=>{const b=e.target.closest("[data-f]");if(!b)return;const f=$("#filtros-sedes"),x=f.scrollLeft;filtro=b.dataset.f;pintarSedes();
+  f.scrollLeft=x;const n=$(`[data-f="${filtro}"]`,f);if(n){n.focus({preventScroll:true});n.scrollIntoView({block:"nearest",inline:"nearest"})}});
+// B21: en el celular cada sede sale plegada; este botón muestra el resto de sus datos
+$("#tb-sedes").addEventListener("click",e=>{const b=e.target.closest("[data-mas]");if(b)b.setAttribute("aria-expanded",String(b.closest("tr").classList.toggle("abierta")))});
 $("#f-muni").addEventListener("change",e=>{filtroMuni=e.target.value;pintarSedes()});
 $("#pag-sedes").addEventListener("click",e=>{const b=e.target.closest("[data-pag]");if(b)pasarPagina("sedes",b,pintarSedes,"v-sedes")});
 
@@ -4105,7 +4376,7 @@ async function pintarFicha(d,R=$("#v-ficha")){
     <div class="seccion"><h2>${ic("documentos")}Versiones del corte de ${nombreCorte(h.corte&&h.corte.id_corte)}</h2><span class="c">${h.versiones.length}</span></div>
     <div class="tabla-c"><table class="hoja"><thead><tr><th scope="col">Versión</th><th scope="col">Fecha</th><th scope="col">Quién</th><th scope="col">Qué quedó</th><th scope="col">Estado</th></tr></thead><tbody>
     ${h.versiones.map(x=>`<tr><td class="principal"><b>Versión ${x.version}</b></td><td class="secundario" data-et="Fecha">${esc(fechaHora(x.creado_en))}</td>
-      <td class="opc">${esc(quienRep(x))}</td>
+      <td class="secundario" data-et="Quién">${esc(quienRep(x))}</td>
       <td class="secundario" data-et="Qué quedó">${cambios(x)}${obsRep(x.observacion)?`<small class="tenue" style="display:block">${esc(obsRep(x.observacion))}</small>`:""}</td>
       <td class="estado">${x.vigente?chip(x.estado==="ENVIADO"?"env":"bor"):`<span class="chip gris">Reemplazada</span>`}</td></tr>`).join("")||`<tr><td colspan="5"><div class="vacio"><b>Esta sede no ha guardado nada en este corte</b></div></td></tr>`}
     </tbody></table></div>${soportesFicha(h.soportes)}`;
@@ -4139,7 +4410,7 @@ async function pintarCortes(){
   franja("v-cortes",abierto?{l:`Corte de ${nombreCorte(abierto.id_corte)}`,n:`${fmt(abierto.enviadas)} de ${fmt(abierto.n_universo)}`,s:`sedes enviadas · ${abierto.estado==="ABIERTO"?"vence el "+esc(fechaPlazo(abierto.plazo_vigente)):"en revisión"}`,
       segs:[[abierto.enviadas,"Enviadas",CF.env],[Math.max(0,abierto.n_universo-abierto.enviadas),"Faltan",CF.sin]]}
     :cer[0]?{l:"Último corte cerrado",n:nombreCorte(cer[0].id_corte),s:`${fmt(cer[0].equipos)} equipos en ${fmt(cer[0].n_universo)} sedes`}:{});
-  $("#tb-cortes").innerHTML=r.cortes.map(c=>`<tr><td class="principal"><b>${nombreCorte(c.id_corte)}</b><small class="tenue" style="display:block;font-weight:400">Fecha del corte: ${esc(c.fecha_corte)}</small></td>
+  $("#tb-cortes").innerHTML=r.cortes.map(c=>`<tr><td class="principal"><b>${mayus(nombreCorte(c.id_corte))}</b><small class="tenue" style="display:block;font-weight:400">Fecha del corte: ${/^\d{4}-\d\d-\d\d$/.test(c.fecha_corte)?esc(fechaLarga(c.fecha_corte).replace(/^\S+ /,"")):esc(c.fecha_corte)}</small></td>
     <td class="estado"><span class="chip ${c.estado==="CERRADO"?"gris":"mod"}">${({ABIERTO:"Abierto",EN_REVISION:"En revisión",CERRADO:"Cerrado"})[c.estado]||esc(c.estado)}</span></td>
     <td class="secundario num" data-et="Universo">${fmt(c.n_universo)}</td><td class="secundario num" data-et="Enviadas">${barraAv(c.enviadas,c.n_universo,c.estado==="CERRADO"?"#667382":null)}</td><td class="secundario num" data-et="Equipos">${fmt(c.equipos)}</td>
     <td class="secundario" data-et="Plazo o huella">${c.estado==="CERRADO"?(c.sha256?`<span class="n" title="${c.migrado?"SHA-256 del corte":"SHA-256 del formato del MEN, sellado al cierre"}: ${esc(c.sha256)}">${esc(c.sha256.slice(0,8))}…${esc(c.sha256.slice(-4))}</span><small class="tenue" style="display:block;font-size:12px">${c.migrado?"huella del corte":"sellada al cierre"}</small>`:"—"):`Vence el ${esc(fechaPlazo(c.plazo_vigente))}${c.plazo_vencido?" (vencido)":""}`}</td>
@@ -4319,7 +4590,7 @@ const cmpFlecha=d=>d>0?"▲":d<0?"▼":"＝";
 const cmpVerbo=d=>d>0?"Subió":d<0?"Bajó":"Igual";
 function cmpFicha(l,antes,ahora,desde,hasta){const d=ahora-antes;
   return `<div class="vd cmp-f" tabindex="0" data-tt="${esc(l)}: ${fmt(antes)} en ${esc(desde)} → ${fmt(ahora)} en ${esc(hasta)}"><span class="vd-fl" aria-hidden="true">${cmpFlecha(d)}</span>
-    <span class="vd-l">${esc(l)}</span><span class="vd-n">${cmpSigno(d)}</span><span class="vd-dif ${d<0?"baja":d>0?"sube":""}">${cmpFlecha(d)} ${cmpVerbo(d)} · ${fmt(antes)} → ${fmt(ahora)}</span></div>`}
+    <span class="vd-l">${esc(l)}</span><span class="vd-n">${cmpSigno(d)}</span><span class="vd-dif ${d<0?"baja":d>0?"sube":""}">${cmpFlecha(d)} <span class="cmp-v">${cmpVerbo(d)} · </span>${fmt(antes)} → ${fmt(ahora)}</span></div>`}
 /* Mancuerna: una fila por origen y tipo con equipos en alguno de los dos cortes. Punto hueco = corte anterior, relleno = corte nuevo */
 function cmpMancuerna(cA,cB,na,nb){
   const filas=[];FUENTES.forEach(([f,fn])=>TIPOS.forEach(([t,tn])=>{const k=f+"_"+t,x=Number(cA[k])||0,y=Number(cB[k])||0;if(x||y)filas.push({f,fn,tn,x,y})}));
@@ -4460,7 +4731,7 @@ const HEX_R=HEX_W*.47/Math.cos(Math.PI/6);   // deja un hueco de ~6 % entre hex�
 function hexPos(){const usado=new Set(Object.values(HEX).map(v=>v.join())),libres=[];for(let r=0;r<HEX_C;r++)for(let c=0;c<HEX_F;c++)if(!usado.has([r,c].join()))libres.push([r,c]);
   const P={};TBMU.forEach(u=>{P[u.n]=HEX[u.n]||libres.shift()||[HEX_C,0]});return P}
 const hexMax=px=>Math.max(4,Math.floor(px/8.5*.9/6.9)),   // caracteres de 12 px que caben en un hexágono, según el ancho del dibujo
-  hexAbr=(n,mc)=>{if(n.length<=mc)return n;const c={"La Dorada":["Dorada","La D."],"La Merced":["Merced","La M."],"San José":["S. José","S.Jo."]}[n];if(c)return c[0].length<=mc?c[0]:c[1];return n.slice(0,mc-1)+"."};
+  hexAbr=(n,mc)=>{if(n.length<=mc)return n;const c={"La Dorada":["Dorada","La D."],"La Merced":["Merced","La M."],"San José":["S. José","S.Jo."]}[n];if(c)return c[0].length<=mc?c[0]:c[1];return mc<5?n.slice(0,4):n.slice(0,mc-1)+"."};   // con 4 letras y punto, «Mar.» eran cuatro municipios
 const hexLum=h=>{const c=[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)/255).map(v=>v<=.03928?v/12.92:Math.pow((v+.055)/1.055,2.4));return .2126*c[0]+.7152*c[1]+.0722*c[2]};
 const hexTinta=f=>{const L=hexLum(f),Ld=hexLum("#0b1d36");return 1.05/(L+.05)>=(L+.05)/(Ld+.05)?"#ffffff":"#0b1d36"};   // blanco o azul noche: el de más contraste
 const RAMPAS={avance:["#E3F1E8","#B5DCC3","#7CC19A","#3F9A6C","#1E6B45"],epe:["#FDE6D2","#F9C08F","#F08F4F","#D25F22","#9A3A0E"],sincon:["#F3E0E3","#E3AFB8","#CB7686","#A8435A","#78213A"]};
@@ -4493,7 +4764,7 @@ async function pintarInicio(ya){
     [van,"sedes enviadas",`${pct(U?van/U:0)} de ${fmt(U)}${hoyN?` · <span class="sube">+${fmt(hoyN)} hoy</span>`:""}`,"var(--verde)","env",sp,1],
     [U-van,"faltan por enviar",`${fmt(bor)} en borrador · ${fmt(sin)} sin empezar`,"var(--oro)","sin"],
     [r.con_bajas,"sedes con bajas",r.equipos.bajas?`${fmt(-r.equipos.bajas)} equipos menos${sinMotivo()?`; ${fmt(sinMotivo())} sin motivo registrado`:", todas con su motivo"}`:"ninguna baja todavía","var(--rojo)","bajas"],
-    [D.sinCon,"sin conectividad",van?`${pct(D.sinCon/van)} de las enviadas · clic para filtrar`:"de las enviadas","var(--gris)",null]];
+    [D.sinCon,"sin conectividad",van?`${pct(D.sinCon/van)} de las enviadas · toque para filtrar`:"de las enviadas","var(--gris)",null]];
   $("#tb-kpis").innerHTML=K.map(([n,l,s,col,f,x,dst])=>`<a class="tb-kpi${dst?" dest":""}${f==="sin"&&n&&!fin&&!hist?" alerta":""}" href="${f===null||hist?"#inicio":"#sedes"}" ${f===null?"data-tb-sincon":hist?"data-tb-quieto":`data-filtro="${f}"`} style="--c:${col}"><span class="tb-kpi-n">${fmt(n)}</span><span class="tb-kpi-l">${l}</span><span class="tb-kpi-s">${s}</span>${x||""}</a>`).join("");
   // avance al momento
   if(RT){$("#ritmo-t").textContent=tituloRitmo();
@@ -4530,13 +4801,13 @@ function medidorHTML(v,{tam=128,col="#3fb37f",txt=pct(v),sub=""}={}){const a0=Ma
   for(let i=0;i<=10;i++){const a=a0+(a1-a0)*i/10,c=Math.cos(a),s=Math.sin(a),k=i%5?58:55;m+=`<line x1="${(70+62*c).toFixed(1)}" y1="${(70+62*s).toFixed(1)}" x2="${(70+k*c).toFixed(1)}" y2="${(70+k*s).toFixed(1)}"/>`}
   return `<svg class="g-medidor" viewBox="0 0 140 128" width="${tam}" aria-hidden="true"><g stroke="currentColor" opacity=".45">${m}</g>
     <path d="${arcoD(70,70,r,a0,a1)}" fill="none" stroke="rgba(255,255,255,.14)" stroke-width="10" stroke-linecap="round"/>${v>0?`<path d="${arcoD(70,70,r,a0,Math.max(av,a0+.02))}" fill="none" stroke="${col}" stroke-width="10" stroke-linecap="round"/>`:""}
-    <text x="70" y="75" text-anchor="middle" font-family="Source Serif 4,Georgia,serif" font-weight="600" font-size="24" fill="currentColor">${txt}</text><text x="70" y="93" text-anchor="middle" font-size="10" fill="currentColor" opacity=".8">${sub}</text></svg>`}
+    <text x="70" y="75" text-anchor="middle" font-family="Source Serif 4,Georgia,serif" font-weight="600" font-size="24" fill="currentColor">${txt}</text><text x="70" y="94" text-anchor="middle" font-size="13.2" fill="currentColor" opacity=".9">${sub}</text></svg>`}
 const cortoCorte=id=>mayus(nombreCorte(id)).replace(/^(\S{3})\S* de /,"$1. ");
 function tbCab(){const {c,U,van,bor,sin}=D,hist=!!D.idc,fin=c.estado==="CERRADO",abierto=c.estado==="ABIERTO"&&!hist,C=[["env",van],["bor",bor],["sin",sin]],nLl=abierto?llamarLista().length:0;
   const it=(ic2,t,sm,attr)=>`<li><${attr.startsWith("href")?'a class="tb-h"':'button type="button"'} ${attr}><span class="ic">${ic(ic2)}</span><span><b>${t}</b><small>${sm}</small></span><span class="fl" aria-hidden="true">›</span></${attr.startsWith("href")?"a":"button"}></li>`;
   $("#tb-cab").innerHTML=`<div class="vd"><h2>Avance del corte</h2><div class="tb-av">${medidorHTML(U?van/U:0,{sub:"enviadas"})}<div style="flex:1;min-width:0"><div class="tb-av-n">${fmt(van)}</div><div class="vd-l">de ${fmt(U)} sedes del corte${fin?", ya cerrado":""}</div>
-      <div class="estados g-relieve" role="img" aria-label="${fmt(van)} enviadas, ${fmt(bor)} en borrador y ${fmt(sin)} sin empezar">${C.map(([k,n])=>`<i style="flex:${n};background:${EST[k][2]}"></i>`).join("")}</div>
-      <ul class="leyenda">${C.map(([k,n])=>`<li style="--c:${EST[k][2]}">${EST[k][0]} <b>${fmt(n)}</b></li>`).join("")}</ul></div></div></div>
+      <div class="estados g-relieve" role="img" aria-label="${fmt(van)} enviadas, ${fmt(bor)} en borrador y ${fmt(sin)} sin empezar">${C.map(([k,n])=>`<i style="flex:${n};background:${CF[k]}"></i>`).join("")}</div>
+      <ul class="leyenda">${C.map(([k,n])=>`<li style="--c:${CF[k]}">${EST[k][0]} <b>${fmt(n)}</b></li>`).join("")}</ul></div></div></div>
     <div class="vd tb-hist"><h2>Equipos en cada corte</h2><div id="tb-hist-g"><p>Cargando los cortes…</p></div></div>
     <div class="vd"><h2>Para hacer hoy</h2><ul class="tb-hacer">
       ${it("llamar",abierto?(nLl?`Llamar a ${fmt(nLl)} ${nLl===1?"institución":"instituciones"}`:"Nadie para llamar hoy"):"Llamar a las instituciones",abierto?"Las que tienen sedes sin empezar":"Con el corte abierto",abierto&&nLl?'data-hacer="llamar"':'aria-disabled="true" data-hacer=""')}
@@ -4555,16 +4826,20 @@ async function serieCortes(){
   return L.map((c,i)=>[c.id_corte,V[i]]).filter(q=>q[1]!=null)}
 async function tbHistoria(){const g=$("#tb-hist-g");if(!g)return;
   const Q=await serieCortes(),ver=D&&!D.vacio?D.r:null;if(!g.isConnected)return;
-  if(Q.length<2){g.innerHTML=Q.length?`<p>${esc(cortoCorte(Q[0][0]))}: <b>${fmt(Q[0][1])}</b> equipos. Con el siguiente corte aparece la línea.</p>`:"";return}
-  const W=420,H=150,b=H-26,mx=Math.max(...Q.map(q=>q[1]))*1.14||1,x=i=>58+i*(W-116)/(Q.length-1),y=v=>b-(v/mx)*(b-24),pts=Q.map((q,i)=>[x(i),y(q[1])]),act=ver&&ver.corte.id_corte;
+  g.innerHTML=lineaCortes(Q,ver&&ver.corte.id_corte)}
+// La línea de equipos por corte: Q = [[id_corte, equipos]], act = el corte resaltado. También la usa el tablero público (B18).
+function lineaCortes(Q,act){
+  if(Q.length<2)return Q.length?`<p>${esc(cortoCorte(Q[0][0]))}: <b>${fmt(Q[0][1])}</b> equipos. Con el siguiente corte aparece la línea.</p>`:"";
+  const angosto=innerWidth<600;if(angosto)Q=Q.slice(-4);  // en el celular, dibujo más angosto: los rótulos quedan a 12 px o más
+  const W=angosto?300:420,H=150,b=H-26,mx=Math.max(...Q.map(q=>q[1]))*1.14||1,m=angosto?34:58,x=i=>m+i*(W-2*m)/(Q.length-1),y=v=>b-(v/mx)*(b-24),pts=Q.map((q,i)=>[x(i),y(q[1])]);
   const d=pts.map(p=>p.map(n=>n.toFixed(1)).join(" ")).join("L"),dif=Q.at(-1)[1]-Q[0][1];
-  g.innerHTML=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Equipos por corte: ${Q.map(q=>`${nombreCorte(q[0])} ${fmt(q[1])}`).join(", ")}">
+  return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Equipos por corte: ${Q.map(q=>`${nombreCorte(q[0])} ${fmt(q[1])}`).join(", ")}">
     <defs><linearGradient id="tb-hist-a" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3b8fe6" stop-opacity=".5"/><stop offset="1" stop-color="#3b8fe6" stop-opacity="0"/></linearGradient></defs>
     <line x1="16" x2="${W-16}" y1="${b}" y2="${b}" stroke="rgba(255,255,255,.18)"/><path d="M${d}L${pts.at(-1)[0].toFixed(1)} ${b}L${pts[0][0].toFixed(1)} ${b}Z" fill="url(#tb-hist-a)"/>
     <path d="M${d}" fill="none" stroke="#6fb2ff" stroke-width="2"/>
     ${pts.map((p,i)=>`<circle cx="${p[0].toFixed(1)}" cy="${p[1].toFixed(1)}" r="${Q[i][0]===act?6:4.5}" fill="${Q[i][0]===act?"#f2c94c":"#0d2340"}" stroke="${Q[i][0]===act?"#f2c94c":"#6fb2ff"}" stroke-width="2"/>
       <text x="${p[0].toFixed(1)}" y="${(p[1]-12).toFixed(1)}" text-anchor="middle" fill="#fff" font-weight="700" font-size="14">${fmt(Q[i][1])}</text>
-      <text x="${p[0].toFixed(1)}" y="${H-7}" text-anchor="middle" fill="#c3d2e6" font-size="11.5">${esc(cortoCorte(Q[i][0]))}</text>`).join("")}</svg>
+      <text x="${p[0].toFixed(1)}" y="${H-7}" text-anchor="middle" fill="#c3d2e6" font-size="12.5">${esc(cortoCorte(Q[i][0]))}</text>`).join("")}</svg>
     <p>Cada corte con su propio universo de sedes. De ${esc(nombreCorte(Q[0][0]))} a ${esc(nombreCorte(Q.at(-1)[0]))}: ${dif<0?"−":dif>0?"+":""}${fmt(Math.abs(dif))} equipos.</p>`}
 
 // una sola petición aunque la pidan a la vez el selector y la línea de los cortes
@@ -4654,8 +4929,8 @@ function tbMapa(){
     const dd=V[u.k],f=color(u),t=hexTinta(f),val=dd&&dd.v!=null?(TB.tab==="epe"?un1(dd.v):pct(dd.v)):"—",
       tip=`${u.n}: ${TB.tab==="avance"&&!filt?`${dd.h} de ${dd.s} sedes enviadas (${val})`:TB.tab==="epe"?`${dd.txt} estudiantes por equipo`:TB.tab==="sincon"?`${dd.txt} de sus sedes enviadas sin conectividad`:`${dd.txt} sedes con el filtro`}`;
     return `<g class="hx${u.mi===TB.hov?" on":""}" data-mi="${u.mi}" tabindex="0" role="button" aria-label="${esc(tip)}. Abrir la ficha del municipio."><title>${esc(tip)}</title>
-      <path class="m" d="${d}" fill="${f}"/><text class="hx-n" x="${cx.toFixed(1)}" y="${y1}" text-anchor="middle" fill="${t}">${esc(ab)}</text>
-      <text class="hx-v" x="${cx.toFixed(1)}" y="${y2}" text-anchor="middle" fill="${t}">${val}</text></g>`}).join("");
+      <path class="m" d="${d}" fill="${f}"/><text class="hx-n" x="${cx.toFixed(1)}" y="${y1}" text-anchor="middle" style="fill:${t}">${esc(ab)}</text>
+      <text class="hx-v" x="${cx.toFixed(1)}" y="${y2}" text-anchor="middle" style="fill:${t}">${val}</text></g>`}).join("");
   svg.innerHTML=o;
   const rg=tbRangos(c),que=TB.tab==="avance"?(filt?`Sedes con «${tbDescFiltro()}» sobre las sedes del municipio`:"Sedes enviadas sobre las sedes del municipio"):TB.tab==="epe"?"Estudiantes por equipo (matrícula ÷ equipos)":"Sedes sin conectividad sobre las enviadas";
   $("#tbm-ley").innerHTML=`<span style="font-weight:700;color:var(--fg)">${esc(que)}</span>`+R.map((h,i)=>`<span><i style="background:${h}"></i>${rg[i]}</span>`).join("")+`<span><i style="background:${sinD}"></i>Sin dato</span><span><i class="ray"></i>Manizales · secretaría certificada, fuera del corte</span>`;
@@ -4664,7 +4939,7 @@ function tbMapa(){
   if(!lista.length){tit="Todavía no hay datos para este mapa";sub="Ninguna sede ha enviado con conectividad.";n=`<b>${nM}</b> municipios`}
   else if(TB.tab==="avance"&&!filt){const top=lista.slice(0,2).map(x=>x.n),bot=lista.slice(-2).reverse().map(x=>x.n);
     tit=lista[0].v===lista[lista.length-1].v?`Todos los municipios van con el ${pct(lista[0].v)} de sus sedes enviadas`:`${top.join(" y ")} van adelante; ${bot.join(" y ")} van más atrás`;
-    sub="Color de cada municipio según el porcentaje de sus sedes que ya enviaron. La cifra de cada uno está en la lista de la derecha; pase el cursor para ver el detalle.";n=`<b>${nM}</b> municipios · <b>${fmt(D.van)}</b> sedes enviadas`}
+    sub="Color de cada municipio según el porcentaje de sus sedes que ya enviaron. La cifra de cada uno está en la lista de municipios.";n=`<b>${nM}</b> municipios · <b>${fmt(D.van)}</b> sedes enviadas`}
   else if(TB.tab==="avance"){const tot=D.P.filter(p=>tbPasa(p)).length;tit=`${fmt(tot)} sedes con «${tbDescFiltro()}»; ${lista[0].n} tiene la mayor proporción`;sub="Con los segmentadores activos, el color dice qué parte de las sedes de cada municipio cumple el filtro.";n=`<b>${fmt(tot)}</b> sedes con el filtro`}
   else if(TB.tab==="epe"){tit=`${lista[0].n} tiene ${un1(lista[0].v)} estudiantes por equipo${D.depEpe?`, ${un1(lista[0].v/D.depEpe)} veces el departamento`:""}`;sub=`Matrícula oficial sobre equipos: lo enviado y, en las sedes sin enviar, su valor anterior. En todo el departamento son ${un1(D.depEpe)}. Este color no cambia con los segmentadores.`;n=`<b>${un1(D.depEpe)}</b> estudiantes por equipo en Caldas`}
   else{tit=`${lista[0].n} tiene la mayor proporción de sedes sin conectividad (${pct(lista[0].v)})`;sub="De las sedes que ya enviaron, cuántas responden «Sin conectividad». Las que no han enviado no cuentan todavía.";n=`<b>${fmt(D.sinCon)}</b> sedes sin conectividad`}
@@ -4676,7 +4951,7 @@ function tbMapa(){
     return `<li data-mi="${x.mi}" class="${x.mi===TB.hov?"on":""}"><span class="nm">${esc(x.n)}</span><span class="v">${val}${det}</span><span class="tb-pista" style="--c:${bajo?"var(--oro)":colB}"><i style="width:${Math.min(1,x.v/mx)*100}%"></i>${ritmo?`<u style="left:${parejo*100}%"></u>`:""}</span></li>`}).join("");
   tbRot();
 }
-function tbRot(){const el=$("#tbm-rot");if(TB.hov<0){el.textContent="Pase el cursor por un municipio o por su barra.";return}
+function tbRot(){const el=$("#tbm-rot");if(TB.hov<0){el.textContent=`${matchMedia("(hover:none)").matches?"Toque":"Señale"} un municipio o su barra para ver el detalle.`;return}
   const u=TBMU[TB.hov],d=tbValores().V[u.k];if(!d){el.textContent="";return}
   const RT=D.RT,parejo=RT&&RT.abierto?Math.ceil(RT.parejo*d.s):null;
   el.innerHTML=`<b>${esc(u.n)}</b> · ${TB.tab==="avance"&&!tbFiltrado()?`${d.h} de ${d.s} sedes enviadas (${pct(d.v)})${parejo!=null?(d.h<parejo?`; le faltan ${parejo-d.h} para ir al ritmo parejo`:"; va al ritmo parejo o más"):""}`:TB.tab==="epe"?`${d.txt} estudiantes por equipo`:TB.tab==="sincon"?`${d.txt} de sus sedes enviadas sin conectividad`:`${d.txt} sedes con el filtro`}`}
@@ -5705,7 +5980,12 @@ setInterval(()=>{if(COPI_REDUCE)return;const n=Date.now();for(const c of COPIS){
 function copiAyuda(){
   if(vistaActual==="ingreso")return [
     ["¿Cómo entra una institución?","El rector y sus delegados entran con el <b>código DANE de 12 dígitos de la institución</b> (no el de una sede) y diligencian el inventario de sus sedes."],
-    ["¿Cómo entra la Secretaría?","Con el <b>correo institucional</b>: le llega un código al correo. Con él se ve el tablero, el informe, el mapa y los cortes, y se exporta."]];
+    ["¿Cómo entra la Secretaría?","Con el <b>correo institucional</b>: le llega un código al correo. Con él se ve el tablero, el informe, el mapa y los cortes, y se exporta."],
+    ["¿Y si no soy de ninguna?","En «Público» puede ver las cifras por municipio, sin correo ni contraseña."]];
+  if(esVisita())return [
+    ["¿De dónde salen estas cifras?","De lo que reportan las instituciones educativas oficiales en cada corte del inventario."],
+    ["¿Por qué no está Manizales?","Manizales tiene su propia Secretaría de Educación: sus sedes no hacen parte de este inventario."],
+    ["¿Cuándo se actualizan?","Cuando la Secretaría cierra un corte. Mientras un corte está abierto, aquí se ve el anterior."]];
   const plazo=S.corte&&S.corte.plazo_vigente?sinPunto(fechaPlazo(S.corte.plazo_vigente)):"";
   if(esRector())return [
     ["¿Cómo cuento los equipos?","Solo los de uso educativo, separados por quién los entregó. Parta de lo del corte anterior y cambie solo lo que cambió. <a href=\"#ayuda-contar\">Ver los pasos</a>."],
@@ -5717,7 +5997,7 @@ function copiAyuda(){
   const d=D&&!D.vacio?D:null;
   return [
     ["¿Qué sedes faltan?",d?`${fmt(d.sin)} sin empezar y ${fmt(d.bor)} en borrador. <a href="#sedes" data-filtro="sin">Ver las que no han empezado</a>.`:`<a href="#sedes" data-filtro="sin">Ver las sedes sin empezar</a>.`],
-    ["¿Cómo leo el mapa?","Cada punto es una sede, en la ubicación que envió: lleno si ya respondió, vacío si no. Clic en un punto y le muestro dónde queda. <a href=\"#mapa\">Abrir el mapa</a>."],
+    ["¿Cómo leo el mapa?","Cada columna son los equipos de un municipio. Toque un municipio para acercarse y ver sus sedes. <a href=\"#mapa\">Abrir el mapa</a>."],
     ["¿Cómo saco el informe?","En «Informe del corte» se imprime o se guarda en PDF, con el criterio del universo. <a href=\"#informe\">Abrir el informe</a>."],
     ["¿Cómo saco el formato del MEN?","En «Cortes», con el botón «MEN» de cada corte. También está en el informe y arriba en el Inicio."],
     ["¿Cómo les recuerdo a las instituciones?","En «Para llamar hoy» o en «Instituciones», con «Recordar». Antes hay que escribir el correo de contacto de cada una. Yo cuido el tope de 100 correos al día."]];
@@ -5753,10 +6033,10 @@ addEventListener("input",()=>{if(vistaActual==="sede"&&F&&editable())copiOfrece(
 const copiNiega=()=>copiHacer("#copi-sede",c=>{c.cara("preocupado");c.anim("niega")});
 
 /* Guía del mapa, la primera vez (y con «¿Cómo se lee?») */
-const GUIA=[["Arrastre para <b>moverse</b> por el mapa; con la rueda, con + y − o pellizcando se acerca. Con doble clic vuelve a todo Caldas.","explica"],
-  ["Cada <b>punto</b> es una sede, en la ubicación que envió la institución: lleno si ya respondió, vacío si no. Las que aún no envían su ubicación no aparecen.","piensa"],
-  ["Haga clic en un <b>punto</b> y le muestro dónde queda la sede, con un alfiler. Clic en un <b>municipio</b> para ver su resumen.","explica"],
-  ["En las opciones puede <b>colorear los municipios</b>, por ejemplo por estudiantes por equipo. ¡Eso es todo!","celebra"]];
+const GUIA=[["Cada <b>columna</b> muestra los equipos de un municipio. El <b>color</b> cambia con los botones de abajo: equipos, avance, estudiantes por equipo o conectividad.","explica"],
+  ["Toque un <b>municipio</b> para acercarse. Con «Todo Caldas» vuelve al mapa completo.","explica"],
+  ["Dentro del municipio, cada <b>punto</b> es una sede en la ubicación que envió. Tóquelo para ver sus datos. Las que no han enviado la ubicación están en la lista, no en el mapa.","piensa"],
+  ["Arrastre para <b>moverse</b> y use + y − para acercarse, o dos dedos en el celular. ¡Eso es todo!","celebra"]];
 let guiaPaso=-1;
 function guia(paso){const g=$("#m3-guia");guiaPaso=paso;if(paso<0||paso>=GUIA.length){g.hidden=true;return}g.hidden=false;
   g.innerHTML=copiGuia(`${GUIA[paso][0]}<div class="pie"><span class="tenue" style="margin-right:auto;font-size:13px">${paso+1} de ${GUIA.length}</span><button class="btn sec" type="button" data-g="-1" style="height:36px">Cerrar</button>${paso<GUIA.length-1?`<button class="btn prin" type="button" data-g="${paso+1}" style="height:36px">Siguiente</button>`:""}</div>`,{cara:paso===GUIA.length-1?"alegria":"neutral",antena:GUIA[paso][1],tam:72});
@@ -6082,14 +6362,14 @@ document.addEventListener("click",e=>{const b=e.target.closest("[data-presenta]"
 
 /* ══ Guía del ingreso (no bloquea; se cierra): qué entrada es la mía ══ */
 function ingresoGuia(saludo){
-  const sec=$("#tab-sec").getAttribute("aria-selected")==="true",cab=saludo?(COPI_NAV?"<b>¡Hola y felices fiestas!</b> Soy Copi. ":"<b>¡Hola!</b> Soy Copi. "):"";
-  const t=sec?`${cab}<b>Secretaría de Educación.</b> Los funcionarios entran con su <b>correo institucional</b>: les llega un <b>código al correo</b> y con él ven el tablero, el informe, el mapa y los cortes, y pueden exportar.`
+  const sec=$("#tab-sec").getAttribute("aria-selected")==="true",pub=$("#tab-pub").getAttribute("aria-selected")==="true",cab=saludo?(COPI_NAV?"<b>¡Hola y felices fiestas!</b> Soy Copi. ":"<b>¡Hola!</b> Soy Copi. "):"";
+  const t=pub?`${cab}<b>Público.</b> Cualquier persona puede ver las <b>cifras por municipio</b>, sin correo ni contraseña.`:sec?`${cab}<b>Secretaría de Educación.</b> Los funcionarios entran con su <b>correo institucional</b>: les llega un <b>código al correo</b> y con él ven el tablero, el informe, el mapa y los cortes, y pueden exportar.`
     :`${cab}<b>Institución educativa.</b> El rector y sus delegados entran con el <b>código DANE de 12 dígitos de la institución</b> (no el de una sede) y diligencian el inventario de sus sedes.`;
   $("#copi-ing").classList.remove("cerrada");
   const gi=$("#copi-ing .copi-guia");if(gi&&gi._c)gi._c.antes=null;   // si estaba el menú de preguntas, el cambio de pestaña lo reemplaza
   copiEn("#copi-ing",`${t}<button type="button" class="copi-volver" data-cierra-ing>Cerrar</button>`,{cara:"alegria",antena:sec?"aviso":"explica",tam:76,anim:saludo?"saluda":null})}
 (function(){const ver=()=>{if(vistaActual==="ingreso")ingresoGuia(false)};
-  const mo=new MutationObserver(()=>setTimeout(ver,0));["#tab-ie","#tab-sec"].forEach(s=>mo.observe($(s),{attributes:true,attributeFilter:["aria-selected"]}));
+  const mo=new MutationObserver(()=>setTimeout(ver,0));["#tab-ie","#tab-sec","#tab-pub"].forEach(s=>mo.observe($(s),{attributes:true,attributeFilter:["aria-selected"]}));
   document.addEventListener("click",e=>{if(e.target.closest("[data-cierra-ing]"))$("#copi-ing").classList.add("cerrada");
     else if(e.target.closest("#copi-ing .copi"))$("#copi-ing").classList.remove("cerrada")})})();
 
@@ -6147,6 +6427,128 @@ function rcUbicar(){if($("#rc").hidden)return;const el=RC.pasos[RC.i][0],r=el.ge
     else if(e.key==="ArrowRight"&&RC.i<RC.pasos.length-1){RC.i++;rcPintar()}else if(e.key==="ArrowLeft"&&RC.i>0){RC.i--;rcPintar()}});
   addEventListener("resize",rcUbicar);addEventListener("scroll",rcUbicar,{passive:true});addEventListener("hashchange",cerrarRecorrido)})();
 
+/* ══ B18 (2026-12-03): tablero público, para quien entra como visitante (pedido del jefe). Sin correo ni contraseña.
+   El servidor solo le entrega totales por municipio de los cortes cerrados (backend/Publico.gs); aquí no hay sedes ni instituciones.
+   «visitante» no es un token: solo le dice a esta página que alguien entró. El servidor no lo acepta para ninguna otra consulta.
+   B19 (2026-12-04): portada con el total de Caldas y el mapa en relieve con una columna por municipio (la misma proyección de mapa.js). ══ */
+const PB={r:null,tab:"equipos",sel:-1,entrada:false,h:{},anim:0,todos:false,visto:false};
+const PB_TABS={equipos:["Equipos","equipos"],epe:["Estudiantes por equipo","estudiantes por equipo"],sincon:["Sin conectividad","de las sedes que respondieron, sin conectividad"]};
+function entrarVisita(){PB.entrada=true;guardarSesion({token:"visitante",rol:"VISITANTE",usuario:{nombre:"Visitante",cargo:"Consulta pública"}});
+  if(location.hash==="#publico")ir();else location.hash="#publico"}
+$("#ing-visita").onclick=entrarVisita;
+
+const pbSuave=k=>1-Math.pow(1-k,3);
+function pbContar(el,hasta){if(QUIETO()){el.textContent=fmt(hasta);return}
+  const t0=performance.now(),paso=t=>{const k=Math.max(0,Math.min(1,(t-t0)/1400));el.textContent=fmt(Math.round(hasta*pbSuave(k)));if(k<1&&el.isConnected)requestAnimationFrame(paso)};requestAnimationFrame(paso);
+  setTimeout(()=>{el.textContent=fmt(hasta)},1600)}   // si la pestaña está oculta no hay cuadros: la cifra final queda igual
+/* 100 cuadros repartidos según las cantidades (resto mayor; lo que existe tiene al menos un cuadro) */
+function pbReparto(L){const tot=L.reduce((s,x)=>s+x.v,0)||1,q=L.map(x=>({...x,e:x.v/tot*100})).map(x=>({...x,n:x.v?Math.max(1,Math.floor(x.e)):0}));
+  let falta=100-q.reduce((s,x)=>s+x.n,0);[...q].sort((a,b)=>(b.e-b.n)-(a.e-a.n)).forEach(x=>{if(falta>0&&x.v){x.n++;falta--}});return q}
+
+async function pintarPublico(){
+  const v=$("#v-publico");
+  if(!PB.r){v.setAttribute("aria-busy","true");$("#pb-sub").textContent="Cargando las cifras…";
+    const r=await API.llamar("tableroPublico",{entrada:PB.entrada||undefined});v.removeAttribute("aria-busy");PB.entrada=false;
+    if(!r.ok){$("#pb-sub").innerHTML=`${esc(r.error)} <button type="button" class="tb-chip-b" id="pb-otra">Intentar de nuevo</button>`;$("#pb-otra").onclick=pintarPublico;return}
+    PB.r=r}
+  if(vistaActual!=="publico")return;
+  const r=PB.r,u=r.cortes[r.cortes.length-1];
+  $("#pb-cuerpo").hidden=$("#pb-escena").hidden=$("#pb-total").hidden=$("#pb-kpis").hidden=!u;
+  if(!u){$("#pb-sub").textContent="Todavía no hay cortes cerrados para mostrar.";return}
+  const corte=nombreCorte(r.corte.id_corte),M=r.municipios,sum=k=>M.reduce((s,m)=>s+m[k],0),epe=sum("equipos")?sum("estudiantes")/sum("equipos"):null,resp=sum("con_respuesta");
+  $("#pb-sub").innerHTML=`Sedes educativas oficiales de Caldas, sin Manizales. Corte de <b>${esc(corte)}</b>.`;
+  const K=[[fmt(u.sedes),"sedes educativas"],[fmt(M.length),"municipios"],[epe==null?"—":un1(epe),"estudiantes por equipo"]];
+  if(resp)K.push([pct(sum("sin_conectividad")/resp),"de las sedes que respondieron, sin conectividad"]);
+  $("#pb-kpis").innerHTML=K.map(([n,l])=>`<li><b>${n}</b><span>${l}</span></li>`).join("");
+  const nT=$("#pb-total b");if(PB.visto)nT.textContent=fmt(u.equipos);else pbContar(nT,u.equipos);
+  // gráficas
+  $("#pb-hist").innerHTML=lineaCortes(r.cortes.map(c=>[c.id_corte,c.equipos]),r.corte.id_corte)+`<p class="pb-n">Sedes contadas: ${r.cortes.map(c=>`${fmt(c.sedes)} en ${esc(nombreCorte(c.id_corte))}`).join(", ").replace(/, ([^,]*)$/," y $1")}.</p>`;
+  const O={},T={};Object.entries(u.cant).forEach(([k,x])=>{const [o,t]=k.split("_");O[o]=(O[o]||0)+x;T[t]=(T[t]||0)+x});
+  const ct={por:"var(--o-cpe)",tab:"var(--o-rp)",esc:"var(--o-reg)"},tt=pbReparto([["por","Portátiles"],["tab","Tabletas"],["esc","De escritorio"]].map(([k,nom])=>({nom,v:T[k]||0,c:ct[k]}))),totT=tt.reduce((s,x)=>s+x.v,0)||1;
+  let i=0;$("#pb-tipo").innerHTML=`<div class="pb-cien" role="img" aria-label="${tt.map(x=>`${x.nom}: ${fmt(x.v)}`).join(", ")}">${tt.map(x=>Array.from({length:x.n},()=>`<i style="background:${x.c};--i:${i++}"></i>`).join("")).join("")}</div>
+    <ul class="pb-ley">${tt.map(x=>`<li style="--c:${x.c}"><span>${x.nom}</span><b>${fmt(x.v)}</b><small>${pct(x.v/totT)}</small></li>`).join("")}</ul><p class="pb-n">Cada cuadro es 1 de cada 100 equipos.</p>`;
+  const totO=ORIGENES.reduce((s,[k])=>s+(O[k]||0),0)||1,mxO=Math.max(1,...ORIGENES.map(([k])=>O[k]||0));
+  $("#pb-origen").innerHTML=ORIGENES.map(([k,n])=>[k,n,O[k]||0]).sort((a,b)=>b[2]-a[2]).map(([k,n,x])=>`<li><span class="nm">${n}</span><span class="v">${fmt(x)}<small>${pct(x/totO)}</small></span><span class="pb-pista"><i style="width:${(x/mxO*100).toFixed(1)}%;background:var(--o-${k})"></i></span></li>`).join("");
+  const fuera=u.sedes-sum("sedes");
+  $("#pb-fuente").innerHTML=`<b>Fuente:</b> Secretaría de Educación de Caldas, Unidad de Planeación. Inventario TIC, corte de ${esc(corte)}: lo que reportaron las instituciones educativas; si una sede no reportó, cuenta su último dato. `+
+    `Estudiantes por equipo: matrícula oficial vigente ÷ equipos.${fuera>0?` ${fuera===1?"Una sede que ya no está":fmt(fuera)+" sedes que ya no están"} en el listado oficial ${fuera===1?"cuenta":"cuentan"} en el total de Caldas, no en un municipio.`:""}`;
+  if(PB.tab==="sincon"&&!resp)PB.tab="equipos";
+  $("#pb-tabs").innerHTML=Object.entries(PB_TABS).filter(([k])=>k!=="sincon"||resp).map(([k,t])=>`<button type="button" data-pb="${k}" aria-pressed="${PB.tab===k}">${t[0]}</button>`).join("");
+  $("#pb-muni").innerHTML=`<option value="-1">Todo Caldas</option>`+pbLista().slice().sort((a,b)=>a.n.localeCompare(b.n,"es")).map(x=>`<option value="${x.mi}">${esc(x.n)}</option>`).join("");
+  // el rector lo abre desde su menú, con su municipio ya elegido
+  if(PB.de!==S.token){PB.de=S.token;const mio=esRector()&&pbLista().find(x=>norm(x.n)===norm((S.quien||{}).municipio||""));PB.sel=mio?mio.mi:-1}
+  pbEscena();pbMedida();PB.visto=true;
+  copiEn("#copi-pub",esRector()&&PB.sel>=0?`<b>Su municipio está en dorado.</b> Toque otro para compararlo.`:`<b>¡Hola! Soy Copi.</b> Toque un municipio del mapa y le muestro sus equipos.`,{cara:"alegria",antena:"explica",tam:64,anim:"saluda"})}
+
+const pbVal=m=>PB.tab==="equipos"?m.equipos:PB.tab==="epe"?(m.equipos?m.estudiantes/m.equipos:null):(m.con_respuesta?m.sin_conectividad/m.con_respuesta:null);
+const pbTxt=v=>v==null?"—":PB.tab==="equipos"?fmt(v):PB.tab==="epe"?un1(v):pct(v);
+/* municipios del inventario con su forma en el mapa */
+function pbLista(){const por={};PB.r.municipios.forEach(m=>por[norm(m.municipio)]=m);return MUNIS.map((g,mi)=>({mi,n:g.n,m:por[g.k]})).filter(x=>x.m)}
+
+/* ── la escena: Caldas inclinado, con el relieve y una columna por municipio ── */
+const PBE={alto:170,P:null,vb:null};
+function pbEscena(){
+  const cel=innerWidth<700;PBE.alto=cel?330:170;
+  const W=MAPA.ancho,H=MAPA.alto,p=PBE.P=proyF(0),xy=(x,y)=>[p.s*(x-p.k*y)+p.tx,p.s*p.q*y+p.ty],m=`matrix(${p.s} 0 ${-p.s*p.k} ${p.s*p.q} ${p.tx} ${p.ty})`;
+  const pts=MUNIS.flatMap(g=>g.R.flat()).map(([x,y])=>xy(x,y)),x0=Math.min(...pts.map(q=>q[0])),x1=Math.max(...pts.map(q=>q[0])),y0=Math.min(...pts.map(q=>q[1])),y1=Math.max(...pts.map(q=>q[1]));
+  // arriba queda lugar para la columna más alta de cualquier medida, con su rótulo
+  const svg=$("#pbm"),centro=mi=>{const c=CAJA[mi];return xy((c[0]+c[2])/2,(c[1]+c[3])/2)},LM=pbLista(),tab0=PB.tab;let arriba=y0;
+  Object.keys(PB_TABS).forEach(t=>{PB.tab=t;const V=LM.map(x=>pbVal(x.m)||0),mx=Math.max(...V)||1;LM.forEach((x,i)=>arriba=Math.min(arriba,centro(x.mi)[1]-V[i]/mx*PBE.alto))});PB.tab=tab0;
+  const an=x1-x0+36,vb=PBE.vb=[x0-18,arriba-32*an/(svg.getBoundingClientRect().width||800),an,0];vb[3]=y1+22-vb[1];
+  svg.setAttribute("viewBox",vb.map(v=>v.toFixed(1)).join(" "));
+  const con=new Set(LM.map(x=>x.mi));
+  svg.innerHTML=`<defs><clipPath id="pb-cc">${MUNIS.map(g=>`<path d="${g.d}"/>`).join("")}</clipPath>
+      <linearGradient id="pb-col" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#3b8fe6" stop-opacity=".6"/><stop offset="1" stop-color="#a9d5ff"/></linearGradient>
+      <linearGradient id="pb-oro" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#b98a22" stop-opacity=".7"/><stop offset="1" stop-color="#ffe08a"/></linearGradient></defs>
+    ${[9,6,3].map(dy=>`<g class="sala-som" aria-hidden="true" transform="translate(0 ${dy}) ${m}">${MUNIS.map(g=>`<path d="${g.d}"/>`).join("")}</g>`).join("")}
+    <g transform="${m}" id="pb-mm">${MUNIS.map((g,i)=>`<path class="sala-m${con.has(i)?"":" fuera"}" data-mi="${con.has(i)?i:""}" d="${g.d}"/>`).join("")}
+      <image class="sala-rel" href="${RELIEVE}" x="0" y="0" width="${W}" height="${H}" preserveAspectRatio="none" clip-path="url(#pb-cc)"/><path id="pb-borde" class="sala-selover" d=""/></g>
+    <g id="pb-cols"></g><g id="pb-rot" aria-hidden="true"></g>`;
+  const w=cel?13:8.5;PBE.C=LM.map(x=>{const [px,py]=centro(x.mi);return {...x,px,py}}).sort((a,b)=>a.py-b.py);
+  $("#pb-cols").innerHTML=PBE.C.map(c=>`<g class="sala-c" data-mi="${c.mi}" tabindex="0" role="button" transform="translate(${c.px.toFixed(1)} ${c.py.toFixed(1)})"><ellipse rx="${w*1.7}" ry="${w*.75}" fill="#06111f" opacity=".35"/>
+    <path class="l"/><rect class="f" x="${-w}" width="${2*w}"/><path class="t"/></g>`).join("");
+  PBE.w=w}
+function pbAltos(H){const w=PBE.w;$$("#pb-cols .sala-c").forEach(g=>{const h=H[g.dataset.mi]||0,[l,f,t]=[g.children[1],g.children[2],g.children[3]],on=+g.dataset.mi===PB.sel;
+  l.setAttribute("d",`M${w} 0l${w*.8} ${-w*.45}v${(-h).toFixed(1)}l${-w*.8} ${w*.45}Z`);l.setAttribute("fill",on?"#8a6412":"#1d5fa8");
+  f.setAttribute("y",(-h).toFixed(1));f.setAttribute("height",h.toFixed(1));f.setAttribute("fill",on?"url(#pb-oro)":"url(#pb-col)");
+  t.setAttribute("d",`M${-w} ${(-h).toFixed(1)}l${w*.8} ${-w*.45}h${2*w}l${-w*.8} ${w*.45}Z`);t.setAttribute("fill",on?"#fff0c2":"#d6ecff")})}
+/* los rótulos no se enciman: entran el elegido y los de mayor valor que quepan */
+function pbRotulos(H){const svg=$("#pbm"),k=PBE.vb[2]/(svg.getBoundingClientRect().width||800),fs=13*k,cajas=[];
+  const L=PBE.C.filter(c=>pbVal(c.m)!=null).sort((a,b)=>(b.mi===PB.sel)-(a.mi===PB.sel)||pbVal(b.m)-pbVal(a.m)).slice(0,k>1.6?4:8);
+  $("#pb-rot").innerHTML=L.map(c=>{const t=`${c.n} `,v=pbTxt(pbVal(c.m)),an=(t.length+v.length)*fs*.56+8*k,y=c.py-(H[c.mi]||0)-9*k,x=Math.max(PBE.vb[0]+an/2+2,Math.min(PBE.vb[0]+PBE.vb[2]-an/2-2,c.px+3)),b=[x-an/2,y-fs*1.15,x+an/2,y+fs*.4];
+    if(cajas.some(q=>b[0]<q[2]&&b[2]>q[0]&&b[1]<q[3]&&b[3]>q[1]))return "";cajas.push(b);const on=c.mi===PB.sel;
+    return `<rect x="${b[0].toFixed(1)}" y="${b[1].toFixed(1)}" width="${an.toFixed(1)}" height="${(b[3]-b[1]).toFixed(1)}" rx="${5*k}" fill="${on?"#f2c94c":"rgba(6,17,31,.78)"}"/><text x="${x.toFixed(1)}" y="${y.toFixed(1)}" text-anchor="middle" font-size="${fs.toFixed(1)}" fill="${on?"#0d2340":"#fff"}">${esc(t)}<tspan font-weight="700">${v}</tspan></text>`}).join("")}
+/* color, alto de las columnas, lista y ficha, según la medida elegida */
+function pbMedida(){
+  const L=pbLista().map(x=>({...x,v:pbVal(x.m)})),con=L.filter(x=>x.v!=null).sort((a,b)=>b.v-a.v),mx=con[0]?con[0].v||1:1,mn=con.length?con[con.length-1].v:0,de=Object.fromEntries(L.map(x=>[x.mi,x]));
+  $$("#pb-mm .sala-m").forEach((p,i)=>{const x=de[i];p.setAttribute("fill",!x?"#3a4657":x.v==null?"#2a3a52":salaRampa(mx>mn?(x.v-mn)/(mx-mn):.5))});
+  $$("#pb-cols .sala-c").forEach(g=>{const x=de[g.dataset.mi];g.setAttribute("aria-label",`${x.n}: ${pbTxt(x.v)} ${PB_TABS[PB.tab][1]}`);g.dataset.tt=`${x.n}: ${pbTxt(x.v)} ${PB_TABS[PB.tab][1]}`});
+  const fin={};L.forEach(x=>fin[x.mi]=x.v==null?0:Math.max(4,x.v/mx*PBE.alto));
+  cancelAnimationFrame(PB.anim);$("#pb-rot").innerHTML="";
+  const listo=()=>{PB.h=fin;pbAltos(fin);pbRotulos(fin)};
+  if(QUIETO()||document.hidden)listo();
+  else{const de0=PB.h,t0=performance.now(),paso=t=>{const k=Math.max(0,Math.min(1,(t-t0)/(PB.visto?600:1400))),H={};
+      PBE.C.forEach((c,i)=>{const q=PB.visto?k:Math.max(0,Math.min(1,k*1.6-i/PBE.C.length*.6)),a=de0[c.mi]||0;H[c.mi]=a+(fin[c.mi]-a)*pbSuave(q)});
+      if(k<1){pbAltos(H);PB.h=H;PB.anim=requestAnimationFrame(paso)}else listo()};PB.anim=requestAnimationFrame(paso)}
+  $("#pbm-ley").innerHTML=`Columna más alta y color más claro: <b>${PB.tab==="equipos"?"más equipos":PB.tab==="epe"?"más estudiantes por cada equipo":"más sedes sin conectividad"}</b>. Manizales, en gris, es una secretaría aparte.`;
+  $("#pbm-t").textContent=!con.length?"Sin datos por municipio":PB.tab==="equipos"?`${con[0].n}${con[1]?` y ${con[1].n}`:""} son los municipios con más equipos`:PB.tab==="epe"?`${con[0].n} tiene más estudiantes por equipo: ${un1(con[0].v)}`:`${con[0].n} tiene la mayor proporción de sedes sin conectividad: ${pct(con[0].v)}`;
+  $("#pbb").innerHTML=con.map((x,i)=>`<li${i>=8&&!PB.todos?" hidden":""}><button type="button" data-mi="${x.mi}" aria-pressed="${x.mi===PB.sel}"><span class="p">${i+1}</span><span class="nm">${esc(x.n)}</span><span class="v">${pbTxt(x.v)}</span><span class="pb-pista"><i style="width:${(x.v/mx*100).toFixed(1)}%"></i></span></button></li>`).join("");
+  $("#pb-mas").hidden=con.length<=8;$("#pb-mas").textContent=PB.todos?"Ver solo los 8 primeros":`Ver los ${con.length} municipios`;
+  pbFicha()}
+function pbFicha(){
+  const x=pbLista().find(q=>q.mi===PB.sel),M=PB.r.municipios,S=k=>M.reduce((s,m)=>s+m[k],0),cal=S("equipos")?S("estudiantes")/S("equipos"):null;
+  $("#pb-muni").value=String(x?x.mi:-1);$("#pb-borde").setAttribute("d",x?MUNIS[x.mi].d:"");
+  $("#pbm-rot").innerHTML=!x?`<p>Elija su municipio en la lista o tóquelo en el mapa.</p>`:`<ul><li><b>${fmt(x.m.equipos)}</b><span>equipos en ${fmt(x.m.sedes)} ${x.m.sedes===1?"sede":"sedes"}</span></li>
+    <li><b>${x.m.equipos?un1(x.m.estudiantes/x.m.equipos):"—"}</b><span>estudiantes por equipo${cal?`; en Caldas, ${un1(cal)}`:""}</span></li>${x.m.con_respuesta?`<li><b>${pct(x.m.sin_conectividad/x.m.con_respuesta)}</b><span>de sus sedes sin conectividad</span></li>`:""}</ul>`}
+function pbElegir(mi){PB.sel=PB.sel===mi?-1:mi;pbAltos(PB.h);pbRotulos(PB.h);pbFicha();$$("#pbb button").forEach(b=>b.setAttribute("aria-pressed",+b.dataset.mi===PB.sel))}
+$("#v-publico").addEventListener("click",e=>{const t=e.target.closest("[data-pb]");if(t){PB.tab=t.dataset.pb;$$("#pb-tabs button").forEach(b=>b.setAttribute("aria-pressed",b===t));pbMedida();return}
+  if(e.target.closest("#pb-mas")){PB.todos=!PB.todos;pbMedida();return}
+  const g=e.target.closest("#pbm [data-mi],#pbb [data-mi]");if(g&&g.dataset.mi!==""){pbElegir(+g.dataset.mi);
+    if(g.closest("#pbb")&&PB.sel>=0)$("#pb-escena").scrollIntoView({block:"nearest",behavior:QUIETO()?"auto":"smooth"})}});
+$("#pb-muni").onchange=e=>{PB.sel=-1;const mi=+e.target.value;if(mi<0){PB.sel=mi;pbElegir(-1)}else pbElegir(mi)};
+$("#pbm").addEventListener("keydown",e=>{const g=e.target.closest("[data-mi]");if(g&&(e.key==="Enter"||e.key===" ")){e.preventDefault();pbElegir(+g.dataset.mi)}});
+addEventListener("resize",()=>{if(vistaActual==="publico"&&PB.r&&PB.r.corte&&PBE.C)pbRotulos(PB.h)});
+
 /* ══ Arranque ══ */
 pintarIconos();
 fondoIngreso();
@@ -6157,7 +6559,7 @@ fondoIngreso();
 if(!(window.CONFIG||{}).BACKEND_URL){$("#ing-ie").insertAdjacentHTML("beforebegin",banda("El sistema todavía no está conectado a su servidor.","no"))}
 (function(){guardarLocal(CLAVE_SESION,null);const g=leerSesion();
   if(g&&g.token){S.token=g.token;S.rol=g.rol;S.quien=g.quien;
-    API.llamar("sesion",{}).then(r=>{if(!r.ok){salir(r.sesion_vencida?"Su sesión venció. Ingrese de nuevo.":null);return}S.quien=r.institucion||r.usuario||S.quien;escribirSesion({token:S.token,rol:S.rol,quien:S.quien});pintarQuien()})}
+    if(g.rol!=="VISITANTE")API.llamar("sesion",{}).then(r=>{if(!r.ok){salir(r.sesion_vencida?"Su sesión venció. Ingrese de nuevo.":null);return}S.quien=r.institucion||r.usuario||S.quien;escribirSesion({token:S.token,rol:S.rol,quien:S.quien});pintarQuien()})}
   ir()})();
 
 </script>
