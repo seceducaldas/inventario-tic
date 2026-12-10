@@ -2725,6 +2725,8 @@ body.sin-copi #copi-rector{display:none}
 /* B23: lista de recordatorios programados en su ventana */
 .lista-prog{list-style:none;margin:0;padding:0;display:grid;gap:6px;font-size:14px}.lista-prog li{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:6px 0;border-bottom:1px solid #e3e8ef}.lista-prog .btn.mini{min-height:36px}
 #cor-texto{font-family:ui-monospace,Consolas,monospace;font-size:14px}
+.pro-modo{border:0;margin:0;padding:0;display:grid;gap:4px}.pro-modo .chk{min-height:44px;display:flex;align-items:center;gap:8px}
+.pro-t{margin:6px 0 0;font-size:14px;font-weight:700}
 
 /* ═════ B18: tablero público. Reutiliza el tablero (.tb); sin riel, sin menú y sin buscador ═════ */
 body.modo-visita .riel,body.modo-visita .menu,body.modo-visita .nav-inf,body.modo-visita .fondo-cajon,body.modo-visita .cab [data-cajon],
@@ -3602,7 +3604,6 @@ body.modo-visita .cab .quien{margin-left:auto}
     <label class="oculto" for="q-inst">Buscar institución</label>
     <input id="q-inst" type="search" class="sel-muni" placeholder="Buscar por nombre, municipio o DANE" autocomplete="off">
     <button class="btn suave" type="button" id="inst-recordar" hidden><i data-ic="campana"></i>Recordar a las que faltan</button>
-    <button class="btn sec" type="button" id="inst-programar" hidden><i data-ic="corte"></i>Programar recordatorio</button>
     <button class="btn sec" type="button" id="inst-cargar" hidden><i data-ic="editar"></i>Cargar correos</button>
   </div>
   <p class="tenue" id="inst-prog" hidden style="margin:0 0 10px;font-size:14px"></p>
@@ -3625,15 +3626,21 @@ body.modo-visita .cab .quien{margin-left:auto}
       <div class="dlg-mandos"><button class="btn sec" type="button" data-cierra-dlg>Cancelar</button><button class="btn sec" type="button" id="cor-revisar">Revisar</button><button class="btn prin" type="submit" id="cor-cargar" disabled>Cargar</button></div>
     </form>
   </dialog>
-  <!-- B23: recordatorios programados -->
+  <!-- B23: un solo botón «Recordar a las que faltan»: enviar ahora o programar -->
   <dialog class="dlg" id="dlg-programar" aria-labelledby="dlg-pro-t">
     <form id="f-programar" method="dialog" novalidate>
-      <div class="dlg-cab"><h2 id="dlg-pro-t"><i data-ic="campana"></i>Programar recordatorio</h2>
+      <div class="dlg-cab"><h2 id="dlg-pro-t"><i data-ic="campana"></i>Recordar a las que faltan</h2>
         <button class="btn-r dlg-x" type="button" data-cierra-dlg aria-label="Cerrar"><span aria-hidden="true">✕</span></button></div>
-      <p class="dlg-nota">A la hora escogida, o en la hora siguiente, sale el recordatorio a las instituciones con sedes sin enviar que tienen correo. A las que ya recibieron uno ese día no se les repite.</p>
-      <div class="campo"><label for="pro-fh">Fecha y hora (Colombia)</label><input id="pro-fh" type="datetime-local" step="3600" required></div>
+      <p class="dlg-nota" id="pro-cuantas"></p>
+      <fieldset class="pro-modo"><legend class="oculto">Cuándo enviarlo</legend>
+        <label class="chk"><input type="radio" name="pro-modo" value="ahora" checked> Enviar ahora</label>
+        <label class="chk"><input type="radio" name="pro-modo" value="programar"> Programarlo para una fecha y hora</label>
+      </fieldset>
+      <div class="campo" id="c-pro-fh" hidden><label for="pro-fh">Fecha y hora (Colombia)</label><input id="pro-fh" type="datetime-local" step="3600"></div>
+      <p class="dlg-nota tenue" id="pro-ayuda">Sale en este momento. A las que ya recibieron uno hoy no se les repite.</p>
+      <h3 class="pro-t">Programados</h3>
       <ul class="lista-prog" id="pro-lista"></ul>
-      <div class="dlg-mandos"><button class="btn sec" type="button" data-cierra-dlg>Cerrar</button><button class="btn prin" type="submit" id="pro-ok">Programar</button></div>
+      <div class="dlg-mandos"><button class="btn sec" type="button" data-cierra-dlg>Cerrar</button><button class="btn prin" type="submit" id="pro-ok">Enviar ahora</button></div>
     </form>
   </dialog>
 </section>
@@ -5304,7 +5311,7 @@ function pintarTablaInst(){
   const q=norm(textoInst),d=textoInst.replace(/\D/g,""),fG=G.find(g=>g[0]===filtroInst)[2];
   const v=l.filter(fG).filter(i=>!q||norm(i.nombre).includes(q)||norm(i.municipio).includes(q)||(d.length>=3&&i.codigo_dane_ie.includes(d)))
     .sort((a,b)=>pend(b)-pend(a)||norm(a.municipio).localeCompare(norm(b.municipio))||norm(a.nombre).localeCompare(norm(b.nombre)));
-  $("#inst-recordar").hidden=!rec;$("#inst-cargar").hidden=!adm;$("#inst-programar").hidden=!rec;pintarProgInst();
+  $("#inst-recordar").hidden=!rec;$("#inst-cargar").hidden=!adm;pintarProgInst();
   const comp=l.filter(i=>i.sedes>0&&!pend(i)).length,curso=l.filter(i=>i.enviadas>0&&pend(i)>0).length;
   franja("v-instituciones",{l:"Instituciones completas",n:`${fmt(comp)} de ${fmt(l.length)}`,s:"con todas sus sedes enviadas",
     segs:[[comp,"Completas",CF.env],[curso,"En curso",CF.bor],[l.length-comp-curso,"Sin empezar",CF.sin]]});
@@ -5337,9 +5344,6 @@ $("#tb-inst").addEventListener("click",async e=>{
   if(!confirm(act?`¿Desbloquear ${titulo(i.nombre)}? Podrá volver a entrar con su código DANE.`:`¿Bloquear ${titulo(i.nombre)}? No podrá entrar y su sesión se corta en unos minutos. Lo que ya envió se conserva.`))return;
   const r=await API.llamar("actualizarInstitucion",{codigo_dane_ie:b.dataset.bloq,activa:act});if(!r.ok){aviso(r.error,true);return}
   aviso(act?"Institución desbloqueada.":"Institución bloqueada.");await cargarInstituciones();pintarTablaInst()});
-$("#inst-recordar").onclick=e=>{const n=INST.lista.filter(i=>i.correo&&i.activa&&i.sedes-i.enviadas>0).length;
-  if(!n){aviso("Ninguna institución con sedes sin enviar tiene correo de contacto.",true);return}
-  if(confirm(`¿Enviar un recordatorio por correo a las instituciones con sedes sin enviar que tienen correo (${n})? Las que ya recibieron uno hoy no se repiten.`))recordar({todas:true},e.currentTarget)};
 
 /* B8: los rótulos del mapa del Inicio se ven a 12 px aunque el dibujo quede pequeño (hasta 1,5 veces su tamaño, para no taparse) */
 function tbEscalaRot(){const svg=$("#tbm");if(!svg||!MAPA)return;const w=svg.getBoundingClientRect().width;if(!w)return;
@@ -5405,10 +5409,21 @@ function pintarProgInst(){const l=(INST&&INST.prog||[]).filter(p=>p.estado==="PE
 function pintarListaProg(){const l=(INST&&INST.prog||[]).slice().sort((a,b)=>a.fecha_hora<b.fecha_hora?-1:1);
   $("#pro-lista").innerHTML=l.length?l.map(p=>`<li><span>${esc(textoProg(p))}</span>${p.estado==="PENDIENTE"?`<button class="btn sec mini" type="button" data-cancelar="${esc(p.id)}">Cancelar</button>`:""}</li>`).join(""):'<li class="tenue">No hay recordatorios programados.</li>'}
 let proVuelta=null;
-$("#inst-programar").onclick=e=>{proVuelta=e.currentTarget;const fh=$("#pro-fh"),ahora=new Date(Date.now()-5*3600000+3600000).toISOString().slice(0,13)+":00";
-  fh.min=ahora;fh.max=D&&D.c&&D.c.plazo_vigente?String(D.c.plazo_vigente).slice(0,16):"";if(!fh.value||fh.value<ahora)fh.value="";pintarListaProg();$("#dlg-programar").showModal();fh.focus()};
-$("#f-programar").addEventListener("submit",async e=>{e.preventDefault();const v=$("#pro-fh").value;if(!v){aviso("Escoja fecha y hora.",true);$("#pro-fh").focus();return}
-  const b=$("#pro-ok");ocupado(b,true,"Programando…");const r=await API.llamar("programarRecordatorio",{fecha_hora:v});ocupado(b,false);
+const faltanConCorreo=()=>INST?INST.lista.filter(i=>i.correo&&i.activa&&i.sedes-i.enviadas>0):[];
+const modoProg=()=>($('#f-programar input[name="pro-modo"]:checked')||{}).value||"ahora";
+function pintarModoProg(){const pr=modoProg()==="programar",n=faltanConCorreo().length;$("#c-pro-fh").hidden=!pr;
+  $("#pro-ayuda").textContent=pr?"A esa hora, o en la hora siguiente, sale a las que en ese momento tengan sedes sin enviar. A las que ya recibieron uno ese día no se les repite.":"Sale en este momento. A las que ya recibieron uno hoy no se les repite.";
+  $("#pro-ok").textContent=pr?"Programar":`Enviar ahora${n?` (${fmt(n)})`:""}`}
+$("#inst-recordar").onclick=e=>{proVuelta=e.currentTarget;const fh=$("#pro-fh"),ahora=new Date(Date.now()-5*3600000+3600000).toISOString().slice(0,13)+":00",n=faltanConCorreo().length;
+  fh.min=ahora;fh.max=D&&D.c&&D.c.plazo_vigente?String(D.c.plazo_vigente).slice(0,16):"";if(!fh.value||fh.value<ahora)fh.value="";
+  $("#pro-cuantas").innerHTML=n?`Hoy hay <b>${fmt(n)} ${n===1?"institución":"instituciones"}</b> con sedes sin enviar y correo de contacto. Quedan ${fmt(INST.cupo)} recordatorios hoy.`:"Ahora ninguna institución con sedes sin enviar tiene correo de contacto. Puede programarlo para más adelante.";
+  $('#f-programar input[value="ahora"]').checked=true;pintarModoProg();pintarListaProg();$("#dlg-programar").showModal();$("#pro-ok").focus()};
+$("#f-programar").addEventListener("change",e=>{if(e.target.name==="pro-modo"){pintarModoProg();if(modoProg()==="programar")$("#pro-fh").focus()}});
+$("#f-programar").addEventListener("submit",async e=>{e.preventDefault();const b=$("#pro-ok");
+  if(modoProg()==="ahora"){if(!faltanConCorreo().length){aviso("Ninguna institución con sedes sin enviar tiene correo de contacto.",true);return}
+    $("#dlg-programar").close();await recordar({todas:true},$("#inst-recordar"));return}
+  const v=$("#pro-fh").value;if(!v){aviso("Escoja fecha y hora.",true);$("#pro-fh").focus();return}
+  ocupado(b,true,"Programando…");const r=await API.llamar("programarRecordatorio",{fecha_hora:v});ocupado(b,false);
   if(!r.ok){aviso(r.error,true);return}INST.prog=r.programados;pintarListaProg();pintarProgInst();$("#pro-fh").value="";aviso(`Recordatorio programado para el ${fechaHora(v)}.`)});
 $("#pro-lista").addEventListener("click",async e=>{const b=e.target.closest("[data-cancelar]");if(!b||!confirm("¿Cancelar este recordatorio programado?"))return;
   ocupado(b,true,"…");const r=await API.llamar("programarRecordatorio",{cancelar:b.dataset.cancelar});ocupado(b,false);if(!r.ok){aviso(r.error,true);return}
@@ -6215,7 +6230,7 @@ function copiAyuda(){
     ["¿Cómo leo el mapa?","Cada columna son los equipos de un municipio. Toque un municipio para acercarse y ver sus sedes. <a href=\"#mapa\">Abrir el mapa</a>."],
     ["¿Cómo saco el informe?","En «Informe del corte» se imprime o se guarda en PDF, con el criterio del universo. <a href=\"#informe\">Abrir el informe</a>."],
     ["¿Cómo saco el formato del MEN?","En «Cortes», con el botón «MEN» de cada corte. También está en el informe y arriba en el Inicio."],
-    ["¿Cómo les recuerdo a las instituciones?","En «Para llamar hoy» o en «Instituciones», con «Recordar». Antes hay que tener su correo: se escribe en la fila o se pegan todos con «Cargar correos». También se pueden programar con fecha y hora. Yo cuido el cupo de correos del día."]];
+    ["¿Cómo les recuerdo a las instituciones?","En «Para llamar hoy» o en «Instituciones», con «Recordar». Antes hay que tener su correo: se escribe en la fila o se pegan todos con «Cargar correos». En «Recordar a las que faltan» se envía ahora o se programa con fecha y hora. Yo cuido el cupo de correos del día."]];
 }
 document.addEventListener("click",e=>{const a=e.target.closest(".burbuja a[data-filtro]");if(a){filtro=a.dataset.filtro;filtroTexto="";filtroMuni=""}});
 
@@ -6611,7 +6626,7 @@ const RECORRIDOS={
     ["#pag-sedes","La lista va de 50 en 50."]],
   instituciones:[["#filtros-inst","Las instituciones con sedes sin enviar, las completas o sin correo de contacto."],
     ["#tb-inst","Toque una institución para ver su avance, sus equipos y sus sedes."],
-    ["#inst-recordar","Un recordatorio por correo a las que faltan y tienen correo."]]};
+    ["#inst-recordar","Un recordatorio por correo a las que faltan y tienen correo: ahora mismo o programado para una fecha y hora."]]};
 const RC={pasos:[],i:0,vuelta:null};
 /* El Copi de la guía por pantalla: uno solo (3D si se puede), que señala el elemento del paso */
 function rcCopi(el,antena){const h=$("#rc-copi");let g=$(".copi-guia",h);if(!g){h.innerHTML=copiGuia("",{tam:46});g=$(".copi-guia",h);activarCopi(g)}
