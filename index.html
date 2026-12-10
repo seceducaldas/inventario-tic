@@ -2727,6 +2727,8 @@ body.sin-copi #copi-rector{display:none}
 #cor-texto{font-family:ui-monospace,Consolas,monospace;font-size:14px}
 .pro-modo{border:0;margin:0;padding:0;display:grid;gap:4px}.pro-modo .chk{min-height:44px;display:flex;align-items:center;gap:8px}
 .pro-t{margin:6px 0 0;font-size:14px;font-weight:700}
+.pro-fh{display:grid;grid-template-columns:1fr 1fr;gap:10px}.pro-fh .campo{margin:0}.pro-fh select,.pro-fh input{width:100%;min-height:44px}
+@media (max-width:360px){.pro-fh{grid-template-columns:1fr}}
 
 /* ═════ B18: tablero público. Reutiliza el tablero (.tb); sin riel, sin menú y sin buscador ═════ */
 body.modo-visita .riel,body.modo-visita .menu,body.modo-visita .nav-inf,body.modo-visita .fondo-cajon,body.modo-visita .cab [data-cajon],
@@ -3636,7 +3638,10 @@ body.modo-visita .cab .quien{margin-left:auto}
         <label class="chk"><input type="radio" name="pro-modo" value="ahora" checked> Enviar ahora</label>
         <label class="chk"><input type="radio" name="pro-modo" value="programar"> Programarlo para una fecha y hora</label>
       </fieldset>
-      <div class="campo" id="c-pro-fh" hidden><label for="pro-fh">Fecha y hora (Colombia)</label><input id="pro-fh" type="datetime-local" step="3600"></div>
+      <div class="pro-fh" id="c-pro-fh" hidden>
+        <div class="campo"><label for="pro-dia">Día</label><input id="pro-dia" type="date"></div>
+        <div class="campo"><label for="pro-hora">Hora (Colombia)</label><select id="pro-hora"></select></div>
+      </div>
       <p class="dlg-nota tenue" id="pro-ayuda">Sale en este momento. A las que ya recibieron uno hoy no se les repite.</p>
       <h3 class="pro-t">Programados</h3>
       <ul class="lista-prog" id="pro-lista"></ul>
@@ -5412,19 +5417,29 @@ let proVuelta=null;
 const faltanConCorreo=()=>INST?INST.lista.filter(i=>i.correo&&i.activa&&i.sedes-i.enviadas>0):[];
 const modoProg=()=>($('#f-programar input[name="pro-modo"]:checked')||{}).value||"ahora";
 function pintarModoProg(){const pr=modoProg()==="programar",n=faltanConCorreo().length;$("#c-pro-fh").hidden=!pr;
-  $("#pro-ayuda").textContent=pr?"A esa hora, o en la hora siguiente, sale a las que en ese momento tengan sedes sin enviar. A las que ya recibieron uno ese día no se les repite.":"Sale en este momento. A las que ya recibieron uno hoy no se les repite.";
+  $("#pro-ayuda").textContent=pr?"Sale dentro de esa hora (por ejemplo, si escoge 7:00 a. m., entre las 7:00 y las 8:00) a las que en ese momento tengan sedes sin enviar. A las que ya recibieron uno ese día no se les repite.":"Sale en este momento. A las que ya recibieron uno hoy no se les repite.";
   $("#pro-ok").textContent=pr?"Programar":`Enviar ahora${n?` (${fmt(n)})`:""}`}
-$("#inst-recordar").onclick=e=>{proVuelta=e.currentTarget;const fh=$("#pro-fh"),ahora=new Date(Date.now()-5*3600000+3600000).toISOString().slice(0,13)+":00",n=faltanConCorreo().length;
-  fh.min=ahora;fh.max=D&&D.c&&D.c.plazo_vigente?String(D.c.plazo_vigente).slice(0,16):"";if(!fh.value||fh.value<ahora)fh.value="";
+/* B23: día + hora en punto (el disparador corre cada hora: los minutos no se podrían cumplir) */
+const HORAS_PROG=Array.from({length:15},(_,i)=>i+6);   // 6:00 a. m. a 8:00 p. m.
+const horaTxt=h=>`${h%12||12}:00 ${h<12?"a. m.":"p. m."}`;
+function pintarHorasProg(){const dia=$("#pro-dia").value,s=$("#pro-hora"),prev=s.value,ya=new Date(Date.now()-5*3600000).toISOString(),hoy=ya.slice(0,10),hAhora=Number(ya.slice(11,13)),
+    plazo=D&&D.c&&D.c.plazo_vigente?String(D.c.plazo_vigente).slice(0,16):"";
+  const ok=HORAS_PROG.filter(h=>!(dia===hoy&&h<=hAhora)&&!(plazo&&`${dia}T${String(h).padStart(2,"0")}:00`>=plazo));
+  s.innerHTML=ok.length?ok.map(h=>`<option value="${String(h).padStart(2,"0")}:00">${horaTxt(h)}</option>`).join(""):'<option value="">No quedan horas ese día</option>';
+  s.value=ok.some(h=>`${String(h).padStart(2,"0")}:00`===prev)?prev:(ok.includes(7)?"07:00":s.options[0].value)}
+$("#pro-dia").addEventListener("change",pintarHorasProg);
+$("#inst-recordar").onclick=e=>{proVuelta=e.currentTarget;const dia=$("#pro-dia"),ya=new Date(Date.now()-5*3600000).toISOString(),n=faltanConCorreo().length,
+    plazo=D&&D.c&&D.c.plazo_vigente?String(D.c.plazo_vigente).slice(0,10):"";
+  dia.min=ya.slice(0,10);dia.max=plazo;if(!dia.value||dia.value<dia.min){const m=new Date(Date.now()-5*3600000+86400000).toISOString().slice(0,10);dia.value=plazo&&m>plazo?dia.min:m}pintarHorasProg();
   $("#pro-cuantas").innerHTML=n?`Hoy hay <b>${fmt(n)} ${n===1?"institución":"instituciones"}</b> con sedes sin enviar y correo de contacto. Quedan ${fmt(INST.cupo)} recordatorios hoy.`:"Ahora ninguna institución con sedes sin enviar tiene correo de contacto. Puede programarlo para más adelante.";
   $('#f-programar input[value="ahora"]').checked=true;pintarModoProg();pintarListaProg();$("#dlg-programar").showModal();$("#pro-ok").focus()};
-$("#f-programar").addEventListener("change",e=>{if(e.target.name==="pro-modo"){pintarModoProg();if(modoProg()==="programar")$("#pro-fh").focus()}});
+$("#f-programar").addEventListener("change",e=>{if(e.target.name==="pro-modo"){pintarModoProg();if(modoProg()==="programar")$("#pro-dia").focus()}});
 $("#f-programar").addEventListener("submit",async e=>{e.preventDefault();const b=$("#pro-ok");
   if(modoProg()==="ahora"){if(!faltanConCorreo().length){aviso("Ninguna institución con sedes sin enviar tiene correo de contacto.",true);return}
     $("#dlg-programar").close();await recordar({todas:true},$("#inst-recordar"));return}
-  const v=$("#pro-fh").value;if(!v){aviso("Escoja fecha y hora.",true);$("#pro-fh").focus();return}
+  const d0=$("#pro-dia").value,h0=$("#pro-hora").value,v=d0&&h0?`${d0}T${h0}`:"";if(!v){aviso(d0?"Ese día ya no quedan horas: escoja otro.":"Escoja el día.",true);$(d0?"#pro-dia":"#pro-dia").focus();return}
   ocupado(b,true,"Programando…");const r=await API.llamar("programarRecordatorio",{fecha_hora:v});ocupado(b,false);
-  if(!r.ok){aviso(r.error,true);return}INST.prog=r.programados;pintarListaProg();pintarProgInst();$("#pro-fh").value="";aviso(`Recordatorio programado para el ${fechaHora(v)}.`)});
+  if(!r.ok){aviso(r.error,true);return}INST.prog=r.programados;pintarListaProg();pintarProgInst();aviso(`Recordatorio programado para el ${fechaHora(v)}.`)});
 $("#pro-lista").addEventListener("click",async e=>{const b=e.target.closest("[data-cancelar]");if(!b||!confirm("¿Cancelar este recordatorio programado?"))return;
   ocupado(b,true,"…");const r=await API.llamar("programarRecordatorio",{cancelar:b.dataset.cancelar});ocupado(b,false);if(!r.ok){aviso(r.error,true);return}
   INST.prog=r.programados;pintarListaProg();pintarProgInst();aviso("Recordatorio cancelado.")});
