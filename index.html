@@ -945,6 +945,85 @@ ul.mat-avance small{grid-column:1/-1;color:var(--tenue);font-size:13px}
 @media (max-width:360px){.rec-pie .btn{padding:0 12px}.copi-fiesta .cf-copi{width:50px}}
 @media print{.copi-fiesta,.copi-confeti,.recorrido{display:none!important}}
 
+/* === D5 === Claves de API (2026-12-06) */
+.clave-nueva{margin:0 24px 16px;padding:16px 18px;border:2px solid var(--ok-t);border-radius:14px;background:var(--ok-f)}
+.clave-nueva h2{display:flex;align-items:center;gap:8px;margin:0 0 6px;font-size:17px;color:var(--ok-t)}
+.clave-nueva p{margin:6px 0;font-size:14px}
+.clave-valor{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:10px 0}
+.clave-valor code{flex:1 1 280px;min-width:0;padding:10px 12px;background:#fff;border:1px solid var(--ok-t);border-radius:8px;font-size:14px;word-break:break-all;user-select:all}
+.hoja td code,.clave-nueva .tenue code{font-size:13px}
+.hoja td.acc{text-align:right;white-space:nowrap}
+fieldset.campo{border:0;padding:0;margin:0}
+fieldset.campo legend{font-size:14px;font-weight:600;padding:0;margin-bottom:6px}
+.opcion{display:flex;gap:10px;align-items:center;min-height:44px;font-size:15px}
+.opcion input{width:20px;height:20px}
+@media (max-width:860px){.clave-nueva{margin:0 12px 14px}.hoja td.acc{text-align:left}
+  .barra-claves .btn,.hoja td.acc .btn,#crear-clave .btn,[id^="baja-sige_"] .btn,.clave-valor .btn{min-height:44px;height:44px}}
+
+/* === C3 validación === (2026-12-06) validación al escribir: static/js/validacion.js */
+.campo.con-error select,.campo.con-error textarea{border-color:var(--no-t)}
+.errores-campo:empty{display:none}
+.c3-pendientes{grid-column:1/-1;margin:0;font-size:13px;color:var(--no-t);line-height:1.5;display:flex;flex-wrap:wrap;align-items:center;gap:2px 12px}
+.c3-pendientes[hidden]{display:none}
+.c3-pendientes .c3-aviso{flex-basis:100%}
+.c3-pendientes button.enlace{font-size:13px;color:var(--no-t);min-height:0}
+@media (max-width:860px){.c3-pendientes button.enlace{min-height:44px;padding:0 2px}}
+
+/* === D3 === predios y solicitudes de ajuste (2026-12-06) */
+.filtro-tipo{display:flex;align-items:center;gap:6px;margin:0}
+.filtro-tipo select{height:40px;border:1px solid #9AA59F;border-radius:8px;padding:0 10px;font:inherit;font-size:14px;color:var(--tinta);background:#fff;max-width:260px}
+.filtro-tipo select:focus-visible{outline:3px solid var(--foco);outline-offset:2px}
+.tarjeta h2 .c{font-size:12px;font-weight:700;color:var(--tenue);background:var(--fondo,#F2F5F3);border-radius:999px;padding:1px 8px}
+@media (max-width:860px){
+  .filtro-tipo{flex:1 1 100%}
+  .filtro-tipo select{height:44px;max-width:none;width:100%}
+  .barra.d3 .btn,.barra.d3 .btn-r,.barra-sec.d3 .btn,.flotante.d3 .btn,.flotante.d3 .btn-r{min-height:44px;height:44px}
+  .barra.d3 .btn-r,.flotante.d3 .btn-r{width:44px}
+  .barra.d3 .fchip{min-height:44px;display:inline-flex;align-items:center}
+  .flotante.d3 .barra-f .btn-r{width:44px;height:44px}
+  .flotante.d3 textarea{min-height:110px}
+}
+
+/* === D1 recolección === (universos, campañas y la página de quien responde; 2026-12-06) */
+.chip.neutro{background:var(--sup2);color:var(--tenue);border:1px solid var(--linea)}
+.rc-filtros label{display:block;font-size:13px;font-weight:600;margin:6px 0 4px}
+.rc-tres{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-top:8px}
+.rc-tres select{width:100%}
+.rc-check{align-items:flex-start!important;font-size:14px!important;margin-top:6px!important}
+.rc-check input{margin-top:4px}
+.rc-lista{margin:0;padding-left:18px;font-size:14px;line-height:1.7}
+.rc-lista li{overflow-wrap:anywhere}
+.aviso-rc{display:flex;gap:10px;align-items:flex-start;background:var(--ambar-f);color:var(--ambar-t);border-radius:10px;padding:10px 14px;margin:0 0 14px;font-size:14px}
+.aviso-rc .ic{flex:none;width:20px;height:20px}
+.rc-cifras{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px;margin:0 0 16px}
+.rc-cifras>div{background:var(--sup);border:1px solid var(--linea);border-radius:var(--r);padding:12px 14px}
+.rc-cifras b{display:block;font-size:26px;font-variant-numeric:tabular-nums;line-height:1.2}
+.rc-cifras span{font-size:13px;color:var(--tenue)}
+.rc-barra{height:10px;border-radius:5px;background:var(--linea);overflow:hidden;margin-top:6px}
+.rc-barra i{display:block;height:100%;background:var(--accion)}
+.rc-enlace{display:flex;gap:6px;align-items:center;min-width:0}
+.rc-enlace input{flex:1;min-width:0;height:36px;font-family:var(--mono);font-size:13px;border:1px solid var(--linea2);border-radius:8px;padding:0 8px;background:var(--sup2)}
+.rc-enlace .btn-r{flex:none}
+.rc-instr{white-space:pre-line;margin:0;font-size:15px;line-height:1.6}
+.rc-soportes{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.rc-soportes li{display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-size:14px;overflow-wrap:anywhere}
+.rc-huella{font-family:var(--mono);font-size:13px;overflow-wrap:anywhere;background:var(--sup2);border-radius:8px;padding:8px 10px;display:block}
+.rc-externo{max-width:880px;margin:0 auto;padding:16px}
+.rc-externo .cab-ext{display:flex;gap:12px;align-items:center;flex-wrap:wrap;border-bottom:1px solid var(--linea);padding:0 0 12px;margin:0 0 16px}
+.rc-externo .cab-ext img{height:44px;width:auto}
+.rc-externo .cab-ext b{display:block;font-size:15px}
+.rc-externo .cab-ext small{display:block;font-size:13px;color:var(--tenue)}
+@media (max-width:860px){
+  .barra.rc .btn,.barra.rc .btn-r,.barra.rc .fchip,.flotante.rc .btn,.flotante.rc .btn-r,.formulario.rc-form .acciones-f .btn{min-height:44px;height:44px}
+  .formulario.rc-form input:not([type=checkbox]):not([type=radio]),.formulario.rc-form select{min-height:44px}
+  .barra.rc .btn-r,.flotante.rc .barra-f .btn-r{min-width:44px}
+  .barra.rc .fchip{display:inline-flex;align-items:center}
+}
+@media (max-width:767px){
+  .rc-enlace input,.rc-enlace .btn-r,.rc-tres select,.rc-externo .btn,.rc-externo input:not([type=checkbox]):not([type=radio]),.rc-externo select{min-height:44px}
+  .rc-externo{padding:12px}
+}
+
 /* ═════ Propio del Inventario TIC (después de sige.css, sin cambiarla). Sale de la muestra v13 (docs/fuente/muestra_sige.plantilla.html) ═════ */
 body{--accion:#3949AB;--accion-osc:#283593;--suave:#E0E4F5;--suave2:#EEF0FA;--mod-suave:#D6DBF3}
 .ic [fill="#CFE6D8"],svg [fill="#CFE6D8"]{fill:var(--mod-suave)}
@@ -2643,6 +2722,9 @@ body.sin-copi #copi-rector{display:none}
   body:not(.menu-plegado) .titulo.compacta .vh{grid-template-columns:minmax(0,1fr);grid-template-areas:"l" "n" "b" "ley";row-gap:2px}
   body:not(.menu-plegado) .titulo.compacta .vh-b{margin-top:6px}
 }
+/* B23: lista de recordatorios programados en su ventana */
+.lista-prog{list-style:none;margin:0;padding:0;display:grid;gap:6px;font-size:14px}.lista-prog li{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:6px 0;border-bottom:1px solid #e3e8ef}.lista-prog .btn.mini{min-height:36px}
+#cor-texto{font-family:ui-monospace,Consolas,monospace;font-size:14px}
 
 /* ═════ B18: tablero público. Reutiliza el tablero (.tb); sin riel, sin menú y sin buscador ═════ */
 body.modo-visita .riel,body.modo-visita .menu,body.modo-visita .nav-inf,body.modo-visita .fondo-cajon,body.modo-visita .cab [data-cajon],
@@ -2716,6 +2798,58 @@ body.modo-visita .cab .quien{margin-left:auto}
 @media (max-width:860px){body.modo-visita .panel{margin:var(--alto-cab) 0 0}}
 /* tres pestañas en el ingreso: en el celular el icono va encima del texto para que quepan a 320 px */
 @media (max-width:480px){.ing-seg{display:grid!important;grid-template-columns:1.15fr 1.1fr .8fr}.ing-seg button{flex-direction:column;gap:4px;padding:8px 4px!important;min-width:0;font-size:12.5px!important;line-height:1.2;justify-content:flex-start}}
+
+/* ═════ B22 (2026-12-04): en vivo, mapa con acercamiento, instituciones y ficha de la sede ═════ */
+.pb-vivo{display:inline-flex;align-items:center;gap:6px;padding:2px 10px;border-radius:999px;background:#0f5132;color:#fff;font-weight:700;font-size:13px}
+.pb-vivo::before{content:"";width:8px;height:8px;border-radius:50%;background:#7fe3b5}
+.pb-mapa{position:relative;min-width:0}
+#pbm{touch-action:pan-y}#pbm.zoom{touch-action:none;cursor:grab}
+#pb-cols,#pb-rot{transition:opacity .3s}#pbm.en #pb-cols{opacity:0;pointer-events:none}
+#pbm.en .sala-m:not(.sel){fill-opacity:.25}
+#pbm.en .sala-rel{opacity:.5;mix-blend-mode:normal;filter:brightness(.5) contrast(1.5) sepia(1) hue-rotate(180deg) saturate(1.8)}
+.pb-zoom{position:absolute;left:0;top:8px;display:flex;gap:6px}
+.pb-zoom button{min-width:44px;height:44px;padding:0 12px;border-radius:10px;border:1px solid rgba(160,200,250,.5);background:#0f2747;color:#fff;font:600 15px var(--sans);cursor:pointer}
+.pb-zoom button:not(#pb-todo){font-size:22px}.pb-zoom button:hover{background:#1b3f6e}.pb-zoom [hidden]{display:none}
+.pb-lado{position:absolute;right:0;top:8px;bottom:8px;width:300px;box-sizing:border-box;overflow:auto;overscroll-behavior:contain;padding:14px;border-radius:14px;background:rgba(7,21,42,.94);border:1px solid rgba(160,200,250,.35)}
+.pb-lado[hidden]{display:none}
+.pb-lado h3{margin:0;font-family:var(--serif);font-weight:600;font-size:21px;color:#fff}.pb-lado p{margin:4px 0 0;font-size:13px;line-height:1.45;color:#c3d2e6}
+.pb-lado h4{margin:16px 0 2px;font-size:14px;line-height:1.35;color:#f2c94c}
+.pb-lado ul,.pbs-l{list-style:none;margin:0;padding:0}
+.pbs{width:100%;min-height:52px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;align-items:baseline;text-align:left;padding:8px;border:0;border-bottom:1px solid rgba(160,200,250,.16);background:none;color:#e8eef7;font:inherit;font-size:14px;line-height:1.35;cursor:pointer}
+.pbs:hover{background:rgba(255,255,255,.07)}.pbs .v{font-weight:700;color:#fff;white-space:nowrap}.pbs small{font-size:13px;color:#b9c8dc}
+.pbs-e{font-size:13px;color:#c3d2e6;white-space:nowrap}.pbs-e::before{content:"";display:inline-block;width:8px;height:8px;margin-right:6px;border-radius:50%;box-shadow:inset 0 0 0 1.5px #c3d2e6}
+.pbs-e.si{color:#8ff0c2}.pbs-e.si::before{background:#55c08a;box-shadow:none}
+.pbi-mandos{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:18px}
+.pbi-mandos label{display:grid;gap:4px;font-size:14px;font-weight:600;color:#fff;flex:0 1 240px;min-width:0}.pbi-mandos .pbi-busca{flex:1 1 280px}
+.pbi-mandos select,.pbi-mandos input{min-height:44px;width:100%;box-sizing:border-box;border-radius:10px;border:1px solid rgba(160,200,250,.5);background:#0b1d36;color:#fff;font:inherit;font-weight:400;font-size:16px;padding:0 12px}
+.pbi-mandos input::placeholder{color:#a9bad1}
+.pbi{border-bottom:1px solid rgba(160,200,250,.22)}
+.pbi summary{display:grid;grid-template-columns:20px minmax(0,1fr) auto;gap:0 10px;align-items:center;min-height:60px;padding:8px 6px;cursor:pointer;list-style:none;border-radius:8px}
+.pbi summary::-webkit-details-marker{display:none}.pbi summary:hover{background:rgba(255,255,255,.05)}
+.pbi summary::before{content:"›";grid-row:1/3;font-size:24px;line-height:1;color:#f2c94c;transition:transform .18s;text-align:center}.pbi[open] summary::before{transform:rotate(90deg)}
+.pbi summary .nm{font-size:16px;font-weight:600;color:#fff;line-height:1.3}.pbi summary small{font-size:13px;color:#b9c8dc;grid-column:2}
+.pbi summary .v{grid-column:3;grid-row:1/3;text-align:right;font-family:var(--serif);font-size:24px;font-weight:600;color:#fff;line-height:1.1}.pbi summary .v small{display:block;font-family:var(--sans);font-weight:400}
+.pbi-r{margin:4px 6px 10px 36px;font-size:14px;line-height:1.6;color:#c3d2e6}.pbi-r b{color:#fff}
+.pbs-l{margin:0 0 16px 28px;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:0 20px}
+#pbi-mas{margin-top:14px;min-height:44px}
+.pb-ficha{flex-wrap:wrap;gap:10px 24px}.pb-ficha .tb-chip-b{min-height:44px;margin-left:auto}
+.pb-dlg{width:min(620px,calc(100vw - 24px));max-height:calc(100dvh - 24px);box-sizing:border-box;padding:24px;border:1px solid rgba(160,200,250,.4);border-radius:18px;background:#0f2747;color:#e8eef7;box-shadow:0 30px 80px rgba(0,0,0,.55);overflow:auto}
+.pb-dlg::backdrop{background:rgba(5,12,24,.7)}
+.pb-dlg header{display:flex;gap:12px;align-items:flex-start;justify-content:space-between}
+.pb-dlg h2{margin:0;font-family:var(--serif);font-weight:600;font-size:24px;line-height:1.2;color:#fff}.pb-dlg header p{margin:6px 0 0;font-size:14px;color:#c3d2e6}
+.pbd-x{flex:none;width:44px;height:44px;margin:-8px -8px 0 0;display:grid;place-items:center;border:0;border-radius:50%;background:rgba(255,255,255,.08);color:#fff;cursor:pointer}.pbd-x .ic{width:22px;height:22px}
+.pbd-e{margin:14px 0 0;font-size:14px;line-height:1.5;color:#c3d2e6}.pbd-e .pbs-e{font-weight:700;font-size:14px;margin-right:6px}
+.pbd-c{display:grid;grid-template-columns:minmax(0,1fr) 190px;gap:20px;margin:16px 0}
+.pbd-n{margin:0 0 12px;display:flex;align-items:baseline;gap:10px}.pbd-n b{font-family:var(--serif);font-size:56px;line-height:1;font-weight:600;color:#fff}.pbd-n span{font-size:16px}
+.pb-dlg .pb-barras{gap:10px}.pb-dlg .pb-pista{height:8px}
+.pb-dlg figure{margin:0;padding:12px;border-radius:12px;background:#0b1d36;text-align:center;display:grid;gap:8px;align-content:center}
+.pb-dlg figure svg{width:100%;max-height:130px}.pb-dlg figure path{fill:#1f5590;stroke:#9fd0ff;stroke-width:1;vector-effect:non-scaling-stroke}.pb-dlg figure circle{fill:#f2c94c;stroke:#0b1d36;stroke-width:2;vector-effect:non-scaling-stroke}
+.pb-dlg figcaption{font-size:13px;line-height:1.4;color:#c3d2e6}
+.pb-dlg dl{margin:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px 20px;padding-top:16px;border-top:1px solid rgba(160,200,250,.22)}
+.pb-dlg dt{font-size:13px;color:#b9c8dc}.pb-dlg dd{margin:2px 0 0;font-size:15px;line-height:1.4;color:#fff}
+@container (max-width:820px){.pb-lado{position:static;width:auto;max-height:340px;margin-top:8px}}
+@media (max-width:560px){.pb-dlg{padding:18px 16px}.pbd-c{grid-template-columns:minmax(0,1fr)}.pb-dlg dl{grid-template-columns:1fr 1fr}.pbs-l{margin-left:0}.pbi-r{margin-left:6px}.pb-zoom{top:4px}}
+@media (prefers-reduced-motion:reduce){.pbi summary::before,#pb-cols{transition:none}}
 
 /* ═════ B19 (2026-12-04): revisión del celular. Va de último en la lista CSS de tools/armar_web.py ═════
    Aquí queda lo que solo aplica a pantallas angostas; sige.css (hoja del SIGE) no se toca. */
@@ -3281,7 +3415,11 @@ body.modo-visita .cab .quien{margin-left:auto}
     <div class="pb-escena" id="pb-escena" hidden>
       <div class="pb-mandos"><div class="tb-tabs" role="group" id="pb-tabs" aria-label="Qué muestra el mapa"></div>
         <label class="pb-sel"><span>Su municipio</span><select id="pb-muni"></select></label></div>
-      <svg id="pbm" role="group" aria-label="Mapa de Caldas en relieve, con una columna por municipio"></svg>
+      <div class="pb-mapa" id="pb-mapa">
+        <svg id="pbm" role="group" aria-label="Mapa de Caldas en relieve, con una columna por municipio"></svg>
+        <div class="pb-zoom"><button type="button" data-z="mas" aria-label="Acercar el mapa" title="Acercar">+</button><button type="button" data-z="menos" aria-label="Alejar el mapa" title="Alejar">−</button><button type="button" data-z="todo" id="pb-todo" hidden>Todo Caldas</button></div>
+        <aside class="pb-lado" id="pb-lado" aria-label="Sedes del municipio" hidden></aside>
+      </div>
       <div class="pb-ficha" id="pbm-rot" aria-live="polite"></div>
       <p class="pb-n" id="pbm-ley"></p>
     </div>
@@ -3292,10 +3430,16 @@ body.modo-visita .cab .quien{margin-left:auto}
       <section class="pb-c"><h2>De dónde vienen</h2><ul class="pb-barras" id="pb-origen"></ul></section>
       <section class="pb-c tb-hist"><h2>Cuántos había en cada corte</h2><div id="pb-hist"></div></section>
     </div>
+    <section class="pb-c" id="pb-ies" aria-labelledby="pbi-t"><h2 id="pbi-t">Instituciones y sedes</h2>
+      <div class="pbi-mandos"><label><span>Municipio</span><select id="pbi-muni"></select></label>
+        <label class="pbi-busca"><span>Institución o sede</span><input id="pbi-q" type="search" autocomplete="off" placeholder="Escriba un nombre"></label></div>
+      <p class="pb-h" id="pbi-n" aria-live="polite"></p>
+      <div id="pbi-lista"></div><button type="button" class="tb-chip-b" id="pbi-mas" hidden></button></section>
     <section class="pb-c" aria-labelledby="pbm-t"><h2>Por municipio</h2><p class="pb-h" id="pbm-t"></p>
       <ol class="pb-rank" id="pbb"></ol><button type="button" class="tb-chip-b" id="pb-mas" hidden></button></section>
     <p class="tb-fuente" id="pb-fuente"></p>
   </div>
+  <dialog class="pb-dlg" id="pb-dlg" aria-labelledby="pbd-t"></dialog>
 </section>
 
 <!-- ═════ SECRETARÍA: SEDES ═════ -->
@@ -3458,7 +3602,10 @@ body.modo-visita .cab .quien{margin-left:auto}
     <label class="oculto" for="q-inst">Buscar institución</label>
     <input id="q-inst" type="search" class="sel-muni" placeholder="Buscar por nombre, municipio o DANE" autocomplete="off">
     <button class="btn suave" type="button" id="inst-recordar" hidden><i data-ic="campana"></i>Recordar a las que faltan</button>
+    <button class="btn sec" type="button" id="inst-programar" hidden><i data-ic="corte"></i>Programar recordatorio</button>
+    <button class="btn sec" type="button" id="inst-cargar" hidden><i data-ic="editar"></i>Cargar correos</button>
   </div>
+  <p class="tenue" id="inst-prog" hidden style="margin:0 0 10px;font-size:14px"></p>
   <div class="tabla-c">
     <table class="hoja"><caption class="oculto">Instituciones del corte</caption>
       <thead><tr><th scope="col">Institución y municipio</th><th scope="col" class="num">Enviadas</th><th scope="col">Estado</th><th scope="col">Recordatorio</th><th scope="col">Correo de contacto</th><th scope="col">Código DANE</th><th scope="col"><span class="oculto">Acción</span></th></tr></thead>
@@ -3466,6 +3613,29 @@ body.modo-visita .cab .quien{margin-left:auto}
     </table>
   </div>
   <nav class="paginas" id="pag-inst" aria-label="Páginas de la lista de instituciones" hidden></nav>
+  <!-- B23: cargar correos pegados desde Excel -->
+  <dialog class="dlg" id="dlg-correos" aria-labelledby="dlg-cor-t">
+    <form id="f-correos" method="dialog" novalidate>
+      <div class="dlg-cab"><h2 id="dlg-cor-t"><i data-ic="editar"></i>Cargar correos</h2>
+        <button class="btn-r dlg-x" type="button" data-cierra-dlg aria-label="Cerrar sin cargar"><span aria-hidden="true">✕</span></button></div>
+      <p class="dlg-nota">Copie de Excel dos columnas, el <b>código DANE de la institución</b> y su <b>correo</b>, y péguelas aquí. Si una institución tiene dos correos, van en la misma celda separados por coma.</p>
+      <div class="campo"><label for="cor-texto">Filas pegadas</label><textarea id="cor-texto" rows="8" spellcheck="false" autocomplete="off" placeholder="código DANE de la institución &#9; correo@sedcaldas.gov.co"></textarea></div>
+      <label class="chk"><input type="checkbox" id="cor-reemplazar"> Cambiar también los correos que ya están escritos</label>
+      <p class="dlg-nota" id="cor-res" aria-live="polite"></p>
+      <div class="dlg-mandos"><button class="btn sec" type="button" data-cierra-dlg>Cancelar</button><button class="btn sec" type="button" id="cor-revisar">Revisar</button><button class="btn prin" type="submit" id="cor-cargar" disabled>Cargar</button></div>
+    </form>
+  </dialog>
+  <!-- B23: recordatorios programados -->
+  <dialog class="dlg" id="dlg-programar" aria-labelledby="dlg-pro-t">
+    <form id="f-programar" method="dialog" novalidate>
+      <div class="dlg-cab"><h2 id="dlg-pro-t"><i data-ic="campana"></i>Programar recordatorio</h2>
+        <button class="btn-r dlg-x" type="button" data-cierra-dlg aria-label="Cerrar"><span aria-hidden="true">✕</span></button></div>
+      <p class="dlg-nota">A la hora escogida, o en la hora siguiente, sale el recordatorio a las instituciones con sedes sin enviar que tienen correo. A las que ya recibieron uno ese día no se les repite.</p>
+      <div class="campo"><label for="pro-fh">Fecha y hora (Colombia)</label><input id="pro-fh" type="datetime-local" step="3600" required></div>
+      <ul class="lista-prog" id="pro-lista"></ul>
+      <div class="dlg-mandos"><button class="btn sec" type="button" data-cierra-dlg>Cerrar</button><button class="btn prin" type="submit" id="pro-ok">Programar</button></div>
+    </form>
+  </dialog>
 </section>
 
 <!-- B15: bitácora (solo ADMIN); la llena bitacora.js -->
@@ -3617,7 +3787,7 @@ const esRector=()=>S.rol==="RECTOR", esAdmin=()=>S.rol==="ADMIN", esVisita=()=>S
    y solo se lee si coincide con quien tiene la sesión: un rector nunca ve datos de otra institución. Si no cabe (~5 MB),
    no se guarda y todo sigue como antes. Al abrir se pinta la copia y se revisa por detrás con la versión de los datos. ══ */
 const CACHE_P="inventario-tic-cache-";
-const LEE=new Set(["sesion","ingresar","solicitarCodigo","validarCodigo","corteActual","listarReportes","resumenCorte","listarCortes","listarUsuarios","listarInstituciones","listarDelegados","historialSede","exportarCorte","descargarSoporte","listarBitacora","tableroPublico"]);
+const LEE=new Set(["sesion","ingresar","solicitarCodigo","validarCodigo","corteActual","listarReportes","resumenCorte","listarCortes","listarUsuarios","listarInstituciones","listarDelegados","historialSede","exportarCorte","descargarSoporte","listarBitacora","tableroPublico","sedesPublico"]);
 const cacheId=()=>S.rol?S.rol+"|"+String(esRector()?((S.quien||{}).codigo_dane_ie||""):((S.quien||{}).correo||"")):"";
 function cacheBorrar(){try{Object.keys(sessionStorage).filter(k=>k.startsWith(CACHE_P)).forEach(k=>sessionStorage.removeItem(k))}catch(_){}}
 function cachePoner(clave,id,r,t){if(!id)return;try{sessionStorage.setItem(CACHE_P+clave,JSON.stringify({id,t:t||Date.now(),version:r&&r.version||null,r}))}catch(_){try{sessionStorage.removeItem(CACHE_P+clave)}catch(_){}}}
@@ -4973,7 +5143,7 @@ function tbCerrarHoja(){const h=$("#tb-hoja");if(h.hidden)return;h.hidden=true;$
 function llamarLista(){const por={};D.P.forEach(p=>{const ie=p.s.codigo_dane_ie,x=por[ie]=por[ie]||{ie,nombre:p.s.institucion,municipio:p.s.municipio,sedes:0,sin:0,bor:0};x.sedes++;if(p.e==="sin")x.sin++;if(p.e==="bor")x.bor++});
   return Object.values(por).filter(x=>x.sin>0).sort((a,b)=>b.sin-a.sin||b.sedes-a.sedes)}
 let INST=null;   // correos y últimos recordatorios (listarInstituciones), solo cuando se necesitan
-async function cargarInstituciones(ya){const r=ya||await API.llamar("listarInstituciones",{});if(!r.ok){aviso(r.error,true);return null}INST={cupo:r.cupo,por:Object.fromEntries(r.instituciones.map(i=>[i.codigo_dane_ie,i])),lista:r.instituciones};return INST}
+async function cargarInstituciones(ya){const r=ya||await API.llamar("listarInstituciones",{});if(!r.ok){aviso(r.error,true);return null}INST={cupo:r.cupo,prog:r.programados||[],por:Object.fromEntries(r.instituciones.map(i=>[i.codigo_dane_ie,i])),lista:r.instituciones};return INST}
 const puedeRecordar=()=>esAdmin()&&D&&D.c&&D.c.estado==="ABIERTO"&&!D.c.plazo_vencido;
 async function pintarLlamar(){
   const l=llamarLista();$("#tb-hoja-e").textContent="Para llamar hoy";$("#tb-hoja-t").textContent=l.length?`${fmt(l.length)} ${l.length===1?"institución":"instituciones"} con sedes sin empezar`:"Ninguna institución con sedes sin empezar";
@@ -5134,7 +5304,7 @@ function pintarTablaInst(){
   const q=norm(textoInst),d=textoInst.replace(/\D/g,""),fG=G.find(g=>g[0]===filtroInst)[2];
   const v=l.filter(fG).filter(i=>!q||norm(i.nombre).includes(q)||norm(i.municipio).includes(q)||(d.length>=3&&i.codigo_dane_ie.includes(d)))
     .sort((a,b)=>pend(b)-pend(a)||norm(a.municipio).localeCompare(norm(b.municipio))||norm(a.nombre).localeCompare(norm(b.nombre)));
-  $("#inst-recordar").hidden=!rec;
+  $("#inst-recordar").hidden=!rec;$("#inst-cargar").hidden=!adm;$("#inst-programar").hidden=!rec;pintarProgInst();
   const comp=l.filter(i=>i.sedes>0&&!pend(i)).length,curso=l.filter(i=>i.enviadas>0&&pend(i)>0).length;
   franja("v-instituciones",{l:"Instituciones completas",n:`${fmt(comp)} de ${fmt(l.length)}`,s:"con todas sus sedes enviadas",
     segs:[[comp,"Completas",CF.env],[curso,"En curso",CF.bor],[l.length-comp-curso,"Sin empezar",CF.sin]]});
@@ -5145,7 +5315,7 @@ function pintarTablaInst(){
     <td class="secundario num" data-et="Enviadas">${barraAv(i.enviadas,i.sedes,i.sedes&&i.enviadas>=i.sedes?null:i.enviadas?"#B7791F":"#9AA59F")}</td>
     <td class="estado">${i.activa?'<span class="chip ok">Activa</span>':'<span class="chip gris">Bloqueada</span>'}</td>
     <td class="secundario" data-et="Recordatorio">${i.ultimo_recordatorio?esc(fechaHora(i.ultimo_recordatorio)):'<span class="tenue">—</span>'}</td>
-    <td class="secundario" data-et="Correo">${adm?`<form class="inst-correo" data-ie="${i.codigo_dane_ie}" novalidate><label class="oculto" for="ce-${i.codigo_dane_ie}">Correo de ${esc(i.nombre)}</label><input id="ce-${i.codigo_dane_ie}" type="email" value="${esc(i.correo)}" placeholder="Sin correo" autocomplete="off"><button class="btn sec mini" type="submit">Guardar</button></form>`:(i.correo?esc(i.correo):'<span class="tenue">Sin correo</span>')}</td>
+    <td class="secundario" data-et="Correo">${adm?`<form class="inst-correo" data-ie="${i.codigo_dane_ie}" novalidate><label class="oculto" for="ce-${i.codigo_dane_ie}">Correo de ${esc(i.nombre)}</label><input id="ce-${i.codigo_dane_ie}" type="text" inputmode="email" spellcheck="false" value="${esc(i.correo)}" placeholder="Sin correo" autocomplete="off"><button class="btn sec mini" type="submit">Guardar</button></form>`:(i.correo?esc(i.correo):'<span class="tenue">Sin correo</span>')}</td>
     <td class="secundario" data-et="Código"><span class="n" translate="no">${dane(i.codigo_dane_ie)}</span></td>
     <td class="opc" style="text-align:right;white-space:nowrap">${rec&&i.correo&&pend(i)&&i.activa?`<button class="btn sec mini" type="button" data-rec-ie="${i.codigo_dane_ie}"${hoy?" disabled":""}>${hoy?"Recordada hoy":"Recordar"}</button> `:""}${adm?`<button class="btn sec mini" type="button" data-bloq="${i.codigo_dane_ie}" data-a="${i.activa?"0":"1"}">${i.activa?"Bloquear":"Desbloquear"}</button>`:""}</td></tr>`}).join("")||
     `<tr><td colspan="7"><div class="vacio">${ic("institucion")}<b>No hay instituciones con ese filtro</b></div></td></tr>`;
@@ -5155,7 +5325,7 @@ $("#pag-inst").addEventListener("click",e=>{const b=e.target.closest("[data-pag]
 $("#filtros-inst").addEventListener("click",e=>{const b=e.target.closest("[data-fi]");if(b){filtroInst=b.dataset.fi;pintarTablaInst()}});
 $("#q-inst").addEventListener("input",e=>{textoInst=e.target.value;pintarTablaInst()});
 $("#tb-inst").addEventListener("submit",async e=>{e.preventDefault();const f=e.target.closest("form[data-ie]");if(!f)return;const c=$("input",f).value.trim(),b=$("button",f);
-  if(c&&!/^[^@\s;,]+@[^@\s;,]+\.[^@\s;,]+$/.test(c)){aviso("Escriba un correo válido, o déjelo vacío.",true);$("input",f).focus();return}
+  if(c&&!listaCorreos(c)){aviso("Escriba un correo válido (hasta 3, separados por coma), o déjelo vacío.",true);$("input",f).focus();return}
   ocupado(b,true,"…");const r=await API.llamar("actualizarInstitucion",{codigo_dane_ie:f.dataset.ie,correo:c});ocupado(b,false);
   if(!r.ok){aviso(r.error,true);return}aviso(c?"Correo guardado.":"Correo quitado.");await cargarInstituciones();pintarTablaInst()});
 $("#tb-inst").addEventListener("click",async e=>{
@@ -5201,6 +5371,51 @@ function pesasHTML(tema,max){const {L,ant}=pesasDatos(),todos=L.filter(m=>m.d).s
       <span class="g-pista" aria-hidden="true"><i class="ln ${m.d<0?"baja":"sube"}" style="left:${x(lo)}%;width:${(x(hi)-x(lo)).toFixed(2)}%"></i><i class="pa" style="left:${x(m.a)}%"></i><i class="ph" style="left:${x(m.h)}%"></i></span>
       <span class="v">${fmt(m.h)} <small class="${m.d<0?"baja":"sube"}">${m.d<0?"−":"+"}${fmt(Math.abs(m.d))}</small></span></li>`}).join("")}</ul>
     ${resto?`<p class="g-nota">Y ${fmt(resto)} ${resto===1?"municipio más":"municipios más"} en la pestaña «Municipios».</p>`:""}${igual?`<p class="g-nota">${fmt(igual)} ${igual===1?"municipio sigue igual":"municipios siguen iguales"}.</p>`:""}`}
+
+/* ══ B23 (2026-12-10): cargar correos pegados desde Excel y programar recordatorios (solo ADMIN) ══ */
+const CORREO_RX=/^[^@\s;,]+@[^@\s;,]+\.[^@\s;,]+$/;
+function listaCorreos(s){const l=String(s||"").toLowerCase().split(/[\s,;]+/).filter(Boolean);return l.length&&l.length<=3&&l.every(x=>CORREO_RX.test(x))?l:null}
+/* Filas pegadas: cada línea trae un DANE de 12 dígitos y uno o más correos, en cualquier columna (tabulador, punto y coma o coma). */
+function filasPegadas(txt){return String(txt||"").split(/\r?\n/).map(l=>l.trim()).filter(Boolean).map(l=>{
+  const d=(l.match(/(?:^|\D)(\d{12})(?!\d)/)||[])[1]||"",c=(l.match(/[^@\s;,\t]+@[^@\s;,\t]+\.[^@\s;,\t]+/g)||[]).join(", ");return[d||l.slice(0,20),c]}).filter(x=>x[0]||x[1])}
+function textoCarga(r){const p=r.probar,n=r.agregados+r.cambiados,s=[],u=(k,a,b)=>k===1?a:b;
+  s.push(p?(n?`Se ${u(n,"cargaría 1 correo",`cargarían ${fmt(n)} correos`)}: ${fmt(r.agregados)} ${u(r.agregados,"nuevo","nuevos")} y ${fmt(r.cambiados)} ${u(r.cambiados,"cambiado","cambiados")}.`:"No se cargaría ningún correo.")
+    :`Listo: ${fmt(r.agregados)} ${u(r.agregados,"nuevo","nuevos")} y ${fmt(r.cambiados)} ${u(r.cambiados,"cambiado","cambiados")}.`);
+  if(r.iguales)s.push(`${fmt(r.iguales)} ${u(r.iguales,"ya estaba igual","ya estaban iguales")}.`);
+  if(r.ya_tenian)s.push(`${fmt(r.ya_tenian)} ${u(r.ya_tenian,"ya tenía otro correo y no se toca","ya tenían otro correo y no se tocan")} (marque «Cambiar también» para reemplazar).`);
+  if(r.no_encontradas.length)s.push(`${u(r.no_encontradas.length,"1 código no es","")}${r.no_encontradas.length>1?`${fmt(r.no_encontradas.length)} códigos no son`:""} de ninguna institución de la lista: ${r.no_encontradas.slice(0,5).join(", ")}${r.no_encontradas.length>5?"…":""}.`);
+  if(r.invalidas.length)s.push(`${fmt(r.invalidas.length)} ${u(r.invalidas.length,"fila","filas")} sin un código de 12 dígitos o con un correo inválido.`);
+  if(r.repetidas.length)s.push(`${fmt(r.repetidas.length)} ${u(r.repetidas.length,"institución repetida","instituciones repetidas")}: se tomó la primera fila.`);
+  return s.join(" ")}
+let corVuelta=null;
+async function cargaCorreos(probar){const filas=filasPegadas($("#cor-texto").value),b=probar?$("#cor-revisar"):$("#cor-cargar");
+  if(!filas.length){$("#cor-res").textContent="Pegue al menos una fila con el código DANE y el correo.";return}
+  ocupado(b,true,probar?"Revisando…":"Cargando…");const r=await API.llamar("cargarCorreos",{filas,probar,reemplazar:$("#cor-reemplazar").checked});ocupado(b,false);
+  if(!r.ok){$("#cor-res").textContent=r.error;return}
+  $("#cor-res").textContent=textoCarga(r.resultado);$("#cor-cargar").disabled=!probar||!(r.resultado.agregados+r.resultado.cambiados);
+  if(!probar){aviso(`Correos cargados: ${fmt(r.resultado.agregados+r.resultado.cambiados)}.`);await cargarInstituciones();pintarTablaInst()}}
+$("#inst-cargar").onclick=e=>{corVuelta=e.currentTarget;$("#cor-res").textContent="";$("#cor-cargar").disabled=true;$("#dlg-correos").showModal();$("#cor-texto").focus()};
+["input","change"].forEach(ev=>$("#f-correos").addEventListener(ev,e=>{if(e.target.id==="cor-texto"||e.target.id==="cor-reemplazar"){$("#cor-cargar").disabled=true;$("#cor-res").textContent=""}}));
+$("#cor-revisar").onclick=()=>cargaCorreos(true);
+$("#f-correos").addEventListener("submit",e=>{e.preventDefault();cargaCorreos(false)});
+const PROG_EST={PENDIENTE:"Programado",ENVIADO:"Enviado",PARCIAL:"Enviado en parte (sin cupo)",CANCELADO:"Cancelado",NO_ENVIADO:"No salió"};
+const textoProg=p=>`${fechaHora(p.fecha_hora)} · ${PROG_EST[p.estado]||p.estado}${p.resultado&&p.resultado.enviados!=null?` · ${fmt(p.resultado.enviados)} enviados`:""}${p.resultado&&p.resultado.error?` · ${p.resultado.error}`:""}`;
+function pintarProgInst(){const l=(INST&&INST.prog||[]).filter(p=>p.estado==="PENDIENTE").sort((a,b)=>a.fecha_hora<b.fecha_hora?-1:1),el=$("#inst-prog");
+  el.hidden=!l.length||!esAdmin();el.textContent=l.length?`Recordatorios programados: ${l.map(p=>fechaHora(p.fecha_hora)).join(" · ")}`:""}
+function pintarListaProg(){const l=(INST&&INST.prog||[]).slice().sort((a,b)=>a.fecha_hora<b.fecha_hora?-1:1);
+  $("#pro-lista").innerHTML=l.length?l.map(p=>`<li><span>${esc(textoProg(p))}</span>${p.estado==="PENDIENTE"?`<button class="btn sec mini" type="button" data-cancelar="${esc(p.id)}">Cancelar</button>`:""}</li>`).join(""):'<li class="tenue">No hay recordatorios programados.</li>'}
+let proVuelta=null;
+$("#inst-programar").onclick=e=>{proVuelta=e.currentTarget;const fh=$("#pro-fh"),ahora=new Date(Date.now()-5*3600000+3600000).toISOString().slice(0,13)+":00";
+  fh.min=ahora;fh.max=D&&D.c&&D.c.plazo_vigente?String(D.c.plazo_vigente).slice(0,16):"";if(!fh.value||fh.value<ahora)fh.value="";pintarListaProg();$("#dlg-programar").showModal();fh.focus()};
+$("#f-programar").addEventListener("submit",async e=>{e.preventDefault();const v=$("#pro-fh").value;if(!v){aviso("Escoja fecha y hora.",true);$("#pro-fh").focus();return}
+  const b=$("#pro-ok");ocupado(b,true,"Programando…");const r=await API.llamar("programarRecordatorio",{fecha_hora:v});ocupado(b,false);
+  if(!r.ok){aviso(r.error,true);return}INST.prog=r.programados;pintarListaProg();pintarProgInst();$("#pro-fh").value="";aviso(`Recordatorio programado para el ${fechaHora(v)}.`)});
+$("#pro-lista").addEventListener("click",async e=>{const b=e.target.closest("[data-cancelar]");if(!b||!confirm("¿Cancelar este recordatorio programado?"))return;
+  ocupado(b,true,"…");const r=await API.llamar("programarRecordatorio",{cancelar:b.dataset.cancelar});ocupado(b,false);if(!r.ok){aviso(r.error,true);return}
+  INST.prog=r.programados;pintarListaProg();pintarProgInst();aviso("Recordatorio cancelado.")});
+["dlg-correos","dlg-programar"].forEach(id=>{const d=$("#"+id);
+  d.addEventListener("click",e=>{if(e.target.closest("[data-cierra-dlg]")||e.target===e.currentTarget){e.preventDefault();d.close()}});
+  d.addEventListener("close",()=>{const v=id==="dlg-correos"?corVuelta:proVuelta;if(v&&document.contains(v))v.focus()})});
 
 /* ══ Mapa de sedes ══
    B15 (2026-12-02): queda UNA sola vista, la «sala» oscura con relieve (la vista blanca «Sedes» se eliminó; sus funciones útiles pasaron aquí).
@@ -6000,7 +6215,7 @@ function copiAyuda(){
     ["¿Cómo leo el mapa?","Cada columna son los equipos de un municipio. Toque un municipio para acercarse y ver sus sedes. <a href=\"#mapa\">Abrir el mapa</a>."],
     ["¿Cómo saco el informe?","En «Informe del corte» se imprime o se guarda en PDF, con el criterio del universo. <a href=\"#informe\">Abrir el informe</a>."],
     ["¿Cómo saco el formato del MEN?","En «Cortes», con el botón «MEN» de cada corte. También está en el informe y arriba en el Inicio."],
-    ["¿Cómo les recuerdo a las instituciones?","En «Para llamar hoy» o en «Instituciones», con «Recordar». Antes hay que escribir el correo de contacto de cada una. Yo cuido el tope de 100 correos al día."]];
+    ["¿Cómo les recuerdo a las instituciones?","En «Para llamar hoy» o en «Instituciones», con «Recordar». Antes hay que tener su correo: se escribe en la fila o se pegan todos con «Cargar correos». También se pueden programar con fecha y hora. Yo cuido el cupo de correos del día."]];
 }
 document.addEventListener("click",e=>{const a=e.target.closest(".burbuja a[data-filtro]");if(a){filtro=a.dataset.filtro;filtroTexto="";filtroMuni=""}});
 
@@ -6428,10 +6643,10 @@ function rcUbicar(){if($("#rc").hidden)return;const el=RC.pasos[RC.i][0],r=el.ge
   addEventListener("resize",rcUbicar);addEventListener("scroll",rcUbicar,{passive:true});addEventListener("hashchange",cerrarRecorrido)})();
 
 /* ══ B18 (2026-12-03): tablero público, para quien entra como visitante (pedido del jefe). Sin correo ni contraseña.
-   El servidor solo le entrega totales por municipio de los cortes cerrados (backend/Publico.gs); aquí no hay sedes ni instituciones.
-   «visitante» no es un token: solo le dice a esta página que alguien entró. El servidor no lo acepta para ninguna otra consulta.
-   B19 (2026-12-04): portada con el total de Caldas y el mapa en relieve con una columna por municipio (la misma proyección de mapa.js). ══ */
-const PB={r:null,tab:"equipos",sel:-1,entrada:false,h:{},anim:0,todos:false,visto:false};
+   B22 (2026-12-04): en vivo (incluye el corte en curso), mapa con acercamiento y las sedes con su ficha.
+   El servidor no le entrega ningún código DANE (backend/Publico.gs): con ese código entran las instituciones.
+   «visitante» no es un token: solo le dice a esta página que alguien entró. El servidor no lo acepta para ninguna otra consulta. ══ */
+const PB={r:null,tab:"equipos",sel:-1,entrada:false,h:{},anim:0,todos:false,visto:false,s:null,en:false,ieTodas:false,q:"",hora:0,pend:false,conOk:false};
 const PB_TABS={equipos:["Equipos","equipos"],epe:["Estudiantes por equipo","estudiantes por equipo"],sincon:["Sin conectividad","de las sedes que respondieron, sin conectividad"]};
 function entrarVisita(){PB.entrada=true;guardarSesion({token:"visitante",rol:"VISITANTE",usuario:{nombre:"Visitante",cargo:"Consulta pública"}});
   if(location.hash==="#publico")ir();else location.hash="#publico"}
@@ -6450,15 +6665,18 @@ async function pintarPublico(){
   if(!PB.r){v.setAttribute("aria-busy","true");$("#pb-sub").textContent="Cargando las cifras…";
     const r=await API.llamar("tableroPublico",{entrada:PB.entrada||undefined});v.removeAttribute("aria-busy");PB.entrada=false;
     if(!r.ok){$("#pb-sub").innerHTML=`${esc(r.error)} <button type="button" class="tb-chip-b" id="pb-otra">Intentar de nuevo</button>`;$("#pb-otra").onclick=pintarPublico;return}
-    PB.r=r}
+    PB.r=r;PB.hora=Date.now()}
+  if(!PB.s)pbTraerSedes();
   if(vistaActual!=="publico")return;
   const r=PB.r,u=r.cortes[r.cortes.length-1];
   $("#pb-cuerpo").hidden=$("#pb-escena").hidden=$("#pb-total").hidden=$("#pb-kpis").hidden=!u;
-  if(!u){$("#pb-sub").textContent="Todavía no hay cortes cerrados para mostrar.";return}
+  if(!u){$("#pb-sub").textContent="Todavía no hay cortes para mostrar.";return}
   const corte=nombreCorte(r.corte.id_corte),M=r.municipios,sum=k=>M.reduce((s,m)=>s+m[k],0),epe=sum("equipos")?sum("estudiantes")/sum("equipos"):null,resp=sum("con_respuesta");
-  $("#pb-sub").innerHTML=`Sedes educativas oficiales de Caldas, sin Manizales. Corte de <b>${esc(corte)}</b>.`;
+  const vivo=r.corte.en_curso;PB.conOk=resp>=u.sedes/2;   // con pocas respuestas, un porcentaje de conectividad engaña
+  $("#pb-sub").innerHTML=`${vivo?`<span class="pb-vivo">En vivo</span> `:""}Sedes educativas oficiales de Caldas, sin Manizales. Corte de <b>${esc(corte)}</b>${vivo?`, en curso. Datos de las ${esc(pbHora(r.hora))}`:"."}`;
   const K=[[fmt(u.sedes),"sedes educativas"],[fmt(M.length),"municipios"],[epe==null?"—":un1(epe),"estudiantes por equipo"]];
-  if(resp)K.push([pct(sum("sin_conectividad")/resp),"de las sedes que respondieron, sin conectividad"]);
+  if(vivo)K.push([`${fmt(u.enviadas)} de ${fmt(u.sedes)}`,"sedes ya reportaron en este corte"]);
+  if(PB.conOk)K.push([pct(sum("sin_conectividad")/resp),"de las sedes que respondieron, sin conectividad"]);
   $("#pb-kpis").innerHTML=K.map(([n,l])=>`<li><b>${n}</b><span>${l}</span></li>`).join("");
   const nT=$("#pb-total b");if(PB.visto)nT.textContent=fmt(u.equipos);else pbContar(nT,u.equipos);
   // gráficas
@@ -6470,15 +6688,15 @@ async function pintarPublico(){
   const totO=ORIGENES.reduce((s,[k])=>s+(O[k]||0),0)||1,mxO=Math.max(1,...ORIGENES.map(([k])=>O[k]||0));
   $("#pb-origen").innerHTML=ORIGENES.map(([k,n])=>[k,n,O[k]||0]).sort((a,b)=>b[2]-a[2]).map(([k,n,x])=>`<li><span class="nm">${n}</span><span class="v">${fmt(x)}<small>${pct(x/totO)}</small></span><span class="pb-pista"><i style="width:${(x/mxO*100).toFixed(1)}%;background:var(--o-${k})"></i></span></li>`).join("");
   const fuera=u.sedes-sum("sedes");
-  $("#pb-fuente").innerHTML=`<b>Fuente:</b> Secretaría de Educación de Caldas, Unidad de Planeación. Inventario TIC, corte de ${esc(corte)}: lo que reportaron las instituciones educativas; si una sede no reportó, cuenta su último dato. `+
+  $("#pb-fuente").innerHTML=`<b>Fuente:</b> Secretaría de Educación de Caldas, Unidad de Planeación. Inventario TIC, corte de ${esc(corte)}: lo que van reportando las instituciones educativas; si una sede no ha reportado, cuenta su último dato. `+
     `Estudiantes por equipo: matrícula oficial vigente ÷ equipos.${fuera>0?` ${fuera===1?"Una sede que ya no está":fmt(fuera)+" sedes que ya no están"} en el listado oficial ${fuera===1?"cuenta":"cuentan"} en el total de Caldas, no en un municipio.`:""}`;
-  if(PB.tab==="sincon"&&!resp)PB.tab="equipos";
-  $("#pb-tabs").innerHTML=Object.entries(PB_TABS).filter(([k])=>k!=="sincon"||resp).map(([k,t])=>`<button type="button" data-pb="${k}" aria-pressed="${PB.tab===k}">${t[0]}</button>`).join("");
+  if(PB.tab==="sincon"&&!PB.conOk)PB.tab="equipos";
+  $("#pb-tabs").innerHTML=Object.entries(PB_TABS).filter(([k])=>k!=="sincon"||PB.conOk).map(([k,t])=>`<button type="button" data-pb="${k}" aria-pressed="${PB.tab===k}">${t[0]}</button>`).join("");
   $("#pb-muni").innerHTML=`<option value="-1">Todo Caldas</option>`+pbLista().slice().sort((a,b)=>a.n.localeCompare(b.n,"es")).map(x=>`<option value="${x.mi}">${esc(x.n)}</option>`).join("");
   // el rector lo abre desde su menú, con su municipio ya elegido
   if(PB.de!==S.token){PB.de=S.token;const mio=esRector()&&pbLista().find(x=>norm(x.n)===norm((S.quien||{}).municipio||""));PB.sel=mio?mio.mi:-1}
-  pbEscena();pbMedida();PB.visto=true;
-  copiEn("#copi-pub",esRector()&&PB.sel>=0?`<b>Su municipio está en dorado.</b> Toque otro para compararlo.`:`<b>¡Hola! Soy Copi.</b> Toque un municipio del mapa y le muestro sus equipos.`,{cara:"alegria",antena:"explica",tam:64,anim:"saluda"})}
+  pbEscena();pbMedida();pbInstituciones();PB.visto=true;if(PB.en)pbElegir(PB.sel);
+  copiEn("#copi-pub",esRector()&&PB.sel>=0?`<b>Su municipio está en dorado.</b> Toque otro para compararlo.`:`<b>¡Hola! Soy Copi.</b> Toque un municipio del mapa y le muestro sus sedes.`,{cara:"alegria",antena:"explica",tam:64,anim:"saluda"})}
 
 const pbVal=m=>PB.tab==="equipos"?m.equipos:PB.tab==="epe"?(m.equipos?m.estudiantes/m.equipos:null):(m.con_respuesta?m.sin_conectividad/m.con_respuesta:null);
 const pbTxt=v=>v==null?"—":PB.tab==="equipos"?fmt(v):PB.tab==="epe"?un1(v):pct(v);
@@ -6486,37 +6704,38 @@ const pbTxt=v=>v==null?"—":PB.tab==="equipos"?fmt(v):PB.tab==="epe"?un1(v):pct
 function pbLista(){const por={};PB.r.municipios.forEach(m=>por[norm(m.municipio)]=m);return MUNIS.map((g,mi)=>({mi,n:g.n,m:por[g.k]})).filter(x=>x.m)}
 
 /* ── la escena: Caldas inclinado, con el relieve y una columna por municipio ── */
-const PBE={alto:170,P:null,vb:null};
+const PBE={alto:170,P:null,vb:null,base:null,f:0,k:0,arrastro:0};
+const pbXY=(x,y,p=PBE.P)=>[p.s*(x-p.k*y)+p.tx,p.s*p.q*y+p.ty];
+const pbMed=mi=>{const c=CAJA[mi];return [(c[0]+c[2])/2,(c[1]+c[3])/2]};
 function pbEscena(){
   const cel=innerWidth<700;PBE.alto=cel?330:170;
-  const W=MAPA.ancho,H=MAPA.alto,p=PBE.P=proyF(0),xy=(x,y)=>[p.s*(x-p.k*y)+p.tx,p.s*p.q*y+p.ty],m=`matrix(${p.s} 0 ${-p.s*p.k} ${p.s*p.q} ${p.tx} ${p.ty})`;
+  const W=MAPA.ancho,H=MAPA.alto,p=PBE.P=proyF(0),xy=(x,y)=>[p.s*(x-p.k*y)+p.tx,p.s*p.q*y+p.ty],_=0;PBE.f=0;
   const pts=MUNIS.flatMap(g=>g.R.flat()).map(([x,y])=>xy(x,y)),x0=Math.min(...pts.map(q=>q[0])),x1=Math.max(...pts.map(q=>q[0])),y0=Math.min(...pts.map(q=>q[1])),y1=Math.max(...pts.map(q=>q[1]));
   // arriba queda lugar para la columna más alta de cualquier medida, con su rótulo
   const svg=$("#pbm"),centro=mi=>{const c=CAJA[mi];return xy((c[0]+c[2])/2,(c[1]+c[3])/2)},LM=pbLista(),tab0=PB.tab;let arriba=y0;
   Object.keys(PB_TABS).forEach(t=>{PB.tab=t;const V=LM.map(x=>pbVal(x.m)||0),mx=Math.max(...V)||1;LM.forEach((x,i)=>arriba=Math.min(arriba,centro(x.mi)[1]-V[i]/mx*PBE.alto))});PB.tab=tab0;
-  const an=x1-x0+36,vb=PBE.vb=[x0-18,arriba-32*an/(svg.getBoundingClientRect().width||800),an,0];vb[3]=y1+22-vb[1];
-  svg.setAttribute("viewBox",vb.map(v=>v.toFixed(1)).join(" "));
+  const an=x1-x0+36,vb=PBE.vb=[x0-18,arriba-32*an/(svg.getBoundingClientRect().width||800),an,0];vb[3]=y1+22-vb[1];PBE.base=vb.slice();
   const con=new Set(LM.map(x=>x.mi));
   svg.innerHTML=`<defs><clipPath id="pb-cc">${MUNIS.map(g=>`<path d="${g.d}"/>`).join("")}</clipPath>
       <linearGradient id="pb-col" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#3b8fe6" stop-opacity=".6"/><stop offset="1" stop-color="#a9d5ff"/></linearGradient>
       <linearGradient id="pb-oro" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#b98a22" stop-opacity=".7"/><stop offset="1" stop-color="#ffe08a"/></linearGradient></defs>
-    ${[9,6,3].map(dy=>`<g class="sala-som" aria-hidden="true" transform="translate(0 ${dy}) ${m}">${MUNIS.map(g=>`<path d="${g.d}"/>`).join("")}</g>`).join("")}
-    <g transform="${m}" id="pb-mm">${MUNIS.map((g,i)=>`<path class="sala-m${con.has(i)?"":" fuera"}" data-mi="${con.has(i)?i:""}" d="${g.d}"/>`).join("")}
+    ${[9,6,3].map(dy=>`<g class="sala-som" aria-hidden="true" data-pm="${dy}">${MUNIS.map(g=>`<path d="${g.d}"/>`).join("")}</g>`).join("")}
+    <g data-pm="0" id="pb-mm">${MUNIS.map((g,i)=>`<path class="sala-m${con.has(i)?"":" fuera"}" data-mi="${con.has(i)?i:""}" d="${g.d}"/>`).join("")}
       <image class="sala-rel" href="${RELIEVE}" x="0" y="0" width="${W}" height="${H}" preserveAspectRatio="none" clip-path="url(#pb-cc)"/><path id="pb-borde" class="sala-selover" d=""/></g>
-    <g id="pb-cols"></g><g id="pb-rot" aria-hidden="true"></g>`;
+    <g id="pb-cols"></g><g id="pb-pts"></g><g id="pb-rot" aria-hidden="true"></g>`;
   const w=cel?13:8.5;PBE.C=LM.map(x=>{const [px,py]=centro(x.mi);return {...x,px,py}}).sort((a,b)=>a.py-b.py);
-  $("#pb-cols").innerHTML=PBE.C.map(c=>`<g class="sala-c" data-mi="${c.mi}" tabindex="0" role="button" transform="translate(${c.px.toFixed(1)} ${c.py.toFixed(1)})"><ellipse rx="${w*1.7}" ry="${w*.75}" fill="#06111f" opacity=".35"/>
+  $("#pb-cols").innerHTML=PBE.C.map(c=>`<g class="sala-c" data-mi="${c.mi}" tabindex="0" role="button"><ellipse rx="${w*1.7}" ry="${w*.75}" fill="#06111f" opacity=".35"/>
     <path class="l"/><rect class="f" x="${-w}" width="${2*w}"/><path class="t"/></g>`).join("");
-  PBE.w=w}
+  PBE.w=w;pbPoner(vb,0)}
 function pbAltos(H){const w=PBE.w;$$("#pb-cols .sala-c").forEach(g=>{const h=H[g.dataset.mi]||0,[l,f,t]=[g.children[1],g.children[2],g.children[3]],on=+g.dataset.mi===PB.sel;
   l.setAttribute("d",`M${w} 0l${w*.8} ${-w*.45}v${(-h).toFixed(1)}l${-w*.8} ${w*.45}Z`);l.setAttribute("fill",on?"#8a6412":"#1d5fa8");
   f.setAttribute("y",(-h).toFixed(1));f.setAttribute("height",h.toFixed(1));f.setAttribute("fill",on?"url(#pb-oro)":"url(#pb-col)");
   t.setAttribute("d",`M${-w} ${(-h).toFixed(1)}l${w*.8} ${-w*.45}h${2*w}l${-w*.8} ${w*.45}Z`);t.setAttribute("fill",on?"#fff0c2":"#d6ecff")})}
 /* los rótulos no se enciman: entran el elegido y los de mayor valor que quepan */
-function pbRotulos(H){const svg=$("#pbm"),k=PBE.vb[2]/(svg.getBoundingClientRect().width||800),fs=13*k,cajas=[];
+function pbRotulos(H){const svg=$("#pbm"),k=1/pbEsc(),z=PBE.base[2]/PBE.vb[2],fs=13*k,cajas=[];if(PB.en||!svg.isConnected)return;
   const L=PBE.C.filter(c=>pbVal(c.m)!=null).sort((a,b)=>(b.mi===PB.sel)-(a.mi===PB.sel)||pbVal(b.m)-pbVal(a.m)).slice(0,k>1.6?4:8);
-  $("#pb-rot").innerHTML=L.map(c=>{const t=`${c.n} `,v=pbTxt(pbVal(c.m)),an=(t.length+v.length)*fs*.56+8*k,y=c.py-(H[c.mi]||0)-9*k,x=Math.max(PBE.vb[0]+an/2+2,Math.min(PBE.vb[0]+PBE.vb[2]-an/2-2,c.px+3)),b=[x-an/2,y-fs*1.15,x+an/2,y+fs*.4];
-    if(cajas.some(q=>b[0]<q[2]&&b[2]>q[0]&&b[1]<q[3]&&b[3]>q[1]))return "";cajas.push(b);const on=c.mi===PB.sel;
+  $("#pb-rot").innerHTML=L.map(c=>{const t=`${c.n} `,v=pbTxt(pbVal(c.m)),an=(t.length+v.length)*fs*.56+8*k,y=c.py-(H[c.mi]||0)/z-9*k,x=Math.max(PBE.vb[0]+an/2+2,Math.min(PBE.vb[0]+PBE.vb[2]-an/2-2,c.px+3)),b=[x-an/2,y-fs*1.15,x+an/2,y+fs*.4];
+    if(y<PBE.vb[1]||y>PBE.vb[1]+PBE.vb[3]||c.px<PBE.vb[0]||c.px>PBE.vb[0]+PBE.vb[2]||cajas.some(q=>b[0]<q[2]&&b[2]>q[0]&&b[1]<q[3]&&b[3]>q[1]))return "";cajas.push(b);const on=c.mi===PB.sel;
     return `<rect x="${b[0].toFixed(1)}" y="${b[1].toFixed(1)}" width="${an.toFixed(1)}" height="${(b[3]-b[1]).toFixed(1)}" rx="${5*k}" fill="${on?"#f2c94c":"rgba(6,17,31,.78)"}"/><text x="${x.toFixed(1)}" y="${y.toFixed(1)}" text-anchor="middle" font-size="${fs.toFixed(1)}" fill="${on?"#0d2340":"#fff"}">${esc(t)}<tspan font-weight="700">${v}</tspan></text>`}).join("")}
 /* color, alto de las columnas, lista y ficha, según la medida elegida */
 function pbMedida(){
@@ -6530,7 +6749,7 @@ function pbMedida(){
   else{const de0=PB.h,t0=performance.now(),paso=t=>{const k=Math.max(0,Math.min(1,(t-t0)/(PB.visto?600:1400))),H={};
       PBE.C.forEach((c,i)=>{const q=PB.visto?k:Math.max(0,Math.min(1,k*1.6-i/PBE.C.length*.6)),a=de0[c.mi]||0;H[c.mi]=a+(fin[c.mi]-a)*pbSuave(q)});
       if(k<1){pbAltos(H);PB.h=H;PB.anim=requestAnimationFrame(paso)}else listo()};PB.anim=requestAnimationFrame(paso)}
-  $("#pbm-ley").innerHTML=`Columna más alta y color más claro: <b>${PB.tab==="equipos"?"más equipos":PB.tab==="epe"?"más estudiantes por cada equipo":"más sedes sin conectividad"}</b>. Manizales, en gris, es una secretaría aparte.`;
+  if(!PB.en)$("#pbm-ley").innerHTML=`Columna más alta y color más claro: <b>${PB.tab==="equipos"?"más equipos":PB.tab==="epe"?"más estudiantes por cada equipo":"más sedes sin conectividad"}</b>. Manizales, en gris, es una secretaría aparte.`;
   $("#pbm-t").textContent=!con.length?"Sin datos por municipio":PB.tab==="equipos"?`${con[0].n}${con[1]?` y ${con[1].n}`:""} son los municipios con más equipos`:PB.tab==="epe"?`${con[0].n} tiene más estudiantes por equipo: ${un1(con[0].v)}`:`${con[0].n} tiene la mayor proporción de sedes sin conectividad: ${pct(con[0].v)}`;
   $("#pbb").innerHTML=con.map((x,i)=>`<li${i>=8&&!PB.todos?" hidden":""}><button type="button" data-mi="${x.mi}" aria-pressed="${x.mi===PB.sel}"><span class="p">${i+1}</span><span class="nm">${esc(x.n)}</span><span class="v">${pbTxt(x.v)}</span><span class="pb-pista"><i style="width:${(x.v/mx*100).toFixed(1)}%"></i></span></button></li>`).join("");
   $("#pb-mas").hidden=con.length<=8;$("#pb-mas").textContent=PB.todos?"Ver solo los 8 primeros":`Ver los ${con.length} municipios`;
@@ -6539,15 +6758,122 @@ function pbFicha(){
   const x=pbLista().find(q=>q.mi===PB.sel),M=PB.r.municipios,S=k=>M.reduce((s,m)=>s+m[k],0),cal=S("equipos")?S("estudiantes")/S("equipos"):null;
   $("#pb-muni").value=String(x?x.mi:-1);$("#pb-borde").setAttribute("d",x?MUNIS[x.mi].d:"");
   $("#pbm-rot").innerHTML=!x?`<p>Elija su municipio en la lista o tóquelo en el mapa.</p>`:`<ul><li><b>${fmt(x.m.equipos)}</b><span>equipos en ${fmt(x.m.sedes)} ${x.m.sedes===1?"sede":"sedes"}</span></li>
-    <li><b>${x.m.equipos?un1(x.m.estudiantes/x.m.equipos):"—"}</b><span>estudiantes por equipo${cal?`; en Caldas, ${un1(cal)}`:""}</span></li>${x.m.con_respuesta?`<li><b>${pct(x.m.sin_conectividad/x.m.con_respuesta)}</b><span>de sus sedes sin conectividad</span></li>`:""}</ul>`}
-function pbElegir(mi){PB.sel=PB.sel===mi?-1:mi;pbAltos(PB.h);pbRotulos(PB.h);pbFicha();$$("#pbb button").forEach(b=>b.setAttribute("aria-pressed",+b.dataset.mi===PB.sel))}
+    <li><b>${x.m.equipos?un1(x.m.estudiantes/x.m.equipos):"—"}</b><span>estudiantes por equipo${cal?`; en Caldas, ${un1(cal)}`:""}</span></li>${PB.conOk&&x.m.con_respuesta?`<li><b>${pct(x.m.sin_conectividad/x.m.con_respuesta)}</b><span>de sus sedes sin conectividad</span></li>`:""}${PB.r.corte.en_curso?`<li><b>${fmt(x.m.enviadas)} de ${fmt(x.m.sedes)}</b><span>ya reportaron</span></li>`:""}</ul>${PB.en?"":`<button type="button" class="tb-chip-b" data-acercar>Ver sus sedes</button>`}`}
+/* ── B22: acercar el mapa. f = 0 inclinado (todo Caldas), f = 1 plano (un municipio); el encuadre se mueve con el viewBox ── */
+const pbEsc=()=>{const c=$("#pbm").getScreenCTM();return c&&c.a?c.a:1};
+function pbPoner(vb,f){PBE.vb=vb;PBE.f=f;const p=PBE.P=proyF(f),svg=$("#pbm"),M=`matrix(${p.s} 0 ${-p.s*p.k} ${p.s*p.q} ${p.tx} ${p.ty})`;
+  svg.setAttribute("viewBox",vb.map(v=>v.toFixed(2)).join(" "));
+  $$("[data-pm]",svg).forEach(g=>g.setAttribute("transform",`translate(0 ${g.dataset.pm}) ${M}`));
+  const z=PBE.base[2]/vb[2],g=$$("#pb-cols .sala-c",svg),k=1/pbEsc();
+  PBE.C.forEach((c,i)=>{[c.px,c.py]=pbXY(...pbMed(c.mi));g[i].setAttribute("transform",`translate(${c.px.toFixed(1)} ${c.py.toFixed(1)}) scale(${(1/z).toFixed(4)})`)});
+  $$("#pb-pts .pt",svg).forEach(e=>{const [x,y]=pbXY(+e.dataset.x,+e.dataset.y);e.setAttribute("transform",`translate(${x.toFixed(2)} ${y.toFixed(2)}) scale(${k.toFixed(5)})`)});
+  const cerca=PB.en||z>1.02;svg.classList.toggle("zoom",cerca);$("#pb-todo").hidden=!cerca}
+function pbIr(vb,f){cancelAnimationFrame(PBE.k);const fin=()=>{pbPoner(vb,f);pbRotulos(PB.h)};$("#pb-rot").innerHTML="";
+  if(QUIETO()||document.hidden){fin();return}
+  const a=PBE.vb.slice(),f0=PBE.f,t0=performance.now(),paso=t=>{const k=Math.max(0,Math.min(1,(t-t0)/650)),e=k<.5?4*k*k*k:1-Math.pow(-2*k+2,3)/2,w=a[2]*Math.pow(vb[2]/a[2],e),h=w*a[3]/a[2],
+      cx=a[0]+a[2]/2+(vb[0]+vb[2]/2-a[0]-a[2]/2)*e,cy=a[1]+a[3]/2+(vb[1]+vb[3]/2-a[1]-a[3]/2)*e;
+    if(k<1){pbPoner([cx-w/2,cy-h/2,w,h],f0+(f-f0)*e);PBE.k=requestAnimationFrame(paso)}else fin()};PBE.k=requestAnimationFrame(paso)}
+/* el municipio queda centrado en lo que deja libre la lista de sedes */
+function pbEncuadre(mi){const p=proyF(1),[x0,y0,x1,y1]=CAJA[mi],a=pbXY(x0,y0,p),b=pbXY(x1,y1,p),A=PBE.base[2]/PBE.base[3],ws=$("#pb-mapa").clientWidth,libre=ws>=640?1-316/ws:1,
+    bw=(b[0]-a[0])*1.12,bh=(b[1]-a[1])*1.24,w=Math.max(bw/libre,bh*A),h=w/A;
+  return [(a[0]+b[0])/2-w*libre/2,(a[1]+b[1])/2-h*.54,w,h]}
+function pbZoom(fac,cx,cy){const svg=$("#pbm"),r=svg.getBoundingClientRect(),B=PBE.base,v=PBE.vb,q=new DOMPoint(cx??r.left+r.width/2,cy??r.top+r.height/2).matrixTransform(svg.getScreenCTM().inverse());
+  const w=Math.max(B[2]/30,Math.min(B[2],v[2]*fac));if(PB.en&&w>B[2]*.8){pbTodo();return}
+  if(w>=B[2]*.995){pbIr(B.slice(),0);return}
+  const e=w/v[2];cancelAnimationFrame(PBE.k);pbPoner(pbLimite([q.x-(q.x-v[0])*e,q.y-(q.y-v[1])*e,w,v[3]*e]),PBE.f);pbRotulos(PB.h)}
+function pbLimite(v){const q=[[0,0],[MAPA.ancho,0],[0,MAPA.alto],[MAPA.ancho,MAPA.alto]].map(c=>pbXY(...c)),B=PBE.base,
+    X=[Math.min(B[0],...q.map(c=>c[0])),Math.max(B[0]+B[2],...q.map(c=>c[0]))],Y=[Math.min(B[1],...q.map(c=>c[1])),Math.max(B[1]+B[3],...q.map(c=>c[1]))];
+  return [Math.max(X[0],Math.min(X[1],v[0]+v[2]/2))-v[2]/2,Math.max(Y[0],Math.min(Y[1],v[1]+v[3]/2))-v[3]/2,v[2],v[3]]}
+function pbTodo(){PB.en=false;PB.sel=-1;pbMarca();pbIr(PBE.base.slice(),0);if(PB.pend)pbAplicar()}
+function pbMarca(){const svg=$("#pbm"),l=$("#pbm-ley");if(PB.en){l.dataset.t=l.dataset.t||l.innerHTML;l.textContent="Toque una sede para ver su información. Punto verde: ya reportó en este corte; amarillo: ubicación de un corte anterior."}else if(l.dataset.t){l.innerHTML=l.dataset.t;delete l.dataset.t}
+  svg.classList.toggle("en",PB.en);$$("#pb-mm .sala-m").forEach((p,i)=>p.classList.toggle("sel",PB.en&&i===PB.sel));
+  pbAltos(PB.h);pbFicha();pbLado();pbPuntos();$$("#pbb button").forEach(b=>b.setAttribute("aria-pressed",+b.dataset.mi===PB.sel))}
+function pbElegir(mi){if(mi<0){pbTodo();return}
+  PB.sel=mi;PB.en=true;pbMarca();pbIr(pbEncuadre(mi),1);$("#pbi-muni").value=String(mi);PB.q=$("#pbi-q").value="";PB.ieTodas=false;pbInstituciones()}
+
+/* ── B22: instituciones y sedes. Van numeradas, sin código DANE ── */
+const PBS=[["por","Portátiles"],["tab","Tabletas"],["esc","De escritorio"]];
+const pbHora=h=>{const m=/T(\d\d):(\d\d)/.exec(h||"");return m?`${+m[1]%12||12}:${m[2]} ${+m[1]<12?"a. m.":"p. m."}`:""};
+const pbN=(n,s,p)=>`${fmt(n)} ${n===1?s:p}`;
+async function pbTraerSedes(){if(PB.pide)return;PB.pide=true;const r=await API.llamar("sedesPublico",{});PB.pide=false;
+  if(!r.ok){PB.sErr=true;pbInstituciones();pbLado();return}
+  PB.sErr=false;pbGuardaSedes(r);if(vistaActual!=="publico"||!PB.r||!PB.r.corte)return;pbInstituciones();if(PB.en){pbLado();pbPuntos();pbPoner(PBE.vb,PBE.f)}}
+function pbGuardaSedes(r){const mi=m=>MUNIS.findIndex(g=>g.k===norm(m));
+  const I=r.ies.map(([n,m],i)=>({i,n:titulo(n),m:titulo(m),mi:mi(m),S:[]}));
+  PB.sedes=r.sedes.map(([ie,n,ru,est,env,corte,cant,con,ene,la,lo],i)=>{const T={},O={};let eq=cant?0:null;(cant||[]).forEach((v,j)=>{const [o,t]=r.campos[j].split("_");O[o]=(O[o]||0)+v;T[t]=(T[t]||0)+v;eq+=v});
+    const s={i,ie:I[ie],n:titulo(n),ru,est,env,corte,T,O,eq,con,ene,la,lo,q:norm(n)};I[ie].S.push(s);return s});PB.ies=I;PB.s=r}
+const pbEstado=s=>s.env?`<span class="pbs-e si">Ya reportó</span>`:`<span class="pbs-e">Sin reportar</span>`;
+/* en un corte cerrado «sin reportar» significa que usa un dato anterior */
+function pbFila(s){return `<li><button type="button" class="pbs" data-s="${s.i}"><span class="nm">${esc(s.n)}</span><span class="v">${s.eq==null?"—":pbN(s.eq,"equipo","equipos")}</span><small>${s.ru?"Rural":"Urbana"} · ${pbN(s.est,"estudiante","estudiantes")}</small>${pbEstado(s)}</button></li>`}
+function pbLado(){const L=$("#pb-lado");L.hidden=!PB.en;if(!PB.en){L.innerHTML="";return}
+  if(!PB.s){L.innerHTML=`<p>${PB.sErr?'No se pudieron cargar las sedes. <button type="button" class="tb-chip-b" data-sedes-otra>Intentar de nuevo</button>':"Cargando las sedes…"}</p>`;return}
+  const I=PB.ies.filter(x=>x.mi===PB.sel),S=I.flatMap(x=>x.S),ub=S.filter(s=>s.la!=="").length;
+  L.innerHTML=`<h3>${esc(MUNIS[PB.sel].n)}</h3><p>${pbN(S.length,"sede","sedes")}. ${ub?`${fmt(ub)} con ubicación en el mapa.`:"Aparecen como puntos en el mapa cuando la institución envía su ubicación."}</p>
+    ${I.map(x=>`<h4>${esc(x.n)}</h4><ul>${x.S.map(pbFila).join("")}</ul>`).join("")}`;L.scrollTop=0}
+function pbPuntos(){$("#pb-pts").innerHTML=!PB.en||!PB.s?"":PB.sedes.filter(s=>s.la!==""&&s.ie.mi===PB.sel).map(s=>{const [x,y]=aXY(s.la,s.lo);
+    return `<g class="pt" data-s="${s.i}" data-x="${x.toFixed(2)}" data-y="${y.toFixed(2)}" tabindex="0" role="button" aria-label="${esc(s.n)}: ver su información" data-tt="${esc(s.n)}"><circle r="20" fill="transparent"/><circle class="mk" r="7.5" fill="${s.env?"#55c08a":"#f2c94c"}" stroke="#0b1d36" stroke-width="2"/></g>`}).join("")}
+function pbInstituciones(){
+  const o=$("#pbi-muni"),v=o.value||"-1",LM=pbLista().sort((a,b)=>a.n.localeCompare(b.n,"es"));
+  o.innerHTML=`<option value="-1">Todo Caldas</option>`+LM.map(x=>`<option value="${x.mi}">${esc(x.n)}</option>`).join("");o.value=v;
+  const L=$("#pbi-lista"),n=$("#pbi-n");$("#pbi-mas").hidden=true;
+  if(!PB.s){L.innerHTML="";n.innerHTML=PB.sErr?'No se pudieron cargar las instituciones. <button type="button" class="tb-chip-b" data-sedes-otra>Intentar de nuevo</button>':"Cargando las instituciones…";return}
+  const mi=+o.value,q=norm(PB.q.trim()),I=PB.ies.filter(x=>mi<0||x.mi===mi).map(x=>({x,S:!q||norm(x.n).includes(q)?x.S:x.S.filter(s=>s.q.includes(q))})).filter(g=>g.S.length),
+    ver=PB.ieTodas?I:I.slice(0,10),abre=I.length===1||(q&&I.length<=3);
+  n.textContent=I.length?`${pbN(I.length,"institución","instituciones")} con ${pbN(I.reduce((s,g)=>s+g.S.length,0),"sede","sedes")}. Elija una para ver sus sedes.`:"Ninguna institución o sede coincide.";
+  L.innerHTML=ver.map(({x,S})=>{const eq=x.S.reduce((s,y)=>s+(y.eq||0),0),est=x.S.reduce((s,y)=>s+(y.eq==null?0:y.est),0),T=k=>x.S.reduce((s,y)=>s+(y.T[k]||0),0);
+    return `<details class="pbi"${abre?" open":""}><summary><span class="nm">${esc(x.n)}</span><small>${esc(x.m)} · ${pbN(x.S.length,"sede","sedes")}</small><span class="v">${fmt(eq)}<small>${eq===1?"equipo":"equipos"}</small></span></summary>
+      <p class="pbi-r">${PBS.map(([k,t])=>`${t}: <b>${fmt(T(k))}</b>`).join(" · ")} · Estudiantes por equipo: <b>${eq?un1(est/eq):"—"}</b> · Ya reportaron: <b>${fmt(x.S.filter(s=>s.env).length)} de ${fmt(x.S.length)}</b></p>
+      <ul class="pbs-l">${S.map(pbFila).join("")}</ul></details>`}).join("");
+  const m=$("#pbi-mas");m.hidden=I.length<=10;m.textContent=PB.ieTodas?"Ver solo las 10 primeras":`Ver las ${fmt(I.length)} instituciones`}
+/* ficha de la sede, encima de la página */
+function pbAbrir(i){const s=PB.sedes[i],d=$("#pb-dlg"),g=MUNIS[s.ie.mi],dato=(t,v)=>`<div><dt>${t}</dt><dd>${v}</dd></div>`;if(!s)return;
+  let mapa="";if(g){const [x0,y0,x1,y1]=CAJA[s.ie.mi],r=Math.max(x1-x0,y1-y0),p=s.la===""?null:aXY(s.la,s.lo);
+    mapa=`<svg viewBox="${x0-r*.06} ${y0-r*.06} ${x1-x0+r*.12} ${y1-y0+r*.12}" aria-hidden="true"><path d="${g.d}"/>${p?`<circle cx="${p[0].toFixed(1)}" cy="${p[1].toFixed(1)}" r="${(r*.045).toFixed(1)}"/>`:""}</svg>`}
+  const mx=Math.max(1,...PBS.map(([k])=>s.T[k]||0)),or=ORIGENES.filter(([k])=>s.O[k]).map(([k,n])=>`${n}: ${fmt(s.O[k])}`).join("<br>");
+  d.innerHTML=`<header><div><h2 id="pbd-t">${esc(s.n)}</h2><p>${esc(s.ie.n)} · ${esc(s.ie.m)}</p></div><button type="button" class="pbd-x" data-cerrar aria-label="Cerrar">${ic("cerrar")}</button></header>
+    <p class="pbd-e">${pbEstado(s)} ${s.env?`Datos del corte de ${esc(nombreCorte(s.corte))}.`:s.corte?`Se muestra su último dato, de ${esc(nombreCorte(s.corte))}.`:"Todavía no tiene datos."}</p>
+    <div class="pbd-c"><div><p class="pbd-n"><b>${s.eq==null?"—":fmt(s.eq)}</b><span>${s.eq===1?"equipo":"equipos"}</span></p>
+      ${s.eq?`<ul class="pb-barras">${PBS.map(([k,t])=>`<li><span class="nm">${t}</span><span class="v">${fmt(s.T[k]||0)}</span><span class="pb-pista"><i style="width:${(s.T[k]||0)/mx*100}%"></i></span></li>`).join("")}</ul>`:""}</div>
+      <figure>${mapa}<figcaption>${s.la===""?"Sin ubicación reportada todavía":`Latitud ${fmtCoord(s.la)}<br>Longitud ${fmtCoord(s.lo)}`}</figcaption></figure></div>
+    <dl>${dato("Zona",s.ru?"Rural":"Urbana")}${dato("Estudiantes",fmt(s.est))}${dato("Estudiantes por equipo",s.eq?un1(s.est/s.eq):"—")}${dato("Conectividad",s.con?esc(etq("tc",s.con)):"Sin dato todavía")}${dato("Energía",s.ene?(String(s.ene).toUpperCase()==="SI"?"Sí":esc(titulo(s.ene))):"Sin dato")}${or?dato("De dónde vienen",or):""}</dl>`;
+  if(!d.open)d.showModal();d.scrollTop=0}
+$("#pb-dlg").addEventListener("click",e=>{if(e.target===e.currentTarget||e.target.closest("[data-cerrar]"))e.currentTarget.close()});
+$("#pb-dlg").addEventListener("close",()=>{if(PB.pend&&!PB.en)pbAplicar()});
+
+/* ── en vivo: cada 5 minutos, con la página a la vista. No repinta mientras alguien mira un municipio o una ficha ── */
+async function pbRefrescar(){if(vistaActual!=="publico"||document.hidden||!PB.r||Date.now()-PB.hora<290000)return;PB.hora=Date.now();
+  const [r,s]=await Promise.all([API.llamar("tableroPublico",{}),API.llamar("sedesPublico",{})]);if(!r.ok||!s.ok||vistaActual!=="publico")return;
+  PB.pend={r,s};if(!PB.en&&!$("#pb-dlg").open&&!(PB.q||$("#pbi-lista details[open]")))pbAplicar()}
+function pbAplicar(){const p=PB.pend;PB.pend=false;PB.r=p.r;pbGuardaSedes(p.s);if(vistaActual==="publico")pintarPublico()}
+setInterval(pbRefrescar,60000);document.addEventListener("visibilitychange",pbRefrescar);
+
+/* ── eventos ── */
 $("#v-publico").addEventListener("click",e=>{const t=e.target.closest("[data-pb]");if(t){PB.tab=t.dataset.pb;$$("#pb-tabs button").forEach(b=>b.setAttribute("aria-pressed",b===t));pbMedida();return}
   if(e.target.closest("#pb-mas")){PB.todos=!PB.todos;pbMedida();return}
-  const g=e.target.closest("#pbm [data-mi],#pbb [data-mi]");if(g&&g.dataset.mi!==""){pbElegir(+g.dataset.mi);
-    if(g.closest("#pbb")&&PB.sel>=0)$("#pb-escena").scrollIntoView({block:"nearest",behavior:QUIETO()?"auto":"smooth"})}});
-$("#pb-muni").onchange=e=>{PB.sel=-1;const mi=+e.target.value;if(mi<0){PB.sel=mi;pbElegir(-1)}else pbElegir(mi)};
-$("#pbm").addEventListener("keydown",e=>{const g=e.target.closest("[data-mi]");if(g&&(e.key==="Enter"||e.key===" ")){e.preventDefault();pbElegir(+g.dataset.mi)}});
-addEventListener("resize",()=>{if(vistaActual==="publico"&&PB.r&&PB.r.corte&&PBE.C)pbRotulos(PB.h)});
+  if(e.target.closest("#pbi-mas")){PB.ieTodas=!PB.ieTodas;pbInstituciones();return}
+  if(e.target.closest("[data-sedes-otra]")){PB.sErr=false;pbInstituciones();pbLado();pbTraerSedes();return}
+  if(e.target.closest("[data-acercar]")){pbElegir(PB.sel);return}
+  const z=e.target.closest("[data-z]");if(z){z.dataset.z==="todo"?pbTodo():pbZoom(z.dataset.z==="mas"?.62:1.6);return}
+  if(performance.now()-PBE.arrastro<80)return;
+  const s=e.target.closest("[data-s]");if(s){pbAbrir(+s.dataset.s);return}
+  const g=e.target.closest("#pbm [data-mi],#pbb [data-mi]");if(g&&g.dataset.mi!==""&&!(PB.en&&+g.dataset.mi===PB.sel)){pbElegir(+g.dataset.mi);
+    if(g.closest("#pbb"))$("#pb-escena").scrollIntoView({block:"nearest",behavior:QUIETO()?"auto":"smooth"})}});
+$("#pb-muni").onchange=e=>pbElegir(+e.target.value);
+$("#pbi-muni").onchange=()=>{PB.ieTodas=false;pbInstituciones()};
+$("#pbi-q").oninput=e=>{PB.q=e.target.value;PB.ieTodas=false;pbInstituciones()};
+$("#pbm").addEventListener("keydown",e=>{const g=e.target.closest("[data-s],[data-mi]");if(g&&(e.key==="Enter"||e.key===" ")){e.preventDefault();g.dataset.s?pbAbrir(+g.dataset.s):pbElegir(+g.dataset.mi)}});
+/* rueda: acerca donde está el puntero; al llegar a todo Caldas, la página sigue bajando normal. Arrastrar mueve; dos dedos acercan */
+(()=>{const svg=$("#pbm"),T=new Map();let mov=0,dist=0;
+  svg.addEventListener("wheel",e=>{if(e.deltaY>0&&!svg.classList.contains("zoom"))return;e.preventDefault();pbZoom(Math.exp(e.deltaY*.0016),e.clientX,e.clientY)},{passive:false});
+  svg.addEventListener("pointerdown",e=>{T.set(e.pointerId,[e.clientX,e.clientY]);mov=0;dist=0});
+  svg.addEventListener("pointermove",e=>{const a=T.get(e.pointerId);if(!a)return;T.set(e.pointerId,[e.clientX,e.clientY]);
+    if(T.size===2){const [p,q]=[...T.values()],d=Math.hypot(p[0]-q[0],p[1]-q[1]);if(dist&&d)pbZoom(dist/d,(p[0]+q[0])/2,(p[1]+q[1])/2);dist=d;mov=9;return}
+    if(!svg.classList.contains("zoom"))return;const dx=e.clientX-a[0],dy=e.clientY-a[1];mov+=Math.abs(dx)+Math.abs(dy);if(mov<=5)return;
+    try{svg.setPointerCapture(e.pointerId)}catch(_){}
+    const k=1/pbEsc();cancelAnimationFrame(PBE.k);pbPoner(pbLimite([PBE.vb[0]-dx*k,PBE.vb[1]-dy*k,PBE.vb[2],PBE.vb[3]]),PBE.f)});
+  const fin=e=>{if(!T.delete(e.pointerId))return;if(mov>5){PBE.arrastro=performance.now();if(!T.size)pbRotulos(PB.h)}};
+  svg.addEventListener("pointerup",fin);svg.addEventListener("pointercancel",fin)})();
+addEventListener("resize",()=>{if(vistaActual==="publico"&&PB.r&&PB.r.corte&&PBE.C){pbPoner(PBE.vb,PBE.f);pbRotulos(PB.h)}});
 
 /* ══ Arranque ══ */
 pintarIconos();
